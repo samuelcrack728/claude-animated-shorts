@@ -135,9 +135,24 @@ def load_voice(name, off, dur):
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(off), '-i', f'audio/{name}.mp3', '-t', str(dur), '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True).stdout
     v = np.frombuffer(raw, np.float32).astype(np.float64); out = np.zeros(int(dur * SR)); out[:len(v)] = v[:len(out)]; return out
 
+def pueblo_cfg():
+    d = json.load(open('src/pueblo_words.json')); W = d['words']
+    import re
+    n = lambda x: re.sub(r'[^\wáéíóúñü]', '', x.lower())
+    T = lambda k, w: [x for x in W if x['seg'] == k and n(x['w']) == n(w)][0]['s']
+    S = lambda k: [x for x in W if x['seg'] == k][0]['s'] - .12
+    dur = d['duration'] + .6
+    sfx = [(0.0, 'boom', .8), (0.02, 'whoosh', .8), (0.5, 'cash', .9), (0.5, 'thud', .6), (T(1, 'dólar'), 'thud', 1.0), (T(1, 'dólar') + .02, 'cash', 1.0),
+           (S(2), 'whoosh', .5), (T(2, 'abandonada') - .6, 'pop', .9), (S(3), 'crickets', .9), (S(3), 'whoosh_dn', .4), (S(4), 'chime', .9), (T(4, 'negocio'), 'cash', .8),
+           (T(5, 'casas'), 'thud', 1.0), (T(5, 'tiendas'), 'thud', 1.0), (T(5, 'estación') + .25, 'thud', 1.0), (T(5, 'estación') + .25, 'boom', .4),
+           (S(6), 'whoosh', .5), (T(6, 'encontró'), 'boom', .6), (T(6, 'encontró'), 'glitch', .3), (T(7, 'casas') - .3, 'click', 1.0), (T(7, 'casas') - .1, 'click', .8), (T(7, 'casas') + .1, 'click', .8), (S(7), 'hum', .7),
+           (S(8), 'whoosh_dn', .4), (S(9), 'riser', .5), (T(9, 'mañana'), 'boom', .7), (S(10), 'hum', .8), (T(11, 'desaparece'), 'riser', .6), (T(11, 'noche') + .55, 'boom', 1.0), (T(11, 'noche') + .55, 'glitch', .8)]
+    off = [(S(3), S(4), .4), (S(7), S(8), .3), (S(8), S(10), .35), (S(10), dur, .2)]
+    return dict(dur=dur, bpm=118, mood='fun', chords=[(55, 'M'), (52, 'm'), (48, 'M'), (50, 'M')], voicefile=d['voice'], music_off=off, sfx=sfx)
 def load_file(path, dur):
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True).stdout
     v = np.frombuffer(raw, np.float32).astype(np.float64); out = np.zeros(int(dur * SR)); n = min(len(v), len(out)); out[:n] = v[:n]; return out
+if len(sys.argv) > 1 and 'pueblo' in sys.argv[1:]: VIDEOS['pueblo'] = pueblo_cfg()
 for name, cfg in VIDEOS.items():
     if len(sys.argv) > 1 and name not in sys.argv[1:]: continue
     off = json.load(open(f'src/{name}_words.json'))['offset']
@@ -158,7 +173,7 @@ for name, cfg in VIDEOS.items():
         s = SFX[kind](); i = int(t0 * SR); sfx[i:i + len(s)] += s * lv
     sfx = sfx[:N]
     vrms = np.sqrt(np.mean(voice[np.abs(voice) > .01] ** 2))
-    vgain = 0.15 if name == 'humanos' else 0.12; mgain = 0.17 if name == 'humanos' else 0.22
+    vgain = 0.15 if name in ('humanos', 'pueblo') else 0.12; mgain = 0.17 if name in ('humanos', 'pueblo') else 0.22
     mix = voice * (vgain / vrms) + mus * mgain + sfx * 0.2
     mix = np.tanh(mix * 1.1) / 1.1
     mix *= 0.89 / np.max(np.abs(mix))
