@@ -168,16 +168,21 @@ for name, cfg in VIDEOS.items():
     ve = np.abs(voice); ve = np.convolve(ve, np.ones(2400) / 2400, mode='same'); duck = 1 - 0.45 * np.clip(ve / 0.05, 0, 1)
     duck = np.convolve(duck, np.ones(4800) / 4800, mode='same')
     mus = mus * g * duck
-    sfx = np.zeros(N + 4 * SR)
-    for t0, kind, lv in cfg['sfx']:
-        s = SFX[kind](); i = int(t0 * SR); sfx[i:i + len(s)] += s * lv
-    sfx = sfx[:N]
+    # true stereo: voice centred, music widened, SFX panned left/right
+    sfxL = np.zeros(N + 4 * SR); sfxR = np.zeros(N + 4 * SR)
+    for k, (t0, kind, lv) in enumerate(cfg['sfx']):
+        s = SFX[kind](); i = int(t0 * SR); pan = 0.0 if kind in ('boom', 'thud', 'rumble', 'riser', 'hum') else (-.45 if k % 2 else .45)
+        sfxL[i:i + len(s)] += s * lv * np.sqrt((1 - pan) / 2) * 1.414; sfxR[i:i + len(s)] += s * lv * np.sqrt((1 + pan) / 2) * 1.414
+    sfxL, sfxR = sfxL[:N], sfxR[:N]
+    d = int(0.014 * SR); musR = np.concatenate([np.zeros(d), mus[:-d]])
+    side = (mus - musR) * 0.5; musL2 = mus + side * .6; musR2 = musR - side * .6
     vrms = np.sqrt(np.mean(voice[np.abs(voice) > .01] ** 2))
     vgain = 0.15 if name in ('humanos', 'pueblo') else 0.12; mgain = 0.17 if name in ('humanos', 'pueblo') else 0.22
-    mix = voice * (vgain / vrms) + mus * mgain + sfx * 0.2
-    mix = np.tanh(mix * 1.1) / 1.1
-    mix *= 0.89 / np.max(np.abs(mix))
-    pcm = (mix * 32767).astype(np.int16)
+    L = voice * (vgain / vrms) + musL2 * mgain + sfxL * 0.2
+    R = voice * (vgain / vrms) + musR2 * mgain + sfxR * 0.2
+    st = np.tanh(np.stack([L, R], 1) * 1.1) / 1.1
+    st *= 0.89 / np.max(np.abs(st))
+    pcm = (st * 32767).astype(np.int16)
     with wave.open(f'audio/out/{name}_mix.wav', 'wb') as w:
-        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())
+        w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())
     print('mix', name)
