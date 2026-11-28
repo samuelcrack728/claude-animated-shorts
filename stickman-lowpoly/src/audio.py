@@ -149,10 +149,49 @@ def pueblo_cfg():
            (S(8), 'whoosh_dn', .4), (S(9), 'riser', .5), (T(9, 'mañana'), 'boom', .7), (S(10), 'hum', .8), (T(11, 'desaparece'), 'riser', .6), (T(11, 'noche') + .55, 'boom', 1.0), (T(11, 'noche') + .55, 'glitch', .8)]
     off = [(S(3), S(4), .4), (S(7), S(8), .3), (S(8), S(10), .35), (S(10), dur, .2)]
     return dict(dur=dur, bpm=118, mood='fun', chords=[(55, 'M'), (52, 'm'), (48, 'M'), (50, 'M')], voicefile=d['voice'], music_off=off, sfx=sfx)
+
+# word-anchored SFX for the TTS videos: (seg, word or None for segment start, offset, sfx, level)
+WORD_SFX = {
+ 'dolar': dict(bpm=120, mood='fun', chords=[(57, 'm'), (53, 'M'), (55, 'M'), (52, 'm')], ev=[
+   (1, 'calle', -.1, 'cash', .9), (2, 'vendedor', 0, 'cash', .7), (2, 'mansión', -.25, 'whoosh', .8), (2, 'mansión', .05, 'boom', 1.0), (3, None, 0, 'pop', .7), (3, 'cualquier', 0, 'chime', .9),
+   (4, 'carro', -.2, 'pop', .9), (4, 'casa', -.2, 'pop', .9), (4, 'avión', -.2, 'pop', .9), (4, 'avión', 0, 'whoosh', .7), (5, None, 0, 'hum', .7), (6, 'compra', 0, 'glitch', .4), (6, 'billete', 0, 'glitch', .5), (6, 'pequeño', 0, 'glitch', .6),
+   (7, None, 0, 'riser', .6), (7, None, .4, 'chime', .6), (9, 'esta', -.1, 'boom', .7), (10, None, 1.1, 'whoosh', .6), (11, 'desaparece', 0, 'pop', 1), (11, 'todo', 0, 'pop', 1), (11, 'comprado', 0, 'boom', .6)],
+   off=[(5, 11, .35)]),
+ 'puerta': dict(bpm=92, mood='tense', chords=[(52, 'm'), (48, 'M'), (50, 'm'), (47, 'M')], ev=[
+   (0, None, 0, 'boom', .7), (1, 'pequeño', -.4, 'chime', .5), (2, 'puerta', -.8, 'cart', .6), (2, 'puerta', 0, 'boom', .7), (3, None, .2, 'pop', .6), (4, 'abre', -.1, 'whoosh', .6), (4, 'abre', 0, 'hum', .6),
+   (6, 'propia', 0, 'boom', .7), (7, None, 0, 'riser', .5), (8, None, .4, 'pop', .5), (9, 'cabeza', 0, 'hum', .9), (10, None, 0, 'glitch', .6), (10, None, 0, 'boom', .6), (12, 'toca', 0, 'thud', 1.2), (12, 'toca', .45, 'thud', 1.2)],
+   off=[(7, 13, .3)]),
+ 'noche': dict(bpm=100, mood='tense', chords=[(50, 'm'), (46, 'M'), (53, 'M'), (48, 'M')], ev=[
+   (0, None, 0, 'whoosh', .6), (1, 'oculta', 0, 'whoosh_dn', .8), (1, 'año', -.3, 'tick', .8), (2, None, 0, 'crickets', .8), (2, None, 2.6, 'pop', .5), (3, None, .3, 'pop', .6), (4, 'temperaturas', 0, 'wave', .6), (4, 'iluminadas', -.4, 'click', 1),
+   (5, 'morir', 0, 'whoosh_dn', .5), (6, None, 0, 'rumble', .8), (7, None, 0, 'tick', .7), (8, None, 0, 'chime', 1), (8, None, 0, 'cash', .5), (9, 'inesperado', -.2, 'boom', .9), (10, 'problema', 0, 'glitch', .6), (10, 'problema', .2, 'crunch', 1)],
+   off=[(6, 8, .4), (9, 11, .35)]),
+ 'millon': dict(bpm=118, mood='fun', chords=[(55, 'M'), (52, 'm'), (48, 'M'), (50, 'M')], ev=[
+   (0, None, 0, 'cash', 1), (1, 'millón', -.3, 'cash', 1), (2, None, 0, 'chime', .8), (3, 'mansión', 0, 'pop', .9), (3, 'autos', 0, 'pop', .9), (3, 'isla', 0, 'pop', .9), (4, None, .2, 'chime', .7), (5, 'llamada', -.3, 'ring', 1),
+   (7, 'disfruta', -.1, 'glitch', .6), (7, 'disfruta', -.1, 'boom', .7), (8, 'llegando', 0, 'cash', .9), (9, None, .1, 'pop', .6), (10, None, 0, 'tick', .8), (10, 'todo', 0, 'boom', .9)],
+   off=[(5, 8, .3)]),
+ 'edad': dict(bpm=104, mood='dream', chords=[(53, 'M'), (57, 'm'), (50, 'm'), (55, 'M')], ev=[
+   (0, None, 0, 'chime', .8), (1, 'envejecer', -.2, 'pop', .7), (2, None, 0, 'cash', .5), (3, None, 0, 'chime', .8), (4, 'siglos', 0, 'whoosh', .5), (4, 'cosa', -.8, 'rumble', 1), (4, 'cosa', -.8, 'riser', .6), (5, None, 0, 'whoosh', .6),
+   (6, 'ciudades', -.2, 'boom', .6), (7, None, 1, 'pop', .7), (8, 'cambia', -.3, 'chime', .9), (9, 'accidentes', .35, 'thud', 1), (9, 'enfermedades', 0, 'pop', .8), (10, None, 0, 'hum', .7)],
+   off=[(10, 12, .4)]),
+}
+def word_cfg(name):
+    d = json.load(open(f'src/{name}_words.json')); Wd = d['words']; c = WORD_SFX[name]
+    import re
+    n = lambda x: re.sub(r'[^\wáéíóúñü]', '', x.lower())
+    def at(k, w):
+        if w is None: return [x for x in Wd if x['seg'] == k][0]['s']
+        return [x for x in Wd if x['seg'] == k and n(x['w']) == n(w)][0]['s']
+    segst = lambda k: at(k, None) if any(x['seg'] == k for x in Wd) else d['duration'] + .6
+    dur = d['duration'] + .6
+    sfx = [(0.0, 'boom', .7), (0.02, 'whoosh', .7)] + [(max(0, at(k, w) + o), kind, lv) for k, w, o, kind, lv in c['ev']]
+    off = [(segst(a) - .1, min(dur, segst(b)), lv) for a, b, lv in c['off']]
+    return dict(dur=dur, bpm=c['bpm'], mood=c['mood'], chords=c['chords'], voicefile=d['voice'], music_off=off, sfx=sfx)
 def load_file(path, dur):
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True).stdout
     v = np.frombuffer(raw, np.float32).astype(np.float64); out = np.zeros(int(dur * SR)); n = min(len(v), len(out)); out[:n] = v[:n]; return out
 if len(sys.argv) > 1 and 'pueblo' in sys.argv[1:]: VIDEOS['pueblo'] = pueblo_cfg()
+for _n in WORD_SFX:
+    if len(sys.argv) > 1 and _n in sys.argv[1:]: VIDEOS[_n] = word_cfg(_n)
 for name, cfg in VIDEOS.items():
     if len(sys.argv) > 1 and name not in sys.argv[1:]: continue
     off = json.load(open(f'src/{name}_words.json'))['offset']
@@ -177,7 +216,7 @@ for name, cfg in VIDEOS.items():
     d = int(0.014 * SR); musR = np.concatenate([np.zeros(d), mus[:-d]])
     side = (mus - musR) * 0.5; musL2 = mus + side * .6; musR2 = musR - side * .6
     vrms = np.sqrt(np.mean(voice[np.abs(voice) > .01] ** 2))
-    vgain = 0.15 if name in ('humanos', 'pueblo') else 0.12; mgain = 0.17 if name in ('humanos', 'pueblo') else 0.22
+    vgain = 0.12 if name in ('tierra', 'gta', 'futuro') else 0.15; mgain = 0.22 if name in ('tierra', 'gta', 'futuro') else 0.17
     L = voice * (vgain / vrms) + musL2 * mgain + sfxL * 0.2
     R = voice * (vgain / vrms) + musR2 * mgain + sfxR * 0.2
     st = np.tanh(np.stack([L, R], 1) * 1.1) / 1.1

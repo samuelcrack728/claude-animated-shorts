@@ -368,7 +368,7 @@ export class Stick {
     g.beginPath(); g.ellipse(0, 0, 68, 64, 0, 0, 7); g.fillStyle = 'rgba(255,255,255,0.95)'; g.fill();
     g.beginPath(); g.ellipse(0, 0, 60, 57, 0, 0, 7); g.fillStyle = o.head; g.fill(); g.lineWidth = 13; g.strokeStyle = ink; g.stroke();
     if (o.hair) { g.fillStyle = o.hair; g.beginPath(); g.ellipse(-4, -40, 52, 22, -0.15, Math.PI, 2 * Math.PI); g.fill(); g.lineWidth = 8; g.stroke(); }
-    this.face(g, p.face || 'neutral', p);
+    if (!p.back) this.face(g, p.face || 'neutral', p);
     if (o.hat === 'cap') {
       g.fillStyle = o.accent || '#2f6fe0'; g.lineWidth = 10; g.strokeStyle = ink;
       g.beginPath(); g.arc(0, -18, 58, Math.PI * 1.04, Math.PI * 1.96); g.closePath(); g.fill(); g.stroke();

@@ -31,7 +31,7 @@ if (mode === '--stills') {
   }
 } else {
   const [a, b] = mode === '--range' ? arg.split(':').map(Number) : [0, frames];
-  const out = outArg || `${ROOT}/out/${vid}/part_${String(a).padStart(4, '0')}.mp4`;
+  const out = outArg || (mode === '--range' ? `${ROOT}/out/${vid}/range_${a}_${b}.mp4` : `${ROOT}/out/${vid}/part_0000.mp4`);
   const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', '30', '-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', out], { stdio: ['pipe', 'inherit', 'inherit'] });
   const t0 = Date.now();
   for (let f = a; f < Math.min(b, frames); f++) {
