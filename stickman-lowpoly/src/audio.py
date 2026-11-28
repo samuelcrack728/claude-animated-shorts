@@ -1,0 +1,168 @@
+# Synthesized music bed + SFX, ducked under the voice. numpy only.
+import numpy as np, subprocess, json, sys, wave
+SR = 48000
+rng = np.random.default_rng(7)
+def t_(d): return np.arange(int(d * SR)) / SR
+def env(n, a=0.005, r=0.1, d=None):
+    e = np.ones(n); A = max(1, int(a * SR)); R = max(1, int(r * SR)); e[:A] = np.linspace(0, 1, A); e[-R:] *= np.linspace(1, 0, R); return e
+def lp(x, k):  # one-pole lowpass, k in (0,1)
+    y = np.empty_like(x); s = 0.0
+    for i in range(len(x)): s += k * (x[i] - s); y[i] = s
+    return y
+def lp_fast(x, cutoff):
+    # FFT brickwall-ish smooth lowpass
+    X = np.fft.rfft(x); f = np.fft.rfftfreq(len(x), 1 / SR); X *= 1 / (1 + (f / cutoff) ** 4); return np.fft.irfft(X, len(x))
+def hp_fast(x, cutoff):
+    X = np.fft.rfft(x); f = np.fft.rfftfreq(len(x), 1 / SR); X *= 1 - 1 / (1 + (f / max(cutoff, 1)) ** 4); return np.fft.irfft(X, len(x))
+def noise(d): return rng.uniform(-1, 1, int(d * SR))
+def saw(f, tt): return 2 * ((f * tt) % 1) - 1
+# ---------- SFX ----------
+def whoosh(d=0.6, up=True):
+    n = noise(d); tt = t_(d); out = np.zeros_like(n)
+    seg = 2048
+    for i in range(0, len(n), seg):
+        c = 300 + 4000 * (i / len(n) if up else 1 - i / len(n))
+        out[i:i + seg] = lp_fast(n[i:i + seg], c)
+    return out * np.sin(np.pi * tt / d) ** 2 * 1.4
+def boom(d=1.4):
+    tt = t_(d); f = 90 * np.exp(-tt * 3) + 35
+    s = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt * 2.5)
+    return (s + lp_fast(noise(d), 600) * np.exp(-tt * 6) * 0.8) * 0.9
+def thud(d=0.4):
+    tt = t_(d); return np.sin(2 * np.pi * np.cumsum(120 * np.exp(-tt * 12) + 50) / SR) * np.exp(-tt * 14)
+def screech(d=0.9):
+    tt = t_(d); f = 1400 * np.exp(-tt * 2.2) + 200
+    return (np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * 0.3 + np.sin(2 * np.pi * np.cumsum(f * 1.5) / SR) * .3) * env(len(tt), .01, .3) * 0.5
+def rumble(d=3):
+    tt = t_(d); return lp_fast(noise(d), 120) * 3 * env(len(tt), .3, .8)
+def ding(f=1318):
+    tt = t_(1.2); s = 0
+    for k, (ff, dl) in enumerate([(f, 0), (f * 1.5, 0.12)]):
+        x = np.sin(2 * np.pi * ff * tt) * np.exp(-tt * 5); x = np.roll(x, int(dl * SR)); x[:int(dl * SR)] = 0; s = s + x
+    return s * 0.5
+def glitch(d=0.4):
+    n = noise(d); step = 400; out = np.repeat(n[::step], step)[:len(n)]
+    return np.round(out * 4) / 4 * 0.4 * env(len(n), .002, .05)
+def riser(d=2.0):
+    tt = t_(d); f = 200 * np.exp(tt * 1.6)
+    return (np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.25 + hp_fast(noise(d), 2000) * 0.3) * (tt / d) ** 2
+def pop():
+    tt = t_(0.15); return np.sin(2 * np.pi * np.cumsum(600 + 900 * tt / .15) / SR) * np.exp(-tt * 30) * .5
+def siren(d=1.8):
+    tt = t_(d); f = 700 + 250 * np.sign(np.sin(2 * np.pi * 2.5 * tt))
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.25 * env(len(tt), .1, .4)
+def chime():
+    tt = t_(2); s = 0
+    for i, f in enumerate([1046, 1318, 1568, 2093]):
+        x = np.sin(2 * np.pi * f * tt) * np.exp(-tt * 3); sh = int(i * 0.07 * SR); x = np.roll(x, sh); x[:sh] = 0; s = s + x
+    return s * .25
+def wave_sfx(d=3):
+    tt = t_(d); return lp_fast(noise(d), 900) * 1.6 * env(len(tt), 1.0, 1.2)
+def tick():
+    tt = t_(0.06); return np.sin(2 * np.pi * 2500 * tt) * np.exp(-tt * 80) * .4
+def hum(d=2):
+    tt = t_(d); return (np.sin(2 * np.pi * 110 * tt) + .5 * np.sin(2 * np.pi * 220.5 * tt)) * .15 * env(len(tt), .3, .5)
+def camera_click():
+    tt = t_(.12); return hp_fast(noise(.12), 3000) * np.exp(-tt * 50) * .8
+def crickets(d=1.6):
+    tt = t_(d); car = np.sin(2 * np.pi * 4300 * tt); am = (np.sin(2 * np.pi * 28 * tt) > .3) * (np.sin(2 * np.pi * 2.2 * tt) > 0)
+    return car * am * .18 * env(len(tt), .1, .3)
+def ring(d=1.0):
+    tt = t_(d); x = (np.sin(2 * np.pi * 1400 * tt) + np.sin(2 * np.pi * 1750 * tt)) * (np.sin(2 * np.pi * 20 * tt) > 0) * (tt % .5 < .35)
+    return x * .2
+def cartroll(d=2.5):
+    tt = t_(d); return lp_fast(noise(d), 300) * 1.5 * (1 + .5 * np.sin(2 * np.pi * 9 * tt)) * env(len(tt), .2, .4)
+def crunch():
+    tt = t_(.25); return hp_fast(noise(.25), 1500) * np.exp(-tt * 18) * .5
+def cash(): return ding(1760) * .8
+SFX = dict(crickets=crickets, ring=ring, cart=cartroll, crunch=crunch, cash=cash, whoosh=whoosh, whoosh_dn=lambda: whoosh(.6, False), boom=boom, thud=thud, screech=screech, rumble=rumble, ding=ding, glitch=glitch, riser=riser, pop=pop, siren=siren, chime=chime, wave=wave_sfx, tick=tick, hum=hum, click=camera_click)
+
+# ---------- MUSIC ----------
+NOTE = lambda m: 440 * 2 ** ((m - 69) / 12)
+def music(dur, bpm, chords, mood):
+    beat = 60 / bpm; out = np.zeros(int((dur + 6) * SR))
+    bar = beat * 4; nb = int(dur / bar) + 1
+    for b in range(nb):
+        root, kind = chords[b % len(chords)]
+        tri = [0, 3, 7] if kind == 'm' else [0, 4, 7]
+        t0 = b * bar; i0 = int(t0 * SR); tt = t_(bar)
+        # pad
+        pad = sum(saw(NOTE(root + 12 + iv) * (1 + det), tt) for iv in tri for det in (-.003, .003)) / 6
+        pad = lp_fast(pad, 1200 if mood != 'dream' else 1800) * env(len(tt), .3, .3) * 0.22
+        out[i0:i0 + len(tt)] += pad
+        # bass 8ths
+        for k in range(8):
+            ts = t0 + k * beat / 2; tb = t_(beat / 2 * .9)
+            bs = np.sin(2 * np.pi * NOTE(root - 12) * tb) + .3 * saw(NOTE(root - 12), tb)
+            j = int(ts * SR); out[j:j + len(tb)] += bs * np.exp(-tb * 6) * 0.28
+        # arp plucks 16ths
+        seq = [0, 1, 2, 1, 2, 0, 1, 2] if mood != 'tense' else [0, 2, 1, 2, 0, 2, 1, 0]
+        for k in range(16):
+            ts = t0 + k * beat / 4; tp = t_(.22)
+            f = NOTE(root + 24 + tri[seq[k % 8]])
+            pl = (np.sign(np.sin(2 * np.pi * f * tp)) * .3 + np.sin(2 * np.pi * f * tp)) * np.exp(-tp * 18)
+            j = int(ts * SR); out[j:j + len(tp)] += pl * 0.06
+        # drums
+        for k in range(4):
+            ts = t0 + k * beat; j = int(ts * SR)
+            kk = thud(.3) * .55; out[j:j + len(kk)] += kk
+            hh = hp_fast(noise(.05), 6000) * np.exp(-t_(.05) * 80) * .12; jh = int((ts + beat / 2) * SR); out[jh:jh + len(hh)] += hh
+            if k % 2 == 1:
+                sn = lp_fast(noise(.18), 5000) * np.exp(-t_(.18) * 22) * .25; out[j:j + len(sn)] += sn
+    return out[:int(dur * SR)]
+
+VIDEOS = {
+ 'humanos': dict(dur=40.6, bpm=120, mood='fun', chords=[(57, 'm'), (53, 'M'), (55, 'M'), (52, 'm')], voicefile='audio/humanos_tight.wav', music_off=[(4.7, 6.4, .35), (13.45, 15.4, .7), (18.0, 20.3, .45), (28.7, 29.2, .2), (34.7, 36.5, .3), (36.5, 40.6, .15)],
+   sfx=[(0.0, 'boom', .8), (0.02, 'whoosh', .8), (0.45, 'pop', .8), (0.9, 'thud', .6), (1.8, 'click', .8), (3.75, 'glitch', .3), (3.76, 'boom', .45), (4.25, 'crunch', 1.0), (4.8, 'crickets', 1.0), (6.4, 'whoosh', .5),
+        (8.1, 'whoosh', .4), (9.3, 'ring', 1.0), (10.3, 'click', .6), (11.3, 'whoosh', .9), (11.35, 'riser', .5), (13.9, 'pop', .7), (15.0, 'thud', .6), (15.45, 'crickets', .8), (16.3, 'whoosh', .6), (18.0, 'whoosh_dn', .4),
+        (20.3, 'cart', .9), (22.45, 'cart', 1.0), (23.3, 'cash', .9), (25.15, 'whoosh_dn', .5), (26.3, 'crickets', .6), (28.75, 'boom', .9), (28.76, 'glitch', .8), (30.5, 'hum', .8), (31.9, 'tick', .8), (32.5, 'tick', .8), (33.1, 'chime', .9),
+        (36.55, 'glitch', 1.0), (37.4, 'boom', 1.0), (37.45, 'riser', .7), (39.4, 'glitch', .7)]),
+ 'tierra': dict(dur=43.0, bpm=112, mood='tense', chords=[(57, 'm'), (53, 'M'), (48, 'M'), (55, 'M')], music_off=[(26.5, 28.85, .35)],
+   sfx=[(0.0, 'whoosh', .7), (1.36, 'screech', .9), (1.38, 'boom', .8), (2.25, 'whoosh', .5), (6.85, 'screech', .8), (6.87, 'boom', .7), (7.6, 'pop', .8), (11.7, 'boom', 1.0), (11.75, 'rumble', .9),
+        (12.3, 'whoosh', .5), (13.6, 'thud', .8), (15.3, 'whoosh', .7), (17.0, 'whoosh', 1.0), (17.0, 'rumble', 1), (19.3, 'pop', .8), (20.85, 'rumble', 1), (21.2, 'boom', .7), (22.1, 'thud', .9), (22.5, 'thud', .7),
+        (23.4, 'wave', 1.2), (25.3, 'boom', .9), (26.55, 'hum', .9), (28.85, 'riser', .8), (29.9, 'tick', 1), (30.9, 'tick', 1), (31.9, 'boom', 1.0), (32.95, 'thud', 1), (35.5, 'riser', .5), (37.1, 'boom', .6), (41.5, 'pop', .9)]),
+ 'gta': dict(dur=44.6, bpm=104, mood='dream', chords=[(53, 'M'), (57, 'm'), (50, 'm'), (55, 'M')], music_off=[(40.15, 41.85, .15)],
+   sfx=[(0.1, 'whoosh', .7), (0.15, 'boom', .6), (1.45, 'pop', .8), (5.5, 'glitch', .9), (5.55, 'chime', .6), (11.45, 'thud', 1), (11.47, 'pop', .6), (13.05, 'whoosh', .6), (15.3, 'chime', .4), (17.95, 'chime', .6),
+        (22.75, 'glitch', .9), (22.78, 'thud', .7), (24.6, 'whoosh_dn', .4), (27.0, 'siren', .9), (30.0, 'ding', 1.0), (31.8, 'thud', .6), (33.4, 'whoosh', .6), (36.1, 'thud', 1), (36.15, 'glitch', .4), (37.5, 'riser', .9),
+        (39.85, 'glitch', 1), (40.15, 'boom', .5), (42.9, 'glitch', .8), (43.38, 'pop', .8)]),
+ 'futuro': dict(dur=45.4, bpm=96, mood='dream', chords=[(50, 'm'), (58, 'M'), (53, 'M'), (57, 'M')], music_off=[(2.4, 4.65, .4)],
+   sfx=[(0.1, 'whoosh', .7), (0.15, 'chime', .6), (4.1, 'click', .6), (4.65, 'riser', .5), (5.4, 'pop', .6), (6.6, 'hum', .8), (8.05, 'chime', .8), (8.06, 'boom', .4), (9.6, 'whoosh', .5), (12.3, 'whoosh', 1), (12.9, 'whoosh_dn', .7),
+        (13.6, 'hum', .5), (16.2, 'whoosh', .6), (19.3, 'pop', .6), (19.9, 'pop', .6), (23.8, 'whoosh', .4), (28.6, 'boom', .5), (31.47, 'thud', .9), (33.1, 'whoosh', .6), (36.2, 'click', 1), (37.3, 'click', 1), (38.4, 'click', 1),
+        (40.1, 'hum', 1), (43.74, 'boom', .6)]),
+}
+
+def load_voice(name, off, dur):
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(off), '-i', f'audio/{name}.mp3', '-t', str(dur), '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True).stdout
+    v = np.frombuffer(raw, np.float32).astype(np.float64); out = np.zeros(int(dur * SR)); out[:len(v)] = v[:len(out)]; return out
+
+def load_file(path, dur):
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True).stdout
+    v = np.frombuffer(raw, np.float32).astype(np.float64); out = np.zeros(int(dur * SR)); n = min(len(v), len(out)); out[:n] = v[:n]; return out
+for name, cfg in VIDEOS.items():
+    if len(sys.argv) > 1 and name not in sys.argv[1:]: continue
+    off = json.load(open(f'src/{name}_words.json'))['offset']
+    dur = cfg['dur']; N = int(dur * SR)
+    voice = load_voice(name, off, dur) if 'voicefile' not in cfg else load_file(cfg['voicefile'], dur)
+    mus = music(dur, cfg['bpm'], cfg['chords'], cfg['mood'])
+    # music volume automation
+    g = np.ones(N)
+    for a, b, lv in cfg['music_off']:
+        i, j = int(a * SR), int(b * SR); g[i:j] = lv
+    g = np.convolve(g, np.ones(4800) / 4800, mode='same'); g[-int(.8 * SR):] *= np.linspace(1, 0, int(.8 * SR))
+    # duck under the voice
+    ve = np.abs(voice); ve = np.convolve(ve, np.ones(2400) / 2400, mode='same'); duck = 1 - 0.45 * np.clip(ve / 0.05, 0, 1)
+    duck = np.convolve(duck, np.ones(4800) / 4800, mode='same')
+    mus = mus * g * duck
+    sfx = np.zeros(N + 4 * SR)
+    for t0, kind, lv in cfg['sfx']:
+        s = SFX[kind](); i = int(t0 * SR); sfx[i:i + len(s)] += s * lv
+    sfx = sfx[:N]
+    vrms = np.sqrt(np.mean(voice[np.abs(voice) > .01] ** 2))
+    vgain = 0.15 if name == 'humanos' else 0.12; mgain = 0.17 if name == 'humanos' else 0.22
+    mix = voice * (vgain / vrms) + mus * mgain + sfx * 0.2
+    mix = np.tanh(mix * 1.1) / 1.1
+    mix *= 0.89 / np.max(np.abs(mix))
+    pcm = (mix * 32767).astype(np.int16)
+    with wave.open(f'audio/out/{name}_mix.wav', 'wb') as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())
+    print('mix', name)
