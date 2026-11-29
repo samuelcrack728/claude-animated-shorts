@@ -10,6 +10,7 @@ with word-synced subtitles, a synthesized music bed and SFX. Rendered headless w
 | 100 años en el futuro | `web/futuro.js` | ElevenLabs (`audio/futuro.mp3`) |
 | Un mundo sin humanos | `web/humanos.js` | edge-tts `es-MX-JorgeNeural` (`src/tts_humanos.py`) |
 | El lugar donde nunca deja de llover (cartoon 3D) | `web/lluvia.js` | edge-tts `es-MX-JorgeNeural` (`src/tts.py lluvia`) |
+| El pueblo sin relojes (cartoon 3D, historia inventada) | `web/relojes.js` | edge-tts `es-MX-JorgeNeural` +10 % / +6 Hz (`src/tts.py relojes`) |
 | Demo estilo cartoon 3D | `web/demo_estilo.js` | sin voz (tiempos de palabra sintéticos) |
 
 Audio files are not committed: put the voice MP3s in `audio/` before rebuilding.

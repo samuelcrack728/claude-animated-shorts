@@ -89,11 +89,34 @@ SCRIPTS.update({
   "Y aunque parezca increíble, no llueve así durante todo el año: la mayor parte de las precipitaciones ocurre durante la temporada del monzón.",
   "¿Podrías vivir en un lugar donde la lluvia forma parte de casi todos tus días?"],
 })
+SCRIPTS['relojes'] = ["En este pueblo, saber la hora estaba prohibido.",
+  "Y tenían una muy buena razón.",
+  "En Villaquieta no había relojes, ni campanas, ni calendarios.",
+  "Si le preguntabas la hora a alguien, siempre te respondía lo mismo: «Es temprano».",
+  "Un día llegó Martín, un turista, con un reloj de bolsillo.",
+  "Tic, tac.",
+  "Toda la plaza se quedó en silencio.",
+  "La panadera le suplicó: «Guárdelo, por favor».",
+  "Martín se rió y lo dejó sobre la fuente.",
+  "Y entonces, las flores se marchitaron.",
+  "Al alcalde se le puso el pelo blanco.",
+  "El pan de la panadera se volvió piedra.",
+  "Porque en Villaquieta nadie había envejecido en trescientos años.",
+  "El tiempo solo existe donde alguien lo cuenta.",
+  "Y la panadera... tenía trescientos doce.",
+  "Martín rompió el reloj.",
+  "Todo se detuvo.",
+  "Y se quedó a vivir ahí.",
+  "¿Que cuánto tiempo lleva?",
+  "Es temprano."]
+# per-video voice: (voice, rate, pitch); default is the original draft voice
+VOICES = {'relojes': ('es-MX-JorgeNeural', '+10%', '+6Hz')}
 SR = 48000
 def norm(x): return re.sub(r'[^\wáéíóúñü]', '', x.lower())
 async def main(name):
     sents = SCRIPTS[name]
-    c = edge_tts.Communicate(' '.join(sents), 'es-MX-JorgeNeural', rate='+12%', pitch='+3Hz', boundary='WordBoundary', proxy=PROXY)
+    vo, ra, pi = VOICES.get(name, ('es-MX-JorgeNeural', '+12%', '+3Hz'))
+    c = edge_tts.Communicate(' '.join(sents), vo, rate=ra, pitch=pi, boundary='WordBoundary', proxy=PROXY)
     b = []
     with open(f'audio/{name}_raw.mp3', 'wb') as f:
         async for ch in c.stream():
