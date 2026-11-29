@@ -79,16 +79,74 @@ SCRIPTS.update({
   "La humanidad no consiguió la vida eterna...",
   "Solo consiguió dejar de envejecer."],
 })
+
+SCRIPTS.update({
+ 'gravedad': ["¿Qué pasaría si la gravedad desapareciera durante 10 segundos?",
+  "Lo que ocurriría sería una auténtica locura.",
+  "En el instante en que desapareciera, todo lo que no estuviera sujeto al suelo comenzaría a flotar:",
+  "personas, autos, muebles, e incluso los océanos.",
+  "Los aviones perderían la fuerza que los mantiene atraídos hacia la Tierra,",
+  "y la atmósfera también empezaría a expandirse hacia el espacio.",
+  "Pero aquí viene lo peor:",
+  "cuando la gravedad regresara, todo comenzaría a caer nuevamente.",
+  "Y aunque solo hubieran pasado 10 segundos, las consecuencias podrían ser enormes.",
+  "¿Te imaginas que esto sucediera de verdad?"],
+ 'diamantes': ["¿Sabías que existe un planeta donde podrían caer diamantes del cielo?",
+  "Se trata de Neptuno,",
+  "un mundo tan extraño que sus condiciones podrían transformar el carbono de su interior en auténticos diamantes.",
+  "Los científicos creen que la enorme presión y temperatura del planeta pueden hacer que el carbono se comprima hasta formar diamantes.",
+  "Y aquí viene lo más increíble:",
+  "esos diamantes podrían hundirse hacia las profundidades del planeta, como si fueran una lluvia interminable.",
+  "Pero hay un detalle:",
+  "¡nadie ha podido observar directamente esta lluvia!",
+  "¿Te imaginas un planeta donde los diamantes caen del cielo?"],
+ 'volcanes': ["¿Qué pasaría si todos los volcanes del mundo despertaran?",
+  "Imagina despertar una mañana y descubrir que volcanes de todo el planeta están entrando en erupción al mismo tiempo.",
+  "El cielo comenzaría a llenarse de cenizas,",
+  "algunas ciudades tendrían que ser evacuadas,",
+  "y enormes cantidades de gases y partículas llegarían a la atmósfera.",
+  "La ceniza podría afectar los vuelos, contaminar fuentes de agua y dificultar la respiración.",
+  "Pero lo más preocupante sería lo que ocurriría después:",
+  "si las erupciones fueran suficientemente grandes, algunas partículas podrían bloquear parte de la luz solar y alterar el clima durante un tiempo.",
+  "La Tierra podría enfrentarse a una crisis global.",
+  "Por suerte, que todos los volcanes entren en erupción simultáneamente es un escenario hipotético, no algo que los científicos esperen."],
+ 'yamaguchi': ["¡Este hombre sobrevivió a dos explosiones nucleares en apenas tres días!",
+  "Su nombre era Tsutomu Yamaguchi.",
+  "El 6 de agosto de 1945 estaba en Hiroshima cuando cayó la primera bomba atómica.",
+  "Aunque sufrió graves heridas, consiguió sobrevivir.",
+  "Pero lo más increíble todavía estaba por ocurrir.",
+  "Regresó a su ciudad natal, Nagasaki,",
+  "y el 9 de agosto, mientras contaba lo que había sucedido en Hiroshima, una segunda bomba atómica explotó.",
+  "¡Y volvió a sobrevivir!",
+  "Yamaguchi fue reconocido oficialmente por el Gobierno japonés como superviviente de ambos bombardeos.",
+  "Una de las historias de supervivencia más extraordinarias de la historia."],
+ 'sotano': ["Una familia compró una casa antigua, pero jamás imaginó lo que encontraría debajo del suelo.",
+  "Todo comenzó cuando escucharon un ruido extraño mientras caminaban por la sala.",
+  "Al revisar, descubrieron una pequeña puerta escondida debajo de una alfombra.",
+  "La abrieron, y encontraron unas escaleras que descendían hacia la oscuridad.",
+  "Al bajar, descubrieron un pasillo lleno de habitaciones, objetos antiguos y dibujos en las paredes.",
+  "Pero había algo todavía más extraño:",
+  "todas las habitaciones tenían fotografías de la misma familia.",
+  "Incluso había una fotografía de ellos mismos entrando a la casa.",
+  "¿Cómo podía existir una fotografía de algo que acababa de suceder?"],
+})
 SR = 48000
+GAPS = {}
+VOICE = os.environ.get('VOICE', 'es-MX-JorgeNeural'); RATE = os.environ.get('RATE', '+12%'); PITCH = os.environ.get('PITCH', '+3Hz')
 def norm(x): return re.sub(r'[^\wáéíóúñü]', '', x.lower())
 async def main(name):
     sents = SCRIPTS[name]
-    c = edge_tts.Communicate(' '.join(sents), 'es-MX-JorgeNeural', rate='+12%', pitch='+3Hz', boundary='WordBoundary', proxy=PROXY)
+    c = edge_tts.Communicate(' '.join(sents), VOICE, rate=RATE, pitch=PITCH, boundary='WordBoundary', proxy=PROXY)
     b = []
     with open(f'audio/{name}_raw.mp3', 'wb') as f:
         async for ch in c.stream():
             if ch['type'] == 'audio': f.write(ch['data'])
             elif ch['type'] == 'WordBoundary': b.append((ch['text'], ch['offset'] / 1e7, (ch['offset'] + ch['duration']) / 1e7))
+    bb = []  # split multi-word boundaries ("10 segundos") proportionally by length
+    for tx, s0, e0 in b:
+        parts = tx.split(); L = sum(len(p) for p in parts) or 1; acc = s0
+        for p in parts: d = (e0 - s0) * len(p) / L; bb.append((p, acc, acc + d)); acc += d
+    b = bb
     words, j = [], 0
     for si, s in enumerate(sents):
         for tk in s.split():
@@ -102,7 +160,7 @@ async def main(name):
     for w in words: segs.setdefault(w['seg'], [w['s'], w['e']]); segs[w['seg']][1] = w['e']
     pieces, outt, shift = [np.zeros(int(.05 * SR), np.float32)], .05, {}
     for k in sorted(segs):
-        s, e = segs[k]; e += .08; gap = .5 if k in (0, len(segs) - 2) else .36
+        s, e = segs[k]; e += .08; gap = GAPS.get(name, {}).get(k, .5 if k in (0, len(segs) - 2) else .36)
         shift[k] = outt - s
         pieces += [a[int(s * SR):int(e * SR)], np.zeros(int(gap * SR), np.float32)]; outt += (int(e * SR) - int(s * SR)) / SR + gap
     out = np.concatenate(pieces)

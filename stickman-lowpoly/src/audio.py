@@ -174,6 +174,33 @@ WORD_SFX = {
    (6, 'ciudades', -.2, 'boom', .6), (7, None, 1, 'pop', .7), (8, 'cambia', -.3, 'chime', .9), (9, 'accidentes', .35, 'thud', 1), (9, 'enfermedades', 0, 'pop', .8), (10, None, 0, 'hum', .7)],
    off=[(10, 12, .4)]),
 }
+WORD_SFX.update({
+ 'gravedad': dict(bpm=116, mood='tense', chords=[(57, 'm'), (53, 'M'), (48, 'M'), (55, 'M')], ev=[
+   (1, 'locura', 0, 'pop', .8), (2, 'flotar', -.2, 'whoosh', .9), (2, None, 1.82, 'tick', .9), (2, None, 3.65, 'tick', .9), (2, None, 5.47, 'tick', .9), (2, None, 7.29, 'tick', .9), (2, None, 9.12, 'tick', .9), (2, None, 10.94, 'tick', .9), (2, None, 12.76, 'tick', .9), (2, None, 14.58, 'tick', .9), (2, None, 16.41, 'tick', .9),
+   (3, 'personas', 0, 'pop', .8), (3, 'autos', 0, 'pop', .8), (3, 'muebles', 0, 'pop', .8), (3, 'océanos', -.1, 'wave', 1.1), (4, None, 0, 'whoosh', .6), (5, 'atmósfera', 0, 'hum', .7),
+   (6, None, 0, 'riser', .8), (7, 'regresara', 0, 'boom', 1.0), (7, 'caer', -.1, 'whoosh_dn', 1), (7, 'caer', .9, 'thud', 1.3), (7, 'caer', .95, 'boom', .8), (8, 'enormes', 0, 'rumble', .8), (9, None, .3, 'pop', .6)],
+   off=[(6, 8, .35)]),
+ 'diamantes': dict(bpm=100, mood='dream', chords=[(53, 'M'), (57, 'm'), (50, 'm'), (55, 'M')], ev=[
+   (0, None, .1, 'chime', .9), (0, 'diamantes', 0, 'ding', .7), (1, 'neptuno', -.1, 'whoosh', .7), (1, 'neptuno', 0, 'boom', .5), (2, 'carbono', -.1, 'pop', .6), (2, 'diamantes', -.1, 'chime', 1),
+   (3, 'presión', 0, 'hum', .7), (3, 'comprima', 0, 'crunch', 1), (3, 'diamantes', -.1, 'ding', 1), (4, None, 0, 'riser', .7), (5, None, 0, 'whoosh_dn', .9), (5, 'lluvia', 0, 'chime', .6),
+   (6, None, 0, 'pop', .6), (7, 'directamente', -.1, 'thud', 1), (8, None, .3, 'chime', .8)],
+   off=[(6, 8, .4)]),
+ 'volcanes': dict(bpm=112, mood='tense', chords=[(50, 'm'), (46, 'M'), (53, 'M'), (48, 'M')], ev=[
+   (0, None, .3, 'rumble', 1), (0, None, .9, 'boom', .6), (1, 'despertar', .2, 'pop', .6), (1, 'volcanes', -.1, 'boom', .8), (1, 'volcanes', .3, 'pop', .5), (1, 'erupción', 0, 'pop', .5), (1, 'tiempo', 0, 'pop', .5),
+   (2, None, 0, 'rumble', .8), (3, 'evacuadas', -.3, 'siren', 1), (4, 'gases', 0, 'whoosh', .8), (4, 'atmósfera', 0, 'rumble', .7), (5, 'vuelos', -.2, 'glitch', .4), (5, 'contaminar', 0, 'whoosh_dn', .5),
+   (5, 'respiración', -.5, 'thud', .5), (6, None, 0, 'hum', .8), (7, 'luz', 0, 'whoosh_dn', .6), (7, 'clima', -.2, 'wave', .6), (8, 'crisis', -.1, 'boom', 1), (8, 'crisis', 0, 'siren', .6), (9, 'hipotético', 0, 'ding', 1)],
+   off=[(6, 7, .4), (9, 10, .7)]),
+ 'yamaguchi': dict(bpm=88, mood='tense', chords=[(52, 'm'), (48, 'M'), (55, 'M'), (50, 'M')], ev=[
+   (0, None, 0, 'rumble', 1), (0, 'tres', -.1, 'thud', .8), (1, 'tsutomu', -.2, 'chime', .6), (2, '6', -.1, 'click', .6), (2, 'bomba', -.05, 'boom', 1.3), (2, 'bomba', 0, 'rumble', 1), (3, 'sobrevivir', 0, 'chime', .6),
+   (4, None, 0, 'hum', .8), (5, None, 0, 'cart', .8), (5, 'nagasaki', 0, 'whoosh', .5), (6, '9', -.1, 'click', .6), (6, 'explotó', -.05, 'boom', 1.3), (6, 'explotó', 0, 'rumble', 1),
+   (7, None, 0, 'riser', .6), (7, 'sobrevivir', 0, 'chime', .8), (8, 'oficialmente', -.1, 'thud', .7), (9, None, .2, 'chime', .6)],
+   off=[(2, 3, .45), (4, 5, .4), (6, 7, .45)]),
+ 'sotano': dict(bpm=90, mood='tense', chords=[(52, 'm'), (48, 'M'), (50, 'm'), (47, 'M')], ev=[
+   (0, None, .1, 'hum', .8), (0, 'casa', -.15, 'whoosh', .5), (0, 'debajo', -.1, 'riser', .5), (1, 'ruido', 0, 'crunch', 1.2), (1, 'ruido', .1, 'thud', .8), (2, 'revisar', 0, 'cart', .5), (2, 'puerta', 0, 'boom', .6),
+   (3, 'abrieron', 0, 'cart', .6), (3, 'oscuridad', 0, 'hum', .9), (4, 'habitaciones', 0, 'whoosh', .4), (5, None, 0, 'riser', .6), (6, 'misma', 0, 'boom', .7), (7, 'entrando', -.1, 'click', 1.2), (7, 'entrando', 0, 'glitch', .6),
+   (8, 'suceder', 0, 'riser', .6), (8, 'suceder', 1.15, 'click', 1.3), (8, 'suceder', 1.17, 'glitch', .8), (8, 'suceder', 1.2, 'boom', .6)],
+   off=[(5, 9, .35)]),
+})
 def word_cfg(name):
     d = json.load(open(f'src/{name}_words.json')); Wd = d['words']; c = WORD_SFX[name]
     import re

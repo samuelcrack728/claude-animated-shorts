@@ -9,6 +9,11 @@ with word-synced subtitles, a synthesized music bed and SFX. Rendered headless w
 | GTA 6 en la vida real | `web/gta.js` | ElevenLabs (`audio/gta.mp3`) |
 | 100 años en el futuro | `web/futuro.js` | ElevenLabs (`audio/futuro.mp3`) |
 | Un mundo sin humanos | `web/humanos.js` | edge-tts `es-MX-JorgeNeural` (`src/tts_humanos.py`) |
+| Gravedad 10 segundos | `web/gravedad.js` | edge-tts `es-MX-JorgeNeural` +14% / +6Hz (`RATE=+14% PITCH=+6Hz python3 src/tts.py gravedad`) |
+| Lluvia de diamantes (Neptuno) | `web/diamantes.js` | edge-tts, same settings |
+| Todos los volcanes despiertan | `web/volcanes.js` | edge-tts, same settings |
+| Tsutomu Yamaguchi | `web/yamaguchi.js` | edge-tts, same settings |
+| La puerta bajo la casa | `web/sotano.js` | edge-tts, same settings |
 
 Audio files are not committed: put the voice MP3s in `audio/` before rebuilding.
 
