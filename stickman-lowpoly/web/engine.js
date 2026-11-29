@@ -508,7 +508,8 @@ export function drawSubs(chunks, t, y = 1330, opts = {}) {
 }
 
 // ---------- frame loop ----------
-// video = { duration, sets:{name:Group}, shots:[{a,b,set,env,update(t,lt,p)}], overlay(t,shot), words }
+// video = { duration, sets:{name:Group}, shots:[{a,b,set,env,update(t,lt,p)}], overlay(t,shot), words,
+//          render(t,shot)? (cartoon look: look.render), caption(t,shot)? (cartoon look: look.drawWord) }
 export function run(video) {
   for (const k in video.sets) { scene.add(video.sets[k]); video.sets[k].visible = false; }
   const chunks = buildChunks(video.words);
@@ -520,11 +521,11 @@ export function run(video) {
     if (shot.set !== lastSet) { for (const k in video.sets) video.sets[k].visible = k === shot.set; lastSet = shot.set; }
     if (shot.env) setEnv(shot.env);
     shot.update(t, t - shot.a, clamp((t - shot.a) / (shot.b - shot.a)));
-    renderer.render(scene, camera);
+    if (video.render) video.render(t, shot); else renderer.render(scene, camera);
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.drawImage(renderer.domElement, 0, 0);
     if (video.overlay) video.overlay(t, shot);
-    drawSubs(chunks, t, video.subY || 1330);
+    if (video.caption) video.caption(t, shot); else drawSubs(chunks, t, video.subY || 1330);
     return out.toDataURL('image/jpeg', quality);
   };
   window.__ready = true;

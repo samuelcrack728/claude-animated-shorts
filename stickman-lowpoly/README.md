@@ -9,8 +9,30 @@ with word-synced subtitles, a synthesized music bed and SFX. Rendered headless w
 | GTA 6 en la vida real | `web/gta.js` | ElevenLabs (`audio/gta.mp3`) |
 | 100 años en el futuro | `web/futuro.js` | ElevenLabs (`audio/futuro.mp3`) |
 | Un mundo sin humanos | `web/humanos.js` | edge-tts `es-MX-JorgeNeural` (`src/tts_humanos.py`) |
+| Demo estilo cartoon 3D | `web/demo_estilo.js` | sin voz (tiempos de palabra sintéticos) |
 
 Audio files are not committed: put the voice MP3s in `audio/` before rebuilding.
+
+## Estilo por defecto desde 2026-11-29: cartoon 3D
+Todos los videos nuevos usan este estilo (los anteriores siguen en low poly). Demo: `web/demo_estilo.js`.
+Referencia estudiada: `../references/STYLE_BIBLE.md` y `../references/reports/` (solo estudio, nunca copiar guiones, personajes ni tomas).
+
+- **Personajes** (`web/toon.js`, clase `Toon`, misma API de poses que `Stick`): cabeza blanca grande en forma de frijol
+  (~3.5 cabezas de alto), tinta casi negra más gruesa abajo, sombra suave en media luna, cuerpo de color en forma de
+  frijol con ropa (rayas, chaleco, corbata, cinturón), brazos y piernas de un trazo fino, manos de punto, pies cortos.
+  Caras: `neutral` (párpados a media asta), `smug`, `stern`, `happy`, `content`, `grin`, `smile`, `shock`, `scared`,
+  `sad`, `pain`, `sleep`, `think`. Sin rubor, sin brillos en los ojos. Gorros: `flatcap` (+`hatStripes`), `cap`,
+  `helmet`, `band`, `tophat`, `cowboy`, `chef`, `beanie`; pelo `side`, `bowl`, `spiky`, `bun`.
+- **Mundo** (`web/look.js`): nada de low poly. Geometría suave con texturas pintadas (`paint(color, 'sand'|'rockStrata'|
+  'wood'|'stone'|'gravel'|'grass'|'tiles'|'metal'|'plaster'|'grain')`, proyección triplanar), colores saturados,
+  luz cálida + sombras azuladas, niebla del color del horizonte, cielo en degradado.
+- **Post** (`L.render(lens)`): línea de tinta en siluetas y pliegues del 3D → desenfoque de lente en lo que no está
+  en foco (`focus` en metros, `blur` 8-14 px en primeros planos, 0 en planos generales) → grado (saturación, viñeta) →
+  personajes encima. Efectos (fuego, chispas, estrellas) también son tarjetas 2D planas (capa 1).
+- **Cámara**: casi siempre quieta con un push-in lento; movimientos con ease-out; cortes solo al cambiar de lugar;
+  sacudidas que alternan signo en impactos; inclinaciones de 3-5° en momentos dramáticos.
+- **Subtítulos** (`L.drawWord`): UNA palabra a la vez, minúsculas como se dice, blanca, borde negro, Nunito Black,
+  en y≈1215 (debajo de las caras, sobre los torsos). Ilustrar cada frase literalmente.
 
 ## Files
 - `web/engine.js` — renderer, low-poly builders (buildings, trees, palms, cars, globe, clouds), `Stick` stickman class
