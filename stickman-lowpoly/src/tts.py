@@ -78,6 +78,16 @@ SCRIPTS.update({
   "Aunque nadie envejece, las personas todavía pueden morir por accidentes y enfermedades.",
   "La humanidad no consiguió la vida eterna...",
   "Solo consiguió dejar de envejecer."],
+ 'lluvia': ["¿Te imaginas vivir en un lugar donde puede llover durante días enteros y el sol parece desaparecer?",
+  "Pues este lugar existe y se encuentra en India.",
+  "Se llama Mawsynram y es considerado uno de los lugares más lluviosos del planeta.",
+  "Pero, ¿por qué llueve tanto?",
+  "Todo se debe a los vientos húmedos del océano Índico, que chocan contra enormes montañas y provocan lluvias extraordinarias.",
+  "¡En promedio, este lugar recibe alrededor de once mil milímetros de lluvia al año!",
+  "Para que te hagas una idea, es una cantidad impresionante de agua cayendo sobre una misma región.",
+  "Sus habitantes han aprendido a vivir entre lluvias intensas, vegetación abundante y paisajes cubiertos de nubes.",
+  "Y aunque parezca increíble, no llueve así durante todo el año: la mayor parte de las precipitaciones ocurre durante la temporada del monzón.",
+  "¿Podrías vivir en un lugar donde la lluvia forma parte de casi todos tus días?"],
 })
 SR = 48000
 def norm(x): return re.sub(r'[^\wáéíóúñü]', '', x.lower())

@@ -75,7 +75,14 @@ def cartroll(d=2.5):
 def crunch():
     tt = t_(.25); return hp_fast(noise(.25), 1500) * np.exp(-tt * 18) * .5
 def cash(): return ding(1760) * .8
-SFX = dict(crickets=crickets, ring=ring, cart=cartroll, crunch=crunch, cash=cash, whoosh=whoosh, whoosh_dn=lambda: whoosh(.6, False), boom=boom, thud=thud, screech=screech, rumble=rumble, ding=ding, glitch=glitch, riser=riser, pop=pop, siren=siren, chime=chime, wave=wave_sfx, tick=tick, hum=hum, click=camera_click)
+def rain(d=6):  # soft rain bed: filtered noise + random droplet ticks
+    n = lp_fast(hp_fast(noise(d), 400), 5200) * .55
+    for _ in range(int(d * 40)):
+        j = rng.integers(0, int((d - .05) * SR)); tk = t_(.03); n[j:j + len(tk)] += np.sin(2 * np.pi * rng.uniform(1800, 4200) * tk) * np.exp(-tk * 160) * rng.uniform(.1, .35)
+    return n * env(len(n), .8, 1.2)
+def thunder(d=3.2):
+    tt = t_(d); return lp_fast(noise(d), 260) * np.exp(-tt * 1.3) * (1 + .6 * np.sin(tt * 9)) * 1.6
+SFX = dict(rain=rain, thunder=thunder, crickets=crickets, ring=ring, cart=cartroll, crunch=crunch, cash=cash, whoosh=whoosh, whoosh_dn=lambda: whoosh(.6, False), boom=boom, thud=thud, screech=screech, rumble=rumble, ding=ding, glitch=glitch, riser=riser, pop=pop, siren=siren, chime=chime, wave=wave_sfx, tick=tick, hum=hum, click=camera_click)
 
 # ---------- MUSIC ----------
 NOTE = lambda m: 440 * 2 ** ((m - 69) / 12)
@@ -169,6 +176,12 @@ WORD_SFX = {
    (0, None, 0, 'cash', 1), (1, 'millón', -.3, 'cash', 1), (2, None, 0, 'chime', .8), (3, 'mansión', 0, 'pop', .9), (3, 'autos', 0, 'pop', .9), (3, 'isla', 0, 'pop', .9), (4, None, .2, 'chime', .7), (5, 'llamada', -.3, 'ring', 1),
    (7, 'disfruta', -.1, 'glitch', .6), (7, 'disfruta', -.1, 'boom', .7), (8, 'llegando', 0, 'cash', .9), (9, None, .1, 'pop', .6), (10, None, 0, 'tick', .8), (10, 'todo', 0, 'boom', .9)],
    off=[(5, 8, .3)]),
+ 'lluvia': dict(bpm=96, mood='dream', chords=[(52, 'm'), (48, 'M'), (55, 'M'), (50, 'M')], ev=[
+   (0, None, 0, 'rain', .9), (0, 'desaparecer', -.3, 'whoosh_dn', .6), (1, 'India', -.2, 'pop', .8), (1, 'India', 0, 'chime', .6), (2, 'Mawsynram', 0, 'pop', .9), (2, 'lluviosos', 0, 'rain', 1),
+   (3, None, 0, 'thunder', 1), (4, 'vientos', -.3, 'whoosh', .9), (4, 'chocan', 0, 'boom', .8), (4, 'lluvias', 0, 'rain', 1.1), (4, 'extraordinarias', 0, 'thunder', .7),
+   (5, 'once', -.1, 'riser', .5), (5, 'milímetros', 0, 'ding', .9), (6, 'agua', 0, 'wave', .7), (6, 'cayendo', 0, 'rain', 1), (7, None, 0, 'rain', .8), (7, 'nubes', 0, 'chime', .6),
+   (8, 'increíble', 0, 'pop', .7), (8, 'monzón', -.3, 'whoosh', .8), (8, 'monzón', 0, 'thunder', .9), (9, None, 0, 'rain', .7), (9, 'días', 0, 'chime', .8)],
+   off=[(3, 4, .45), (9, 10, .5)]),
  'edad': dict(bpm=104, mood='dream', chords=[(53, 'M'), (57, 'm'), (50, 'm'), (55, 'M')], ev=[
    (0, None, 0, 'chime', .8), (1, 'envejecer', -.2, 'pop', .7), (2, None, 0, 'cash', .5), (3, None, 0, 'chime', .8), (4, 'siglos', 0, 'whoosh', .5), (4, 'cosa', -.8, 'rumble', 1), (4, 'cosa', -.8, 'riser', .6), (5, None, 0, 'whoosh', .6),
    (6, 'ciudades', -.2, 'boom', .6), (7, None, 1, 'pop', .7), (8, 'cambia', -.3, 'chime', .9), (9, 'accidentes', .35, 'thud', 1), (9, 'enfermedades', 0, 'pop', .8), (10, None, 0, 'hum', .7)],
