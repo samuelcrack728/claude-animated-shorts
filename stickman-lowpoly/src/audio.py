@@ -159,6 +159,13 @@ def pueblo_cfg():
 
 # word-anchored SFX for the TTS videos: (seg, word or None for segment start, offset, sfx, level)
 WORD_SFX = {
+ 'firmas': dict(bpm=112, mood='fun', chords=[(55, 'M'), (52, 'm'), (48, 'M'), (50, 'M')], ev=[
+   (0, None, 0, 'pop', .6), (1, 'cédula', 0, 'tick', .7), (1, 'continuar', 0, 'pop', .8), (1, 'continuar', .45, 'whoosh', .5),
+   (2, 'nombre', 0, 'tick', .7), (2, 'teléfono', 0, 'tick', .7), (2, 'municipio', 0, 'pop', .6), (2, 'antioquia', .4, 'pop', .6),
+   (3, 'aceptas', 0, 'pop', .8), (3, 'registrarme', 0, 'pop', .8), (3, 'empezar', .45, 'whoosh', .5), (4, 'listo', 0, 'chime', .9),
+   (5, 'cédula', 0, 'tick', .7), (5, 'nombre', 0, 'tick', .7), (5, 'municipio', 0, 'pop', .6), (5, 'teléfono', 0, 'tick', .7), (5, 'guardar', 0, 'pop', .9),
+   (6, 'suma', 0, 'ding', .9), (7, 'copias', 0, 'pop', .9), (7, 'whatsapp', 0, 'chime', .7), (8, None, 0, 'cash', .6)],
+   off=[(1, 8, .75)]),
  'dolar': dict(bpm=120, mood='fun', chords=[(57, 'm'), (53, 'M'), (55, 'M'), (52, 'm')], ev=[
    (1, 'calle', -.1, 'cash', .9), (2, 'vendedor', 0, 'cash', .7), (2, 'mansión', -.25, 'whoosh', .8), (2, 'mansión', .05, 'boom', 1.0), (3, None, 0, 'pop', .7), (3, 'cualquier', 0, 'chime', .9),
    (4, 'carro', -.2, 'pop', .9), (4, 'casa', -.2, 'pop', .9), (4, 'avión', -.2, 'pop', .9), (4, 'avión', 0, 'whoosh', .7), (5, None, 0, 'hum', .7), (6, 'compra', 0, 'glitch', .4), (6, 'billete', 0, 'glitch', .5), (6, 'pequeño', 0, 'glitch', .6),

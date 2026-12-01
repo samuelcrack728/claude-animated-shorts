@@ -89,6 +89,17 @@ SCRIPTS.update({
   "Y aunque parezca increíble, no llueve así durante todo el año: la mayor parte de las precipitaciones ocurre durante la temporada del monzón.",
   "¿Podrías vivir en un lugar donde la lluvia forma parte de casi todos tus días?"],
 })
+SCRIPTS.update({
+ 'firmas': ["¿Quieres apoyar con tu firma? Te enseño cómo hacerlo en menos de un minuto.",
+  "Primero, entra al enlace, escribe tu número de cédula y toca continuar.",
+  "Si es tu primera vez, te pide registrarte: escribe tu nombre completo, tu teléfono y elige tu municipio de Antioquia.",
+  "Marca que aceptas los términos y condiciones, y toca registrarme y empezar.",
+  "¡Listo! Ya tienes tu cuenta, y ahora puedes cargar las firmas de otras personas.",
+  "Escribe la cédula, el nombre completo, el municipio y el teléfono de quien firma, y toca guardar.",
+  "Cada firma guardada suma en tu contador de registros.",
+  "Y con el botón azul copias tu enlace para referidos y lo compartes por WhatsApp.",
+  "¡Entra ya y súmate con tu firma!"],
+})
 SR = 48000
 def norm(x): return re.sub(r'[^\wáéíóúñü]', '', x.lower())
 async def main(name):
