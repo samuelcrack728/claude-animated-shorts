@@ -98,19 +98,19 @@ def music(dur, bpm, chords, mood):
         pad = lp_fast(pad, 1200 if mood != 'dream' else 1800) * env(len(tt), .3, .3) * 0.22
         out[i0:i0 + len(tt)] += pad
         # bass 8ths
-        for k in range(8):
-            ts = t0 + k * beat / 2; tb = t_(beat / 2 * .9)
+        for k in range(8 if mood != 'calm' else 2):
+            ts = t0 + k * beat * (.5 if mood != 'calm' else 2); tb = t_(beat / 2 * .9)
             bs = np.sin(2 * np.pi * NOTE(root - 12) * tb) + .3 * saw(NOTE(root - 12), tb)
             j = int(ts * SR); out[j:j + len(tb)] += bs * np.exp(-tb * 6) * 0.28
         # arp plucks 16ths
         seq = [0, 1, 2, 1, 2, 0, 1, 2] if mood != 'tense' else [0, 2, 1, 2, 0, 2, 1, 0]
-        for k in range(16):
-            ts = t0 + k * beat / 4; tp = t_(.22)
+        for k in range(16 if mood != 'calm' else 4):
+            ts = t0 + k * beat / (4 if mood != 'calm' else 1); tp = t_(.22)
             f = NOTE(root + 24 + tri[seq[k % 8]])
             pl = (np.sign(np.sin(2 * np.pi * f * tp)) * .3 + np.sin(2 * np.pi * f * tp)) * np.exp(-tp * 18)
             j = int(ts * SR); out[j:j + len(tp)] += pl * 0.06
         # drums
-        for k in range(4):
+        for k in range(4 if mood != 'calm' else 0):
             ts = t0 + k * beat; j = int(ts * SR)
             kk = thud(.3) * .55; out[j:j + len(kk)] += kk
             hh = hp_fast(noise(.05), 6000) * np.exp(-t_(.05) * 80) * .12; jh = int((ts + beat / 2) * SR); out[jh:jh + len(hh)] += hh
@@ -159,6 +159,11 @@ def pueblo_cfg():
 
 # word-anchored SFX for the TTS videos: (seg, word or None for segment start, offset, sfx, level)
 WORD_SFX = {
+ 'firmas_serio': dict(bpm=84, mood='calm', intro=[], chords=[(53, 'M'), (57, 'm'), (50, 'm'), (55, 'M')], ev=[
+   (1, 'cédula', 0, 'tick', .5), (1, 'continuar', 0, 'tick', .6), (2, 'nombre', 0, 'tick', .5), (2, 'teléfono', 0, 'tick', .5), (2, 'municipio', 0, 'tick', .5),
+   (3, 'acepte', 0, 'tick', .6), (3, 'registrarme', 0, 'tick', .6), (5, 'cédula', 0, 'tick', .5), (5, 'nombre', 0, 'tick', .5), (5, 'municipio', 0, 'tick', .5),
+   (5, 'teléfono', 0, 'tick', .5), (5, 'guardar', 0, 'tick', .6), (6, 'suma', 0, 'ding', .45), (7, 'copiar', 0, 'tick', .6), (8, None, 0, 'chime', .4)],
+   off=[(0, 9, .6)]),
  'firmas': dict(bpm=112, mood='fun', chords=[(55, 'M'), (52, 'm'), (48, 'M'), (50, 'M')], ev=[
    (0, None, 0, 'pop', .6), (1, 'cédula', 0, 'tick', .7), (1, 'continuar', 0, 'pop', .8), (1, 'continuar', .45, 'whoosh', .5),
    (2, 'nombre', 0, 'tick', .7), (2, 'teléfono', 0, 'tick', .7), (2, 'municipio', 0, 'pop', .6), (2, 'antioquia', .4, 'pop', .6),
@@ -203,7 +208,7 @@ def word_cfg(name):
         return [x for x in Wd if x['seg'] == k and n(x['w']) == n(w)][0]['s']
     segst = lambda k: at(k, None) if any(x['seg'] == k for x in Wd) else d['duration'] + .6
     dur = d['duration'] + .6
-    sfx = [(0.0, 'boom', .7), (0.02, 'whoosh', .7)] + [(max(0, at(k, w) + o), kind, lv) for k, w, o, kind, lv in c['ev']]
+    sfx = c.get('intro', [(0.0, 'boom', .7), (0.02, 'whoosh', .7)]) + [(max(0, at(k, w) + o), kind, lv) for k, w, o, kind, lv in c['ev']]
     off = [(segst(a) - .1, min(dur, segst(b)), lv) for a, b, lv in c['off']]
     return dict(dur=dur, bpm=c['bpm'], mood=c['mood'], chords=c['chords'], voicefile=d['voice'], music_off=off, sfx=sfx)
 def load_file(path, dur):

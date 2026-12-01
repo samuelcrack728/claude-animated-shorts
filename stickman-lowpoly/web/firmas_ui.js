@@ -117,24 +117,25 @@ const typed = (s, a, b, t) => t < a ? '' : s.slice(0, Math.round(s.length * clam
 const pulse = (t, t0) => (t > t0 - .05 && t < t0 + .35) ? Math.sin(clamp((t - t0 + .05) / .4) * Math.PI) : 0;
 const fade = (t, a, b, k = .25) => clamp((t - a) / k) * clamp((b - t) / k);
 
-export function makeTimeline({ T, SEG }) {
+export function makeTimeline({ T, SEG }, words = {}) {
+  const w = Object.assign({ escribe: 'escribe', aceptas: 'aceptas', copias: 'copias', fin: 'entra' }, words);
   const tCont = T(1, 'continuar'), tReg = tCont + .45;
   const tEmp = T(3, 'registrarme'), tPan = T(3, 'empezar') + .45;
-  const tGuard = T(5, 'guardar'), tSaved = tGuard + .35, tCopy = T(7, 'copias');
+  const tGuard = T(5, 'guardar'), tSaved = tGuard + .35, tCopy = T(7, w.copias);
   const M1 = [T(2, 'municipio') - .1, T(2, 'antioquia') + .55], M2 = [T(5, 'municipio') - .1, T(5, 'teléfono') - .15];
   // finger keyframes: [time, screen-x, screen-y] (logical coords)
   const at = (scr, k, dx = 0, dy = 0) => { const c = center(R[scr][k]); return [c[0] + dx, c[1] + dy]; };
   const ddItem = (scr, k, i) => { const r = R[scr][k]; return [r[0] + 200, r[1] + r[3] + 20 + i * 82 + 41]; };
   const keys = [
-    [SEG(1) + .2, ...at('login', 'cedula', 200)], [T(1, 'escribe'), ...at('login', 'cedula', 120)], [tCont - .05, ...at('login', 'continuar', 150)],
+    [SEG(1) + .2, ...at('login', 'cedula', 200)], [T(1, w.escribe), ...at('login', 'cedula', 120)], [tCont - .05, ...at('login', 'continuar', 150)],
     [T(2, 'nombre') - .1, ...at('registro', 'nombre', 180)], [T(2, 'teléfono') - .1, ...at('registro', 'telefono', 180)], [M1[0] + .05, ...at('registro', 'municipio', 180)],
-    [M1[1] - .3, ...ddItem('registro', 'municipio', 0)], [T(3, 'aceptas'), ...at('registro', 'check')], [tEmp - .05, ...at('registro', 'registrar', 150)],
+    [M1[1] - .3, ...ddItem('registro', 'municipio', 0)], [T(3, w.aceptas), ...at('registro', 'check')], [tEmp - .05, ...at('registro', 'registrar', 150)],
     [T(4, 'cargar'), ...at('panel', 'cedula', 250)],
     [T(5, 'cédula') - .1, ...at('panel', 'cedula', 180)], [T(5, 'nombre') - .1, ...at('panel', 'nombre', 180)], [M2[0] + .05, ...at('panel', 'municipio', 180)],
     [M2[1] - .3, ...ddItem('panel', 'municipio', 1)], [T(5, 'teléfono') + .05, ...at('panel', 'telefono', 180)], [tGuard - .05, ...at('panel', 'guardar', 150)],
-    [T(6, 'contador'), ...at('panel', 'count', 200, 40)], [tCopy - .05, ...at('panel', 'copiar', 120)], [T(8, 'entra'), 700, 1250],
+    [T(6, 'contador'), ...at('panel', 'count', 200, 40)], [tCopy - .05, ...at('panel', 'copiar', 120)], [T(8, w.fin), 700, 1250],
   ];
-  const taps = [T(1, 'escribe'), tCont, T(2, 'nombre'), T(2, 'teléfono'), M1[0] + .05, M1[1] - .3, T(3, 'aceptas'), tEmp, T(5, 'cédula'), T(5, 'nombre'), M2[0] + .05, M2[1] - .3, T(5, 'teléfono') + .05, tGuard, tCopy].map(x => x + .02);
+  const taps = [T(1, w.escribe), tCont, T(2, 'nombre'), T(2, 'teléfono'), M1[0] + .05, M1[1] - .3, T(3, w.aceptas), tEmp, T(5, 'cédula'), T(5, 'nombre'), M2[0] + .05, M2[1] - .3, T(5, 'teléfono') + .05, tGuard, tCopy].map(x => x + .02);
   function finger(t) {
     let i = keys.findIndex(k => k[0] > t); if (i < 0) i = keys.length;
     const nxt = keys[Math.min(i, keys.length - 1)], prv = keys[Math.max(0, i - 1)];
@@ -148,9 +149,9 @@ export function makeTimeline({ T, SEG }) {
     const st = { f: {}, press: {}, blink: (t * 1.6) % 1 };
     if (t < tReg) {
       st.screen = 'login';
-      if (t > T(1, 'escribe')) st.focus = 'cedula';
+      if (t > T(1, w.escribe)) st.focus = 'cedula';
       st.f.cedula = typed('12.345.678', T(1, 'número'), T(1, 'cédula') + .45, t);
-      st.press.continuar = pulse(t, tCont); if (t > SEG(1) && t < T(1, 'escribe')) st.glow = 'cedula';
+      st.press.continuar = pulse(t, tCont); if (t > SEG(1) && t < T(1, w.escribe)) st.glow = 'cedula';
     } else if (t < tPan) {
       st.screen = 'registro';
       st.f.nombre = typed('Laura Gómez', T(2, 'nombre'), T(2, 'completo') + .4, t);
@@ -158,7 +159,7 @@ export function makeTimeline({ T, SEG }) {
       if (t > M1[1]) st.f.municipio = 'Medellín';
       st.focus = t > M1[0] ? null : t > T(2, 'teléfono') ? 'telefono' : t > T(2, 'nombre') ? 'nombre' : null;
       st.dd = { key: 'municipio', a: fade(t, M1[0], M1[1]), hi: t > M1[1] - .3 ? 0 : -1 };
-      st.check = t > T(3, 'aceptas') + .05; if (t > SEG(3) - .2 && t < T(3, 'aceptas')) st.glow = 'check';
+      st.check = t > T(3, w.aceptas) + .05; if (t > SEG(3) - .2 && t < T(3, w.aceptas)) st.glow = 'check';
       st.press.registrar = pulse(t, tEmp);
     } else {
       st.screen = 'panel';
@@ -183,15 +184,16 @@ export function makeTimeline({ T, SEG }) {
 }
 
 // pointing hand (fingertip at 0,0), drawn on a 2D context; s = scale, press 0..1
-export function drawHand(g, x, y, s = 1, press = 0, alpha = 1) {
+export function drawHand(g, x, y, s = 1, press = 0, alpha = 1, flat = false) {
   if (alpha <= 0) return;
   g.save(); g.globalAlpha = alpha; g.translate(x, y); g.scale(s * (1 - .1 * press), s * (1 - .1 * press));
-  if (press > 0) { g.beginPath(); g.arc(0, 0, 40 + 50 * press, 0, 7); g.lineWidth = 8; g.strokeStyle = `rgba(255,255,255,${.8 * press})`; g.stroke(); }
+  if (press > 0) { g.beginPath(); g.arc(0, 0, 40 + 50 * press, 0, 7); g.lineWidth = 8; g.strokeStyle = flat ? `rgba(59,140,245,${.9 * press})` : `rgba(255,255,255,${.8 * press})`; g.stroke(); }
+  const skin = flat ? '#f7f8fb' : '#ffd9b8', ink = flat ? '#4a5266' : '#1c1519', cuff = flat ? '#4a5266' : '#3b8cf5';
   g.rotate(-.35); g.lineJoin = 'round'; g.lineCap = 'round';
   const p = () => { g.beginPath(); g.roundRect(-16, 0, 32, 110, 16); g.roundRect(-30, 80, 110, 120, 34); g.roundRect(12, 70, 30, 60, 14); g.roundRect(40, 78, 30, 56, 14); };
   g.save(); g.translate(5, 7); p(); g.fillStyle = 'rgba(0,0,0,.35)'; g.fill(); g.restore();
-  p(); g.fillStyle = '#ffd9b8'; g.fill(); g.lineWidth = 7; g.strokeStyle = '#1c1519'; g.stroke();
-  g.beginPath(); g.roundRect(-16, 0, 32, 110, 16); g.fillStyle = '#ffd9b8'; g.fill(); g.stroke();
-  g.beginPath(); g.roundRect(-30, 200, 110, 60, 10); g.fillStyle = '#3b8cf5'; g.fill(); g.stroke();
+  p(); g.fillStyle = skin; g.fill(); g.lineWidth = flat ? 5 : 7; g.strokeStyle = ink; g.stroke();
+  g.beginPath(); g.roundRect(-16, 0, 32, 110, 16); g.fillStyle = skin; g.fill(); g.stroke();
+  g.beginPath(); g.roundRect(-30, 200, 110, 60, 10); g.fillStyle = cuff; g.fill(); g.stroke();
   g.restore();
 }

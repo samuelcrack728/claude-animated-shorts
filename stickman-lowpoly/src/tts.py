@@ -100,11 +100,25 @@ SCRIPTS.update({
   "Y con el botón azul copias tu enlace para referidos y lo compartes por WhatsApp.",
   "¡Entra ya y súmate con tu firma!"],
 })
+SCRIPTS.update({
+ 'firmas_serio': ["Guía para el registro de firmas. A continuación le explicamos el proceso, paso a paso.",
+  "Paso uno. Ingrese al enlace, escriba su número de cédula y seleccione Continuar.",
+  "Paso dos. Si es su primer ingreso, complete el registro con su nombre completo, su número de teléfono y su municipio de residencia en Antioquia.",
+  "Lea y acepte los términos y condiciones, y seleccione Registrarme y empezar.",
+  "Paso tres. Una vez dentro de su cuenta, podrá cargar las firmas de otras personas.",
+  "Ingrese la cédula, el nombre completo, el municipio y el teléfono de la persona que firma, y seleccione Guardar.",
+  "Paso cuatro. Cada firma guardada se suma al contador de registros de la sesión.",
+  "Paso cinco. Con el botón Copiar enlace para referidos, puede compartir su enlace con otras personas.",
+  "Gracias por su participación."],
+})
+# per-video voice: (voice, rate, pitch); default is the energetic shorts voice
+VOICES = {'firmas_serio': ('es-CO-SalomeNeural', '+0%', '+0Hz')}
 SR = 48000
 def norm(x): return re.sub(r'[^\wáéíóúñü]', '', x.lower())
 async def main(name):
     sents = SCRIPTS[name]
-    c = edge_tts.Communicate(' '.join(sents), 'es-MX-JorgeNeural', rate='+12%', pitch='+3Hz', boundary='WordBoundary', proxy=PROXY)
+    vo, rate, pitch = VOICES.get(name, ('es-MX-JorgeNeural', '+12%', '+3Hz'))
+    c = edge_tts.Communicate(' '.join(sents), vo, rate=rate, pitch=pitch, boundary='WordBoundary', proxy=PROXY)
     b = []
     with open(f'audio/{name}_raw.mp3', 'wb') as f:
         async for ch in c.stream():
