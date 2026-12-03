@@ -173,7 +173,7 @@ SCRIPTS.update({
   "Pero tú vives solo."],
 })
 # per-video voice: (voice, rate, pitch); default is the energetic shorts voice
-VOICES = {'firmas_serio': ('es-CO-SalomeNeural', '+0%', '+0Hz')}
+VOICES = {'firmas_serio': ('es-CO-SalomeNeural', '+0%', '+0Hz'), **{n: ('es-ES-AlvaroNeural', '+10%', '+0Hz') for n in ('identidad', 'factura', 'calais')}}
 SR = 48000
 def norm(x): return re.sub(r'[^\wáéíóúñü]', '', x.lower())
 async def main(name):
