@@ -110,7 +110,7 @@ SCRIPTS['relojes'] = ["En este pueblo, saber la hora estaba prohibido.",
   "¿Que cuánto tiempo lleva?",
   "Es temprano."]
 # per-video voice: (voice, rate, pitch); default is the original draft voice
-VOICES = {'relojes': ('es-MX-JorgeNeural', '+10%', '+6Hz')}
+VOICES = {'relojes': ('es-ES-AlvaroNeural', '+10%', '+0Hz')}
 SR = 48000
 def norm(x): return re.sub(r'[^\wáéíóúñü]', '', x.lower())
 async def main(name):

@@ -117,10 +117,11 @@ void main(){
   depthTest: false, depthWrite: false,
 });
 const dofMat = new THREE.ShaderMaterial({
-  uniforms: { tCol: { value: null }, tDepth: { value: null }, near: { value: .1 }, far: { value: 3000 }, px: { value: new THREE.Vector2(1 / W, 1 / H) }, focus: { value: 5 }, blur: { value: 0 }, sat: { value: 1.08 }, lift: { value: new THREE.Color(0, 0, 0) }, vig: { value: .22 } },
+  uniforms: { tCol: { value: null }, tDepth: { value: null }, near: { value: .1 }, far: { value: 3000 }, px: { value: new THREE.Vector2(1 / W, 1 / H) }, focus: { value: 5 }, blur: { value: 0 }, sat: { value: 1.08 }, lift: { value: new THREE.Color(0, 0, 0) }, vig: { value: .22 }, contrast: { value: 0 }, split: { value: 0 }, grain: { value: 0 }, ca: { value: 0 }, time: { value: 0 } },
   vertexShader: vs,
   fragmentShader: common + `
-uniform sampler2D tCol; uniform float focus, blur, sat, vig; uniform vec3 lift;
+uniform sampler2D tCol; uniform float focus, blur, sat, vig, contrast, split, grain, ca, time; uniform vec3 lift;
+float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
 float coc(float z){ return clamp(blur * abs(1. - focus / z), 0., blur); }
 void main(){
   float z = lin(vUv); float r = coc(z);
@@ -135,7 +136,12 @@ void main(){
     }
   }
   vec3 c = acc / wsum;
+  if (ca > 0.) { vec2 d = (vUv - .5) * ca * px * 1.0; c.r = mix(c.r, texture2D(tCol, vUv + d).r, .85); c.b = mix(c.b, texture2D(tCol, vUv - d).b, .85); }
   float l = dot(c, vec3(.2126, .7152, .0722)); c = mix(vec3(l), c, sat) + lift;
+  // cinematic grade (opt-in): teal shadows / warm highlights, then a soft S-curve
+  if (split > 0.) { float t = smoothstep(.05, .9, l); c += split * mix(vec3(-.02, .025, .06), vec3(.07, .025, -.045), t); }
+  if (contrast > 0.) { vec3 s = c / (1. + c); vec3 sc = s * s * (3. - 2. * s); c = mix(c, sc / max(1. - sc, .02), contrast); }
+  if (grain > 0.) c *= 1. + (hash(vUv * vec2(1080., 1920.) + fract(time * 7.13) * 91.) - .5) * grain;
   vec2 q = vUv - .5; c *= 1. - vig * dot(q * vec2(1., 1.3), q * vec2(1., 1.3)) * 1.6;
   gl_FragColor = vec4(c, 1.);
   #include <tonemapping_fragment>
@@ -148,6 +154,8 @@ const inkQuad = new THREE.Mesh(quadGeo, inkMat), dofQuad = new THREE.Mesh(quadGe
 const quadScene1 = new THREE.Scene(); quadScene1.add(inkQuad);
 const quadScene2 = new THREE.Scene(); quadScene2.add(dofQuad);
 
+// video-wide cinematic grade, merged under each lens: {contrast, split, grain, ca}
+let CINE = {}; export function cine(o) { CINE = o || {}; }
 // lens: {focus: metres (distance to subject), blur: max px at 1080 wide, ink: 0..1, sat, lift: '#hex' added, vig}
 export function render(lens = {}) {
   const near = camera.near, far = camera.far;
@@ -168,7 +176,8 @@ export function render(lens = {}) {
   // 4) lens blur + grade to screen, writing the world depth so the cards are occluded correctly
   dofMat.uniforms.tCol.value = rtInk.texture; dofMat.uniforms.tDepth.value = rtCol.depthTexture;
   dofMat.uniforms.focus.value = lens.focus ?? 6; dofMat.uniforms.blur.value = (lens.blur ?? 0) * W / 1080;
-  dofMat.uniforms.sat.value = lens.sat ?? 1.08; dofMat.uniforms.vig.value = lens.vig ?? .22; dofMat.uniforms.lift.value.set(lens.lift ?? '#000000');
+  dofMat.uniforms.sat.value = lens.sat ?? CINE.sat ?? 1.08; dofMat.uniforms.vig.value = lens.vig ?? .22; dofMat.uniforms.lift.value.set(lens.lift ?? '#000000');
+  const cg = Object.assign({}, CINE, lens); for (const k of ['contrast', 'split', 'grain', 'ca']) dofMat.uniforms[k].value = cg[k] ?? 0; dofMat.uniforms.time.value = E.now();
   renderer.setRenderTarget(null); renderer.clear(); renderer.render(quadScene2, quadCam);
   // 5) 2D cards on top (depth-tested against the world)
   const ac = renderer.autoClear; renderer.autoClear = false;

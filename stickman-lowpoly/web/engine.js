@@ -423,12 +423,15 @@ export const blinkAt = (t, seed = 0) => { const T = 2.3 + (seed % 3) * 0.4; retu
 // ---------- camera ----------
 // studied style: the camera never stops — slow hand-held drift, roll drift and a constant push-in (video.drift)
 let DRIFT = null, NOW = 0, LT = 0;
+export const now = () => NOW;
 export function cam(pos, look, fov = 40, roll = 0) {
   if (DRIFT) {
     const t = NOW; pos = pos.clone();
     pos.x += Math.sin(t * .9) * .035 + Math.sin(t * 2.3 + 1) * .008; pos.y += Math.sin(t * .7 + 1) * .025 + Math.sin(t * 1.9) * .006;
     roll += Math.sin(t * .37) * (DRIFT.roll ?? 1.2) + Math.sin(t * 1.3 + 2) * .15;
     fov *= 1 - Math.min(LT * (DRIFT.push ?? .03), .12);
+    // cut kick: every new shot lands slightly wide and snaps in (energetic, fast-edit feel)
+    if (DRIFT.kick) fov *= 1 + DRIFT.kick * Math.exp(-LT * 11);
   }
   camera.position.copy(pos); camera.up.set(0, 1, 0); camera.lookAt(look);
   if (roll) camera.rotateZ(roll * DEG);

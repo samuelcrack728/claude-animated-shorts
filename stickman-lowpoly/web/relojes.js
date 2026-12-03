@@ -6,6 +6,8 @@ import * as K from './kit.js';
 import { Toon, INK } from './toon.js';
 const { THREE, v3, ss, sss, easeOut, backOut, lerp, shake, clamp, ctx, W, H } = E;
 await L.loadFont();
+// version 3 (2026-12-03): cinematic grade, faster edit, Álvaro voice
+L.cine({ sat: 1.22, contrast: .35, split: 1, grain: .07, ca: 2.2 });
 const { T, CUT, SEG, END, WD } = await K.timing('relojes');
 const DEG = Math.PI / 180;
 const FX = v3(0, 0, -4); // fountain centre
@@ -445,5 +447,5 @@ E.run({
   render: (t, shot) => { E.aimSun(v3(0, 0, -4), 30); L.tint(shot.env.tint); L.render(lens); },
   overlay: (t) => fx(t),
   caption: (t) => L.drawCaption(WD, t, 1200),
-  drift: { roll: 1.2, push: .03 }, xfade: 8 / 30,
+  drift: { roll: 1.4, push: .045, kick: .12 }, xfade: 4 / 30,
 });
