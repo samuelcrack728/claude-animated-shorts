@@ -19,6 +19,9 @@ with word-synced subtitles, a synthesized music bed and SFX. Rendered headless w
 | La isla que rechaza al mundo (cartoon 3D) | `web/isla.js` + `web/toonkit.js` | edge-tts `es-MX-JorgeNeural` (`src/tts.py isla`) |
 | El avión que nunca apareció (MH370) (cartoon 3D) | `web/avion.js` + `web/toonkit.js` | edge-tts `es-MX-JorgeNeural` (`src/tts.py avion`) |
 | Tu vida entera fue una mentira (cartoon 3D) | `web/mentira.js` + `web/toonkit.js` | edge-tts `es-MX-JorgeNeural` (`src/tts.py mentira`) |
+| ¿Y si nadie supiera quién eres? (cartoon 3D) | `web/identidad.js` + `web/toonkit.js` | edge-tts `es-MX-JorgeNeural` (`src/tts.py identidad`) |
+| La factura de algo que nunca compró (cartoon 3D, historia ficticia) | `web/factura.js` + `web/toonkit.js` | edge-tts `es-MX-JorgeNeural` (`src/tts.py factura`) |
+| El engaño que cambió la guerra: Normandía vs. Calais (cartoon 3D) | `web/calais.js` + `web/toonkit.js` | edge-tts `es-MX-JorgeNeural` (`src/tts.py calais`) |
 
 Audio files are not committed: put the voice MP3s in `audio/` before rebuilding.
 
