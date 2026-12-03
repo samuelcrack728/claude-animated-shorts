@@ -111,6 +111,47 @@ SCRIPTS.update({
   "Paso cinco. Con el botón Copiar enlace para referidos, puede compartir su enlace con otras personas.",
   "Gracias por su participación."],
 })
+SCRIPTS.update({
+ 'despertar': ["¡El hombre que despertó después de 19 años!",
+  "Imagina dormirte y despertar cuando el mundo ya no es el mismo...",
+  "En 1969, un hombre llamado Edward se sometió a una operación y pasó años enfrentando graves problemas de salud.",
+  "Pero imagina despertar después de casi dos décadas y descubrir que todo ha cambiado: la tecnología, las personas y hasta la forma de vivir.",
+  "Ahora piensa en esto: ¿qué sería lo primero que intentarías recuperar si perdieras 19 años de tu vida?"],
+ 'mensaje': ["¡El mensaje que recibió toda la humanidad!",
+  "Son las 8 de la mañana y, de repente, todos los teléfonos del planeta reciben exactamente el mismo mensaje.",
+  "No importa si estás en Colombia, Japón o Estados Unidos.",
+  "Todos leen una sola frase:",
+  "«No miren al cielo esta noche».",
+  "Al principio, muchos creen que es una broma.",
+  "Pero los gobiernos empiezan a cancelar vuelos y los observatorios dejan de transmitir.",
+  "Y cuando llega la noche, millones de personas descubren por qué recibieron aquella advertencia.",
+  "¿Qué crees que había en el cielo?"],
+ 'isla': ["¡La isla que rechaza al mundo!",
+  "Existe una isla donde acercarte demasiado puede costarte la vida.",
+  "Se llama Sentinel del Norte y está habitada por los sentineleses, uno de los pueblos más aislados del planeta.",
+  "Han rechazado durante generaciones el contacto con el exterior.",
+  "No quieren turistas, visitas ni tecnología moderna impuesta desde fuera.",
+  "Incluso existen leyes que prohíben acercarse a la isla para protegerlos.",
+  "Pero aquí viene lo más sorprendente: nadie sabe exactamente cómo es su vida cotidiana.",
+  "¿Qué secretos guarda esta isla?"],
+ 'avion': ["¡El avión que nunca apareció!",
+  "Un avión desaparece y, más de diez años después, todavía hay personas buscando respuestas.",
+  "El vuelo MH370 de Malaysia Airlines desapareció el 8 de marzo de 2014 con 239 personas a bordo.",
+  "Los radares perdieron su rastro y comenzó una de las búsquedas más grandes de la historia de la aviación.",
+  "Se encontraron fragmentos que fueron relacionados con el avión, pero nunca se ha localizado su ubicación principal.",
+  "Y la pregunta sigue siendo la misma:",
+  "¿Qué ocurrió realmente con el MH370?"],
+ 'mentira': ["¡Tu vida entera fue una mentira!",
+  "Imagina descubrir que todas las personas que conoces te han estado mintiendo.",
+  "Un día encuentras un teléfono escondido en tu habitación.",
+  "Lo enciendes y descubres una carpeta con cientos de fotografías tuyas.",
+  "Pero hay algo extraño: algunas fueron tomadas antes de que nacieras.",
+  "Abres el último archivo y encuentras un vídeo.",
+  "En él aparece tu propia voz diciendo:",
+  "«Si estás viendo esto, significa que ya descubrieron que lo sabes».",
+  "Y entonces alguien toca la puerta.",
+  "Pero tú vives solo."],
+})
 # per-video voice: (voice, rate, pitch); default is the energetic shorts voice
 VOICES = {'firmas_serio': ('es-CO-SalomeNeural', '+0%', '+0Hz')}
 SR = 48000
@@ -124,6 +165,14 @@ async def main(name):
         async for ch in c.stream():
             if ch['type'] == 'audio': f.write(ch['data'])
             elif ch['type'] == 'WordBoundary': b.append((ch['text'], ch['offset'] / 1e7, (ch['offset'] + ch['duration']) / 1e7))
+    # edge-tts merges numbers with the next word ("19 años"): split those boundaries proportionally
+    sb = []
+    for txt, s0, e0 in b:
+        parts = txt.split()
+        if len(parts) < 2: sb.append((txt, s0, e0)); continue
+        tot = sum(len(x) for x in parts); acc = s0
+        for x in parts: d = (e0 - s0) * len(x) / tot; sb.append((x, acc, acc + d)); acc += d
+    b = sb
     words, j = [], 0
     for si, s in enumerate(sents):
         for tk in s.split():

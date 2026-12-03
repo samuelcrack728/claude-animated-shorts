@@ -14,6 +14,11 @@ with word-synced subtitles, a synthesized music bed and SFX. Rendered headless w
 | Cómo cargar firmas (didáctico 2D, sin personajes) | `web/firmas2.js` (misma voz y mezcla `firmas`) | igual que arriba |
 | Registro de firmas (institucional, sobrio) | `web/firmas3.js` | edge-tts `es-CO-SalomeNeural` (`src/tts.py firmas_serio`), música `calm` |
 | Demo estilo cartoon 3D | `web/demo_estilo.js` | sin voz (tiempos de palabra sintéticos) |
+| El hombre que despertó después de 19 años (cartoon 3D) | `web/despertar.js` + `web/toonkit.js` | edge-tts `es-MX-JorgeNeural` (`src/tts.py despertar`) |
+| El mensaje que recibió toda la humanidad (cartoon 3D) | `web/mensaje.js` + `web/toonkit.js` | edge-tts `es-MX-JorgeNeural` (`src/tts.py mensaje`) |
+| La isla que rechaza al mundo (cartoon 3D) | `web/isla.js` + `web/toonkit.js` | edge-tts `es-MX-JorgeNeural` (`src/tts.py isla`) |
+| El avión que nunca apareció (MH370) (cartoon 3D) | `web/avion.js` + `web/toonkit.js` | edge-tts `es-MX-JorgeNeural` (`src/tts.py avion`) |
+| Tu vida entera fue una mentira (cartoon 3D) | `web/mentira.js` + `web/toonkit.js` | edge-tts `es-MX-JorgeNeural` (`src/tts.py mentira`) |
 
 Audio files are not committed: put the voice MP3s in `audio/` before rebuilding.
 
