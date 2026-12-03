@@ -172,8 +172,23 @@ SCRIPTS.update({
   "Y entonces alguien toca la puerta.",
   "Pero tú vives solo."],
 })
+SCRIPTS.update({
+ 'formulario': ["Guía para diligenciar el formulario de recolección de apoyos. A continuación le explicamos, paso a paso, cómo llenarlo correctamente.",
+  "El formulario se imprime en una sola hoja tamaño oficio. Por el frente va el formulario, y la parte de atrás se mantiene completamente en blanco: allí no se escribe nada.",
+  "La parte superior ya viene impresa con la información del grupo significativo de ciudadanos y el nombre del aspirante. Esa sección no se modifica.",
+  "Antes de firmar, solicite y lea la información del candidato que aparece en el formulario.",
+  "Cada ciudadano diligencia un solo renglón, de su propio puño y letra, con letra legible y clara, sin borrones ni tachones.",
+  "Paso uno. En la casilla Número de cédula, escriba su número completo, con números claros.",
+  "Paso dos. En Nombres y apellidos, escriba en letras mayúsculas. Puede registrar cualquiera de sus nombres, pero siempre su primer apellido.",
+  "Paso tres. En la casilla Firma, firme usted mismo. Un renglón sin firma no cuenta como apoyo.",
+  "Si la persona no sabe escribir, puede colocar su huella dactilar legible en la casilla de firma, y pedir que alguien más registre sus datos, dejando constancia de que se trata de una firma a ruego.",
+  "Si una persona con discapacidad no puede escribir ni colocar su huella, el responsable de la recolección registra sus nombres, apellidos y cédula, y en la casilla de firma deja constancia del tipo de discapacidad.",
+  "Evite estos errores: renglones sin firma, nombres en minúscula, números poco claros, y borrones o tachones.",
+  "Recuerde que la información se valida con la base de datos de la Registraduría, y que los datos personales se tratan conforme a la Ley 1581 de 2012.",
+  "Gracias por su apoyo y por diligenciar el formulario correctamente."],
+})
 # per-video voice: (voice, rate, pitch); default is the energetic shorts voice
-VOICES = {'firmas_serio': ('es-CO-SalomeNeural', '+0%', '+0Hz'), **{n: ('es-ES-AlvaroNeural', '+10%', '+0Hz') for n in ('identidad', 'factura', 'calais')}}
+VOICES = {'firmas_serio': ('es-CO-SalomeNeural', '+0%', '+0Hz'), **{n: ('es-ES-AlvaroNeural', '+10%', '+0Hz') for n in ('identidad', 'factura', 'calais', 'formulario')}}
 SR = 48000
 def norm(x): return re.sub(r'[^\wáéíóúñü]', '', x.lower())
 async def main(name):

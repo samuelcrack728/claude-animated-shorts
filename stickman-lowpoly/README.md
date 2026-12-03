@@ -13,6 +13,7 @@ with word-synced subtitles, a synthesized music bed and SFX. Rendered headless w
 | Cómo cargar firmas (cartoon 3D, tutorial) | `web/firmas.js` + `web/firmas_ui.js` | edge-tts `es-MX-JorgeNeural` (`src/tts.py firmas`) |
 | Cómo cargar firmas (didáctico 2D, sin personajes) | `web/firmas2.js` (misma voz y mezcla `firmas`) | igual que arriba |
 | Registro de firmas (institucional, sobrio) | `web/firmas3.js` | edge-tts `es-CO-SalomeNeural` (`src/tts.py firmas_serio`), música `calm` |
+| Guía del formulario de recolección de apoyos (institucional, papel) | `web/formulario.js` (fuente a mano: `web/fonts/ArchitectsDaughter`, OFL) | edge-tts `es-ES-AlvaroNeural` (`src/tts.py formulario`), música `calm` |
 | Demo estilo cartoon 3D | `web/demo_estilo.js` | sin voz (tiempos de palabra sintéticos) |
 | El hombre que despertó después de 19 años (cartoon 3D) | `web/despertar.js` + `web/toonkit.js` | edge-tts `es-MX-JorgeNeural` (`src/tts.py despertar`) |
 | El mensaje que recibió toda la humanidad (cartoon 3D) | `web/mensaje.js` + `web/toonkit.js` | edge-tts `es-MX-JorgeNeural` (`src/tts.py mensaje`) |

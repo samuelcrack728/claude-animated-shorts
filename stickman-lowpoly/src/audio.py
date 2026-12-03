@@ -159,6 +159,11 @@ def pueblo_cfg():
 
 # word-anchored SFX for the TTS videos: (seg, word or None for segment start, offset, sfx, level)
 WORD_SFX = {
+ 'formulario': dict(bpm=84, mood='calm', intro=[], chords=[(53, 'M'), (57, 'm'), (50, 'm'), (55, 'M')], ev=[
+   (1, 'oficio', 0, 'tick', .5), (1, 'nada', 0, 'thud', .5), (2, 'modifica', 0, 'tick', .5), (4, 'puño', 0, 'tick', .4), (4, 'borrones', 0, 'tick', .4),
+   (5, None, 0, 'tick', .55), (6, None, 0, 'tick', .55), (7, None, 0, 'tick', .55), (7, 'cuenta', 0, 'thud', .5), (8, 'huella', 0, 'tick', .5),
+   (10, 'firma', 0, 'tick', .5), (10, 'minúscula', 0, 'tick', .5), (10, 'números', 0, 'tick', .5), (10, 'borrones', 0, 'tick', .5), (11, 'valida', 0, 'ding', .35), (12, None, 0, 'chime', .4)],
+   off=[(0, 13, .6)]),
  'firmas_serio': dict(bpm=84, mood='calm', intro=[], chords=[(53, 'M'), (57, 'm'), (50, 'm'), (55, 'M')], ev=[
    (1, 'cédula', 0, 'tick', .5), (1, 'continuar', 0, 'tick', .6), (2, 'nombre', 0, 'tick', .5), (2, 'teléfono', 0, 'tick', .5), (2, 'municipio', 0, 'tick', .5),
    (3, 'acepte', 0, 'tick', .6), (3, 'registrarme', 0, 'tick', .6), (5, 'cédula', 0, 'tick', .5), (5, 'nombre', 0, 'tick', .5), (5, 'municipio', 0, 'tick', .5),
