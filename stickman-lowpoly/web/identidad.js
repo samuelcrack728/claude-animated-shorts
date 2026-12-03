@@ -71,13 +71,13 @@ S(0, A2, 'HS', 'room', (t, lt) => {
   only(HS, me); table.visible = false; drawPic(); R.lampLight.intensity = 6;
   if (t < tDesp + .25) lie(me, { face: t < .5 ? 'sleep' : 'shock', mouthOpen: .5, squash: shake(t, .5, .08, .3), blink: false });
   else { me.set(.9, 0, -.2); me.draw({ face: t > tNad ? 'worried' : 'happy', facing: 1, armL: t > tNad ? [40, 60] : [160, 10], armR: t > tNad ? [-40, -60] : [-160, -10], look: t > tNad ? [-1, 0] : [0, 0], squash: shake(t, tDesp + .25, .06, .3), blink: E.blinkAt(t, 2) }); }
-  const k = easeOut(0, A2, t); E.cam(v3(lerp(-.4, .4, k), 1.7, lerp(5.6, 4.3, k)), v3(1.1, 1.25, -1), 42, t > tNad ? 3 : 0);
+  const k = easeOut(0, A2, t), lyin = t < tDesp + .25; E.cam(v3(lyin ? 1.0 : lerp(-.4, .4, k), lyin ? 2.2 : 1.7, lyin ? 4.6 : lerp(5.4, 4.0, k)), lyin ? v3(1.0, 1.0, -1.2) : v3(.9, 1.25, -.4), 42, t > tNad ? 3 : 0);
   lens = { focus: 4.6, blur: 8, sat: t > tNad ? .7 : 1 };
   fx = (t) => {
     // alarm clock rattling in the corner for the first second
     if (t < tDesp + .3) { const j = Math.sin(t * 70) * 8; ctx.save(); ctx.translate(800 + j, 700); ctx.rotate(Math.sin(t * 60) * .08); ctx.beginPath(); ctx.arc(0, 0, 90, 0, 7); ctx.fillStyle = '#e0261c'; ctx.fill(); ctx.lineWidth = 9; ctx.strokeStyle = INK; ctx.stroke();
       ctx.beginPath(); ctx.arc(0, 0, 66, 0, 7); ctx.fillStyle = '#fffaf0'; ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -46); ctx.moveTo(0, 0); ctx.lineTo(34, 10); ctx.stroke();
-      for (const s of [-1, 1]) { ctx.beginPath(); ctx.arc(s * 62, -78, 30, 0, 7); ctx.fillStyle = '#ffd23f'; ctx.fill(); ctx.stroke(); } ctx.restore(); TK.sticker('¡RIIING!', 760, 540, 80, '#ffffff', 0, t, -.15); }
+      for (const s of [-1, 1]) { ctx.beginPath(); ctx.arc(s * 62, -78, 30, 0, 7); ctx.fillStyle = '#ffd23f'; ctx.fill(); ctx.stroke(); } ctx.restore(); TK.sticker('¡RIIING!', 820, 880, 80, '#ffffff', 0, t, -.15); }
     TK.title(t, ['¿Y SI NADIE', 'SUPIERA QUIÉN', 'ERES?'], A2, ['#ffffff', '#ffd23f', '#ff5a5a'], 280, 104);
     if (t < .15) E.flash(1 - t / .15);
     if (t > tQui) TK.sticker('?', W / 2 + 230, 820, 160, '#ffd23f', tQui, t, .12);
@@ -90,7 +90,7 @@ S(A2, B2, 'HS', 'cold', (t, lt) => {
   me.set(.7, 0, .6); me.draw({ face: t > tRec ? 'shock' : 'happy', facing: -1, armL: t > tRec ? [30, 40] : [130, 20], armR: [-20, -20], blink: E.blinkAt(t, 1), squash: shake(t, tRec, .05, .3) });
   mom.set(-1.9, 0, -.9); mom.draw({ face: t > tFam + .2 ? 'scared' : 'neutral', facing: 1, look: [1, 0], armL: [70, 80], armR: [-70, -80], blink: E.blinkAt(t, 3) });
   dad.set(-.8, 0, -1.3); dad.draw({ face: t > tFam + .4 ? 'stern' : 'neutral', facing: 1, look: [1, 0], armL: [20, 20], armR: [-120, -40], blink: E.blinkAt(t, 4) });
-  const k = sss(A2, B2, t); E.cam(v3(-.5, 1.75, lerp(7.4, 6.6, k)), v3(-.5, 1.2, -.3), 44, 0);
+  const k = sss(A2, B2, t); E.cam(v3(-.45, 1.75, lerp(7.6, 6.9, k)), v3(-.45, 1.2, -.3), 44, 0);
   lens = { focus: 7, blur: 7 };
   fx = (t) => {
     if (t > tFam + .25) { const [sx, sy] = TK.toScreen(-1.9, 2.6, -.9); TK.sticker('?', sx, sy - 40, 110, '#ffd23f', tFam + .25, t, -.1); }
@@ -104,10 +104,10 @@ S(A2, B2, 'HS', 'cold', (t, lt) => {
 const C2s = T(2, 'y') - .1, tAmi = T(2, 'amigos'), tDes = T(2, 'desconocido');
 S(B2, C2s, 'ST', 'day', (t, lt) => {
   only(ST, me, f1, f2);
-  me.set(-.5, 0, 2.6); me.draw({ face: t > tDes ? 'sad' : 'happy', facing: 1, armL: t < tDes ? [160 + Math.sin(t * 14) * 20, 10] : [15, 10], armR: [-15, -10], blink: E.blinkAt(t, 2) });
+  me.set(-.6, 0, 5.8); me.draw({ face: t > tDes ? 'sad' : 'happy', facing: 1, armL: t < tDes ? [160 + Math.sin(t * 14) * 20, 10] : [15, 10], armR: [-15, -10], blink: E.blinkAt(t, 2) });
   const wx = lerp(3.2, -2.6, (t - B2) / (C2s + .3 - B2));
-  for (const [c, dz, ph] of [[f1, 0, 0], [f2, -1.1, .4]]) { c.set(wx + (dz ? .9 : 0), 0, 1.0 + dz); c.draw(Object.assign(E.walkPose(t + ph, 1.1), { face: t > tAmi + .2 ? 'smug' : 'neutral', facing: -1, look: t > tAmi + .2 ? [-1, 0] : [0, 0], blink: E.blinkAt(t, 3 + dz) })); }
-  const k = sss(B2, C2s, t); E.cam(v3(lerp(.4, .1, k), 1.6, lerp(10.2, 9.2, k)), v3(.1, 1.25, 1.4), 42, 0);
+  for (const [c, dz, ph] of [[f1, 0, 0], [f2, -1.1, .4]]) { c.set(wx + (dz ? .9 : 0), 0, 4.6 + dz * .6); c.draw(Object.assign(E.walkPose(t + ph, 1.1), { face: t > tAmi + .2 ? 'smug' : 'neutral', facing: -1, look: t > tAmi + .2 ? [-1, 0] : [0, 0], blink: E.blinkAt(t, 3 + dz) })); }
+  const k = sss(B2, C2s, t); E.cam(v3(lerp(.3, 0, k), 1.75, lerp(12.4, 11.4, k)), v3(0, 1.2, 5), 42, 0);
   lens = { focus: 6.4, blur: 8 };
   fx = (t) => { if (t > tDes) TK.stamp('DESCONOCIDO', W / 2, 330, 96, tDes, t, -.08); };
 });
@@ -115,12 +115,12 @@ S(B2, C2s, 'ST', 'day', (t, lt) => {
 const C3 = CUT(3), tFot = T(2, 'fotografías'), tOtra = T(2, 'otra');
 S(C2s, C3, 'ST', 'day', (t, lt) => {
   only(ST, me);
-  me.set(0, 0, 2.2); me.draw({ face: t > tOtra ? 'shock' : 'think', facing: 1, look: [.3, -.5], armL: [60, 70], armR: [70, 60], squash: shake(t, tOtra, .06, .3), blink: E.blinkAt(t, 1),
+  me.set(-.22, 0, 2.2); me.draw({ face: t > tOtra ? 'shock' : 'think', facing: 1, look: [.3, -.5], armL: [60, 70], armR: [70, 60], squash: shake(t, tOtra, .06, .3), blink: E.blinkAt(t, 1),
     extra: (g, J) => { const [x, y] = J.arms[1][2]; g.save(); g.translate(x, y - 24); g.fillStyle = '#16141c'; g.beginPath(); g.roundRect(-20, -38, 40, 70, 9); g.fill(); g.fillStyle = '#7fe6ff'; g.beginPath(); g.roundRect(-15, -32, 30, 56, 5); g.fill(); g.restore(); } });
   E.cam(v3(.5, 1.6, 5.0), v3(0, 1.45, 2.2), 40, 0); lens = { focus: 2.8, blur: 12 };
   fx = (t) => {
     const s = easeOut(C2s - .05, C2s + .3, t); const m = ss(tOtra - .25, tOtra + .2, t);
-    TK.phone(W / 2, lerp(2000, 650, s), 440, (g, w, h) => {
+    TK.phone(W / 2 + 200, lerp(2000, 560, s), 340, (g, w, h) => {
       g.fillStyle = '#f3f5fa'; g.fillRect(0, 0, w, h); g.fillStyle = '#2a4aa0'; g.fillRect(0, 0, w, 120); TK.text(g, 'MIS FOTOS', w / 2, 66, 44, '#fff');
       const cw = w / 2;
       for (let i = 0; i < 6; i++) { const x = cw * (i % 2) + cw / 2, y = 120 + cw * .55 + Math.floor(i / 2) * cw * 1.05, d = i * .06, mm = clamp((m - d) / .7);
@@ -128,7 +128,7 @@ S(C2s, C3, 'ST', 'day', (t, lt) => {
         face2D(g, x, y - cw * .06, cw * .2, mm > .5 ? STRANGER : ME);
         if (mm > 0 && mm < 1) { g.fillStyle = `rgba(255,255,255,${1 - Math.abs(mm - .5) * 2})`; g.fillRect(x - cw * .44, y - cw * .44, cw * .88, cw * .88); } }
     }, { rot: -.04 });
-    if (t > tOtra) { TK.sticker('¿¡ESTE NO SOY YO!?', W / 2, 260, 84, '#ffd23f', tOtra, t, -.05); if (t < tOtra + .3) E.glitch(t, .6); }
+    if (t > tOtra) { TK.sticker('¿¡ESTE NO SOY YO!?', W / 2, 150, 76, '#ffd23f', tOtra, t, -.05); if (t < tOtra + .3) E.glitch(t, .6); }
   };
 });
 // D — "Intentarías demostrar quién eres, pero tus documentos serían lo único que te conectaría con tu antigua vida.": ID card = the only thread left

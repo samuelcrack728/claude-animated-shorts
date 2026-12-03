@@ -86,18 +86,18 @@ S(0, A2, 'room', (t, lt) => {
 const B2 = CUT(2), tCob = T(1, 'cobro'), tNom = T(1, 'nombre');
 S(A2, B2, 'room', (t, lt) => {
   only(man); R.lampLight.intensity = 6;
-  man.set(.4, 0, .4); man.draw({ face: t > tCob ? 'shock' : 'content', facing: -1, look: [.3, -.5], armL: [60, 70], armR: [70, 60], extra: phoneHand, squash: shake(t, tCob, .06, .3), blink: E.blinkAt(t, 2) });
-  E.cam(v3(.8, 1.6, 3.2), v3(.4, 1.45, .4), 40, 0); lens = { focus: 2.8, blur: 11 };
+  man.set(-.1, 0, .4); man.draw({ face: t > tCob ? 'shock' : 'content', facing: 1, look: [.3, -.5], armL: [60, 70], armR: [70, 60], extra: phoneHand, squash: shake(t, tCob, .06, .3), blink: E.blinkAt(t, 2) });
+  E.cam(v3(.35, 1.6, 3.4), v3(.15, 1.45, .4), 40, 0); lens = { focus: 3, blur: 11 };
   fx = (t) => {
     const s = easeOut(A2 - .05, A2 + .3, t), buzz = t > tCob && t < tCob + .5 ? Math.sin(t * 90) * 10 : 0;
-    TK.phone(W / 2 + buzz, lerp(2000, 540, s), 380, (g, w, h) => {
+    TK.phone(W / 2 + 210 + buzz, lerp(2000, 600, s), 330, (g, w, h) => {
       g.fillStyle = '#1a2a44'; g.fillRect(0, 0, w, h); TK.text(g, '9:41', w / 2, 120, 80, '#fff');
       if (t < tCob) return; const k = backOut(tCob, tCob + .25, t); g.save(); g.translate(w / 2, 300); g.scale(k, k);
       g.fillStyle = '#ffffff'; g.beginPath(); g.roundRect(-190, -90, 380, 200, 30); g.fill(); g.fillStyle = '#e0261c'; g.beginPath(); g.arc(-140, -40, 30, 0, 7); g.fill(); TK.text(g, '$', -140, -38, 40, '#fff');
       TK.text(g, 'COBRO', 20, -40, 42, INK); TK.text(g, '$9.999.999', 0, 20, 52, '#e0261c'); if (t > tNom) TK.text(g, 'A TU NOMBRE', 0, 74, 34, '#2a4aa0');
       g.restore();
     }, { rot: .04 });
-    if (t > tCob) TK.sticker('¡BZZZ!', W / 2 + 280, 340, 90, '#ffffff', tCob, t, .15);
+    if (t > tCob) TK.sticker('¡BZZZ!', W / 2 - 200, 300, 100, '#ffffff', tCob, t, .15);
   };
 });
 // C — "Él estaba convencido de que se trataba de un error, así que decidió investigar.": detective mode
@@ -106,7 +106,7 @@ S(B2, C3, 'room', (t, lt) => {
   const isDet = t > tInves - .15; only(isDet ? det : man); R.lampLight.intensity = 6;
   const c = isDet ? det : man; c.set(0, 0, .8);
   c.draw({ face: isDet ? 'smug' : t > tErr ? 'smile' : 'think', facing: 1, armL: isDet ? [70, 80] : t > tErr ? [-20, 150] : [30, 40], armR: isDet ? [-20, -20] : [-30, -40], extra: isDet ? lupa : null, squash: shake(t, tInves - .15, .1, .3), blink: E.blinkAt(t, 3), headTilt: t > tErr && !isDet ? 6 : 0 });
-  const k = sss(B2, C3, t); E.cam(v3(lerp(-.3, .2, k), 1.6, lerp(5.0, 4.0, k)), v3(0, 1.3, .8), 42, isDet ? -3 : 0);
+  const k = sss(B2, C3, t); E.cam(v3(lerp(-.3, .2, k), 1.6, lerp(4.2, 3.4, k)), v3(0, 1.35, .8), 42, isDet ? -3 : 0);
   lens = { focus: 3.4, blur: 9 };
   fx = (t) => {
     if (t > tErr && !isDet) TK.sticker('ERROR', W / 2 + 240, 520, 90, '#ff5a5a', tErr, t, .1);
@@ -117,12 +117,12 @@ S(B2, C3, 'room', (t, lt) => {
 const D4 = CUT(4), tDat = T(3, 'datos'), tExt = T(3, 'extraño');
 S(C3, D4, 'room', (t, lt) => {
   only(det); R.lampLight.intensity = 5; drawCork(Math.floor(ss(C3, tExt + .4, t) * 9)); drawMonitor();
-  det.set(.6, 0, .2); det.draw({ face: t > tExt ? 'pain' : 'think', facing: -1, look: [.5, -1], armL: [70, 80], armR: [-20, -20], extra: lupa, headTilt: t > tExt ? Math.sin(t * 8) * 10 : 0, blink: E.blinkAt(t, 4) });
-  const k = sss(C3, D4, t); E.cam(v3(lerp(.2, .9, k), 1.9, lerp(6.4, 5.6, k)), v3(1.2, 2.0, -1.2), 44, t > tExt ? Math.sin(t * 4) * 4 : 0);
-  lens = { focus: 5.8, blur: 6 };
+  det.set(.7, 0, 1.8); det.draw({ face: t > tExt ? 'pain' : 'think', facing: -1, look: [.5, -1], armL: [70, 80], armR: [-20, -20], extra: lupa, headTilt: t > tExt ? Math.sin(t * 8) * 10 : 0, blink: E.blinkAt(t, 4) });
+  const k = sss(C3, D4, t); E.cam(v3(lerp(.4, .9, k), 1.9, lerp(6.4, 5.8, k)), v3(1.1, 1.75, -.4), 44, t > tExt ? Math.sin(t * 4) * 4 : 0);
+  lens = { focus: 4.2, blur: 6 };
   fx = (t) => {
-    E.srand(9); for (let i = 0; i < 10; i++) { const s0 = C3 + i * .18; if (t < s0) continue; const q = (t - s0) / 1.6; const x = E.rr(80, W - 80) + Math.sin(t * 2 + i) * 30, y = lerp(-120, H + 120, q % 1); ctx.save(); ctx.translate(x, y); ctx.rotate(t * (i % 2 ? 2 : -2)); ctx.fillStyle = '#fffaf0'; ctx.fillRect(-60, -80, 120, 160); ctx.lineWidth = 5; ctx.strokeStyle = INK; ctx.strokeRect(-60, -80, 120, 160); ctx.fillStyle = '#c8ccd6'; for (let j = 0; j < 4; j++) ctx.fillRect(-44, -60 + j * 30, 88 - j * 10, 10); ctx.restore(); }
-    if (t > tExt) { const [sx, sy] = TK.toScreen(.6, 2.0, .2); ctx.save(); ctx.translate(sx, sy - 220); ctx.rotate(t * 6); ctx.strokeStyle = '#ffd23f'; ctx.lineWidth = 9; ctx.beginPath(); for (let a = 0; a < 18; a += .2) ctx.lineTo(Math.cos(a) * a * 4.5, Math.sin(a) * a * 4.5); ctx.stroke(); ctx.restore(); }
+    E.srand(9); for (let i = 0; i < 6; i++) { const s0 = C3 + i * .3; if (t < s0) continue; const q = (t - s0) / 1.6; const x = E.rr(80, W - 80) + Math.sin(t * 2 + i) * 30, y = lerp(-120, H + 120, q % 1); ctx.save(); ctx.translate(x, y); ctx.rotate(t * (i % 2 ? 2 : -2)); ctx.fillStyle = '#fffaf0'; ctx.fillRect(-60, -80, 120, 160); ctx.lineWidth = 5; ctx.strokeStyle = INK; ctx.strokeRect(-60, -80, 120, 160); ctx.fillStyle = '#c8ccd6'; for (let j = 0; j < 4; j++) ctx.fillRect(-44, -60 + j * 30, 88 - j * 10, 10); ctx.restore(); }
+    if (t > tExt) { const [sx, sy] = TK.toScreen(.7, 2.0, 1.8); ctx.save(); ctx.translate(sx, sy - 220); ctx.rotate(t * 6); ctx.strokeStyle = '#ffd23f'; ctx.lineWidth = 9; ctx.beginPath(); for (let a = 0; a < 18; a += .2) ctx.lineTo(Math.cos(a) * a * 4.5, Math.sin(a) * a * 4.5); ctx.stroke(); ctx.restore(); }
   };
 });
 // E — "Había información que coincidía con la suya, aunque él aseguraba no haber realizado esa compra.": side-by-side data cards, checks… then the big NO
@@ -132,14 +132,14 @@ S(D4, E5, 'room', (t, lt) => {
   man.set(.3, 0, .9); man.draw({ face: t > tNo ? 'stern' : t > tCoi ? 'shock' : 'think', facing: -1, armL: t > tNo ? [100, 20] : [20, 20], armR: t > tNo ? [-100, -20] : [-20, -20], headTilt: t > tNo ? Math.sin(t * 18) * 8 : 0, blink: E.blinkAt(t, 5) });
   E.cam(v3(.3, 1.6, 4.8 - lt * .15), v3(.1, 1.3, .9), 42, 0); lens = { focus: 3.9, blur: 10 };
   fx = (t) => {
-    const card = (x, title, col, i, on) => { const s = backOut(D4 + i * .2, D4 + i * .2 + .3, t); if (s <= 0) return; ctx.save(); ctx.translate(x, 440); ctx.rotate(i ? .04 : -.04); ctx.scale(s * .9, s * .9);
+    const card = (x, title, col, i, on) => { const s = backOut(D4 + i * .2, D4 + i * .2 + .3, t); if (s <= 0) return; ctx.save(); ctx.translate(x, 390); ctx.rotate(i ? .04 : -.04); ctx.scale(s * .82, s * .82);
       E.roundRect(-230, -230, 460, 460, 30); ctx.fillStyle = '#fffaf0'; ctx.fill(); ctx.lineWidth = 10; ctx.strokeStyle = INK; ctx.stroke(); ctx.fillStyle = col; ctx.fillRect(-225, -225, 450, 80); TK.text(ctx, title, 0, -184, 40, '#fff');
       ['NOMBRE', 'DIRECCIÓN', 'TELÉFONO'].forEach((f, j) => { TK.text(ctx, f, -200, -90 + j * 110, 36, INK, { align: 'left' }); if (on > j) { ctx.strokeStyle = '#2a9a4a'; ctx.lineWidth = 14; ctx.beginPath(); ctx.moveTo(130, -95 + j * 110); ctx.lineTo(155, -70 + j * 110); ctx.lineTo(200, -125 + j * 110); ctx.stroke(); } });
       ctx.restore(); };
     const on = Math.floor(ss(tCoi, tSuy + .4, t) * 3.99);
     card(W / 2 - 250, 'SUS DATOS', '#2a6ad8', 0, on); card(W / 2 + 250, 'LA COMPRA', '#e0261c', 1, on);
-    if (t > tSuy) TK.stamp('¡IGUALES!', W / 2, 1480, 90, tSuy, t, -.05, '#2a9a4a');
-    if (t > tNo) { const s = backOut(tNo, tNo + .25, t); ctx.save(); ctx.translate(W / 2, 440); ctx.scale(s, s); ctx.strokeStyle = '#e0261c'; ctx.lineWidth = 50; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-220, -220); ctx.lineTo(220, 220); ctx.moveTo(220, -220); ctx.lineTo(-220, 220); ctx.stroke(); ctx.restore(); }
+    if (t > tSuy) TK.stamp('¡IGUALES!', W / 2, 680, 80, tSuy, t, -.05, '#2a9a4a');
+    if (t > tNo) { const s = backOut(tNo, tNo + .25, t); ctx.save(); ctx.translate(W / 2, 390); ctx.scale(s * .85, s * .85); ctx.strokeStyle = '#e0261c'; ctx.lineWidth = 50; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-220, -220); ctx.lineTo(220, 220); ctx.moveTo(220, -220); ctx.lineTo(-220, 220); ctx.stroke(); ctx.restore(); }
   };
 });
 // F — three suspects, one per question
@@ -161,16 +161,16 @@ S(q2 - .12, q3 - .12, 'room', (t, lt) => {  // ¿Una identidad equivocada? — a
 S(q3 - .12, F6, 'red', (t, lt) => {  // ¿O alguien estaba utilizando sus datos? — hooded figure with a laptop in the dark
   only(hood); R.lampLight.intensity = 0;
   hood.set(0, 0, .4); hood.draw({ face: 'smug', facing: 1, armL: [70, 70], armR: [-30, -30], extra: laptop, look: [.3, .5], blink: E.blinkAt(t, 6) });
-  E.cam(v3(.2, 1.5, 3.4 - lt * .4), v3(0, 1.35, .4), 40, -4); lens = { focus: 3, blur: 10, sat: .8 };
+  E.cam(v3(.2, 1.6, 4.6 - lt * .4), v3(0, 1.25, .4), 40, -4); lens = { focus: 3, blur: 10, sat: .8 };
   fx = (t) => { qCard(t, q3, '¿UN LADRÓN DE DATOS?', '#e0261c'); if (Math.floor(t * 9) % 11 === 0) E.glitch(t, .5);
     E.srand(3); ctx.fillStyle = 'rgba(106,255,154,.5)'; ctx.font = '700 34px monospace'; for (let i = 0; i < 18; i++) ctx.fillText(Math.floor(E.rr(0, 2) * 1e6).toString(2).slice(0, 8), E.rr(40, W - 260), (E.rr(0, H) + t * 240) % H); };
 });
 // G — "Y lo más extraño es que la historia todavía necesitaba una explicación.": night, he stares at the invoice; case open
 const tHis = T(6, 'historia'), tExp = T(6, 'explicación');
 S(F6, END, 'night', (t, lt) => {
-  only(det); R.lampLight.intensity = 3; drawCork(9);
+  only(det); R.lampLight.intensity = 5; drawCork(9);
   det.set(.3, 0, .6); det.draw({ face: t > tExp ? 'stern' : 'think', facing: -1, look: [-.4, -.6], armL: [60, 70], armR: [70, 60], extra: holdPaper, blink: E.blinkAt(t, 2) });
-  const k = sss(F6, END, t); E.cam(v3(lerp(1.4, .6, k), lerp(2.2, 1.7, k), lerp(6.2, 3.6, k)), v3(.4, 1.5, .4), 42, 0);
+  const k = sss(F6, END, t); E.cam(v3(lerp(1.2, .5, k), lerp(2.0, 1.7, k), lerp(5.0, 3.2, k)), v3(.35, 1.35, .6), 42, 0);
   lens = { focus: lerp(5.8, 3.2, k), blur: 8 };
   fx = (t) => {
     if (t > tHis) TK.stamp('CASO ABIERTO', W / 2, 330, 96, tHis, t, -.08);

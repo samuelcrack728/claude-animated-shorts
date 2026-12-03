@@ -124,12 +124,14 @@ S(A2, B2, 'CO', 'dawn', (t, lt) => {
   crafts[0].position.set(.4, Math.sin(t * 1.6) * .15, 6); crafts[0].rotation.set(0, 0, Math.sin(t * 1.3) * .03);
   ally.set(-.3, crafts[0].position.y + 1.0, 6.4, -10); ally.draw({ face: t > tImp ? 'stern' : 'smile', facing: 1, armL: t > tAli ? [160, 10] : [20, 20], armR: [-20, -20], blink: E.blinkAt(t, 1) });
   ally2.set(1.1, crafts[0].position.y + 1.0, 5.6, -10); ally2.draw({ face: 'grin', facing: -1, armL: [20, 20], armR: [-160, -10], blink: E.blinkAt(t, 3) });
-  const k = sss(A2, B2, t); E.cam(v3(lerp(-3, -1.2, k), lerp(4.4, 3.0, k), lerp(16, 12.5, k)), v3(.4, 1.8, 4.5), 42, 0);
-  lens = { focus: 7.5, blur: 5 };
+  const wide = t > tImp - .1, k = sss(A2, tImp, t), k2 = sss(tImp, B2, t);
+  if (!wide) E.cam(v3(lerp(-1.2, -.4, k), lerp(3.0, 2.7, k), lerp(11.5, 10.2, k)), v3(.4, 1.9, 6), 42, 0);
+  else E.cam(v3(lerp(-14, -8, k2), lerp(9, 7, k2), lerp(24, 20, k2)), v3(0, 0, -15), 44, -2);
+  lens = wide ? { focus: 30, blur: 2 } : { focus: 4.4, blur: 7 };
   fx = (t) => {
     if (t > tSeg) TK.stampYear('1944', W / 2, 320, tSeg, t);
     if (t > tNor) mapOverlay(t, tNor - .05, { real: ss(tNor, tNor + .6, t) }, 640, .95);
-    if (t > tNor + .3) TK.stamp('6 · JUNIO', W / 2, 1000, 80, tNor + .3, t, .05, '#2a4aa0');
+    if (t > tNor + .3) TK.stamp('6 · JUNIO', W / 2, 1060, 80, tNor + .3, t, .05, '#2a4aa0');
   };
 });
 // C — "Pero había un problema: los alemanes esperaban una invasión en otro lugar.": lookouts at the bunker scan the WRONG way
@@ -138,7 +140,7 @@ S(B2, C3, 'CO', 'grey', (t, lt) => {
   only(CO, ger, ger2); dune.visible = bunker.visible = true; water.userData.wave(t, 1); crafts.forEach(c => c.position.set(0, -50, 0));
   ger.set(4.2, 2.62, 25.6, 2.6); ger.draw({ face: 'stern', facing: 1, armL: [70, 80], armR: [-20, -20], extra: binoc, blink: false });
   ger2.set(6.2, 2.62, 25.0, 2.6); ger2.draw({ face: t > tOtr ? 'smug' : 'neutral', facing: 1, look: [1, 0], armL: t > tOtr ? [100, -10] : [20, 20], armR: [-20, -20], blink: E.blinkAt(t, 2) });
-  const k = sss(B2, C3, t); E.cam(v3(lerp(1.2, 2.4, k), 3.6, lerp(35, 32.5, k)), v3(5.2, 3.4, 25), 42, 0);
+  const k = sss(B2, C3, t); E.cam(v3(lerp(3.6, 4.4, k), 3.9, lerp(31.5, 30.2, k)), v3(5.2, 3.6, 25.3), 42, 0);
   lens = { focus: 8, blur: 6 };
   fx = (t) => {
     if (t > tPro) TK.sticker('¡PROBLEMA!', W / 2, 330, 110, '#ff5a5a', tPro, t, -.06);
@@ -152,8 +154,8 @@ S(C3, tConv - .12, 'FI', 'day', (t, lt) => {
   tanks.forEach((tk, i) => inflate(tk, easeOut(C3 + i * .45, C3 + i * .45 + 1.1, t), t));
   ally.set(-.2, 0, 3.6); ally.draw({ face: 'grin', facing: 1, armL: [70, 70 + Math.sin(t * 14) * 25], armR: [-20, -20], extra: pump, bob: Math.abs(Math.sin(t * 7)) * .15, blink: E.blinkAt(t, 1) });
   ally2.set(2.0, 0, 3.0); ally2.draw({ face: t > tInf ? 'smug' : 'content', facing: -1, armL: [70, 70], armR: [-20, -20], extra: t > tInf ? paper : null, mouthOpen: t > tInf && t < tEst ? .5 + .5 * Math.sin(t * 20) : 0, blink: E.blinkAt(t, 4) });
-  const k = sss(C3, tConv, t); E.cam(v3(lerp(-1.6, 1.4, k), lerp(3.4, 2.6, k), lerp(14, 11, k)), v3(.6, 1.4, 1), 42, 0);
-  lens = { focus: 9, blur: 5 };
+  const k = sss(C3, tConv, t); E.cam(v3(lerp(-.6, 1.2, k), lerp(2.6, 2.2, k), lerp(10.5, 8.6, k)), v3(.9, 1.3, 2), 42, 0);
+  lens = { focus: 6.8, blur: 6 };
   fx = (t) => {
     if (t > tEng) TK.sticker('¡TANQUES INFLABLES!', W / 2, 320, 84, '#ffd23f', tEng, t, -.05);
     if (t > tInf) { const s = backOut(tInf, tInf + .25, t); ctx.save(); ctx.translate(W / 2 + 120, 640); ctx.rotate(.05); ctx.scale(s, s); E.roundRect(-300, -150, 600, 300, 20); ctx.fillStyle = '#fffaf0'; ctx.fill(); ctx.lineWidth = 9; ctx.strokeStyle = INK; ctx.stroke();
@@ -182,9 +184,9 @@ S(D4, tMie - .1, 'CO', 'grey', (t, lt) => {   // Calais: waiting… and waiting
 S(tMie - .1, E5, 'CO', 'dawn', (t, lt) => {   // Normandy: ramps drop, the real landing
   only(CO, ally); dune.visible = bunker.visible = false; water.userData.wave(t, .8); moveCrafts(t, .5, .9);
   crafts.forEach((c, i) => { c.userData.ramp.rotation.x = lerp(0, 1.2, ss(tReal + i * .1, tReal + i * .1 + .5, t)); c.userData.ramp.position.y = lerp(.5, .2, ss(tReal, tReal + .5, t)); });
-  ally.set(-.6 + (t - tMie) * .5, .1, 22); ally.draw(Object.assign(E.runPose(t, 1.4), { face: 'stern', facing: 1, blink: false }));
-  const k = sss(tMie, E5, t); E.cam(v3(lerp(-4, -1, k), lerp(4.2, 3.2, k), lerp(34, 31, k)), v3(0, 1.4, 14), 44, 0);
-  lens = { focus: 9, blur: 4 };
+  ally.set(-.3 + (t - tMie) * .4, .1, 23); ally.draw(Object.assign(E.runPose(t, 1.4), { face: 'stern', facing: 1, blink: false }));
+  const k = sss(tMie, E5, t); E.cam(v3(lerp(-2.4, -1, k), lerp(3.2, 2.6, k), lerp(31.5, 30, k)), v3(.3, 1.3, 16), 44, 0);
+  lens = { focus: 7, blur: 5 };
   fx = (t) => { TK.text(ctx, 'NORMANDÍA', W / 2, 330, 90, '#ffd23f', { stroke: 14 }); if (t > tNor2) mapOverlay(t, tNor2 - .05, { fake: 1, real: ss(tNor2, tNor2 + .5, t) }, 760, .8); };
 });
 // F — "Una operación de engaño que ayudó a cambiar el rumbo de la guerra.": the inflatable tank deflates, operation name
@@ -192,7 +194,7 @@ const tOpe = T(5, 'operación'), tCam = T(5, 'cambiar'), tGue2 = T(5, 'guerra');
 S(E5, END, 'FI', 'day', (t, lt) => {
   only(FI, ally); tanks.forEach((tk, i) => inflate(tk, i === 1 ? 1 - easeOut(tOpe + .3, tCam, t) : 1, t));
   ally.set(1.2, 0, 2.2); ally.draw({ face: t > tCam ? 'grin' : 'smug', facing: -1, armL: t > tGue2 ? [160, 10] : [20, 20], armR: t > tGue2 ? [-160, -10] : [-20, -20], blink: E.blinkAt(t, 2) });
-  const k = sss(E5, END, t); E.cam(v3(lerp(3.2, 2.0, k), 2.4, lerp(11, 9, k)), v3(.6, 1.3, 0), 42, 0);
+  const k = sss(E5, END, t); E.cam(v3(lerp(2.6, 1.8, k), 2.2, lerp(9.5, 7.6, k)), v3(.8, 1.3, 0.6), 42, 0);
   lens = { focus: 8, blur: 5 };
   fx = (t) => {
     if (t > tOpe + .3 && t < tCam + .3) TK.sticker('PFFFF…', W / 2 - 200, 620, 90, '#ffffff', tOpe + .3, t, -.1);
