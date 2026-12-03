@@ -28,6 +28,16 @@ const BUILDS = {
 };
 
 // bean / blob path: centre (x,y), half-width a, half-height b, egg (>0 widens the bottom), wobble seed
+// emotion stickers next to the head: sweat, vein, sparkle, tear, question
+function sticker(g, kind, hc, B, k) {
+  if (k <= 0) return; const [x, y] = hc; g.save(); g.lineJoin = 'round'; g.lineCap = 'round'; g.strokeStyle = INK; g.lineWidth = 2.6 * U;
+  if (kind === 'sweat' || kind === 'tear') { const sx = kind === 'sweat' ? x + B.a * 1.05 : x + B.a * .5, sy = kind === 'sweat' ? y - B.b * .35 : y + B.b * .25; g.translate(sx, sy); g.scale(k, k);
+    g.beginPath(); g.moveTo(0, -11 * U); g.quadraticCurveTo(7 * U, 2 * U, 0, 6 * U); g.quadraticCurveTo(-7 * U, 2 * U, 0, -11 * U); g.fillStyle = '#7fd0ff'; g.fill(); g.stroke(); }
+  else if (kind === 'vein') { g.translate(x + B.a * .62, y - B.b * .72); g.scale(k, k); g.strokeStyle = '#e8263a'; g.lineWidth = 3.4 * U;
+    for (let i = 0; i < 4; i++) { g.save(); g.rotate(i * Math.PI / 2); g.beginPath(); g.moveTo(2 * U, -9 * U); g.quadraticCurveTo(2 * U, -2 * U, 9 * U, -2 * U); g.stroke(); g.restore(); } }
+  else if (kind === 'sparkle') { for (const [dx, dy, s] of [[1.1, -.8, 1], [1.35, -.3, .6], [-1.15, -.75, .75]]) { g.save(); g.translate(x + B.a * dx, y + B.b * dy); g.scale(k * s, k * s); g.beginPath(); for (let i = 0; i < 8; i++) { const r = i % 2 ? 3 * U : 10 * U, a = i / 8 * Math.PI * 2; g.lineTo(Math.cos(a) * r, Math.sin(a) * r); } g.closePath(); g.fillStyle = '#ffe14a'; g.fill(); g.stroke(); g.restore(); } }
+  g.restore();
+}
 function blob(g, x, y, a, b, o = {}) {
   const egg = o.egg ?? 0, asym = o.asym ?? 0, n = 64, seed = o.seed ?? 1, wob = o.wob ?? 0.008;
   g.beginPath();
@@ -60,7 +70,7 @@ export class Toon {
   // o: {shirt, pants, head, hair:{color,style}, hat, hatColor, pattern, patternColor, collar, tie, glasses,
   //     build:'adult'|'stout'|'kid', h (m, adults 1.8), seed, beard}
   constructor(o = {}) {
-    this.o = Object.assign({ shirt: '#3fb39b', pants: '#3a3138', head: '#fbf9f5', hair: { color: '#6b4630', style: 'side' }, hat: null, hatColor: '#3b5aa8', pattern: null, patternColor: null, collar: null, tie: null, glasses: false, build: 'adult', h: null, seed: 3 }, o);
+    this.o = Object.assign({ shirt: '#3fb39b', pants: '#3a3138', head: '#f7f1ea', hair: { color: '#6b4630', style: 'side' }, hat: null, hatColor: '#3b5aa8', pattern: null, patternColor: null, collar: null, tie: null, glasses: false, build: 'adult', h: null, seed: 3 }, o);
     const B = BUILDS[this.o.build]; this.B = B;
     const HH = 2 * B.b; this.top = SOLE - (B.legs + B.torso) * HH - HH; // crown y on the card
     const h = this.o.h ?? (this.o.build === 'kid' ? 1.15 : 1.8);
@@ -128,8 +138,15 @@ export class Toon {
     const head = () => blob(g, hc[0], hc[1], B.a, B.b * 0.98, { egg: -0.1, asym: 0.06, seed: o.seed, wob: 0.01 });
     if (o.hair?.style === 'bun') { this.bun(g, hc, B); }
     inked(g, head, o.head, SH_HEAD, 4.4 * U, { blur: 16, shift: 30, inside: (g) => this.hair(g, hc, B) });
+    if (p.shine !== false) { // specular highlight + rim light (studied style)
+      g.save(); head(); g.clip(); g.filter = 'blur(3px)';
+      g.beginPath(); g.ellipse(hc[0] - B.a * .58, hc[1] - B.b * .18, B.a * .09, B.b * .2, .35, 0, 7); g.fillStyle = '#ffffff'; g.fill();
+      g.filter = 'blur(3px)'; g.lineWidth = 3.2 * U; g.strokeStyle = 'rgba(255,255,255,.55)'; g.beginPath(); g.ellipse(hc[0], hc[1], B.a * .9, B.b * .9, 0, Math.PI * 1.05, Math.PI * 1.45); g.stroke();
+      g.restore(); g.filter = 'none';
+    }
     if (!p.back) this.face(g, p.face || 'neutral', p, hc, B);
     this.hat(g, hc, B);
+    if (p.sticker) sticker(g, p.sticker, hc, B, p.stickerK ?? 1);
     g.restore();
     if (p.extra) p.extra(g, { arms: arms.map(a => a[0]), legs: legs.map(l => l[0]), hip, chin, head: hc, tTop, tBot });
     g.restore();
@@ -251,6 +268,11 @@ export class Toon {
       case 'think': eyes(x => dot(x + 3 * u, ly - 3 * u, 4.6 * u, 6.4 * u)); brow(eL, 0, -1, -1); brow(eR, -4, -6, 1); ln(4, [mx - 6 * u, my], [mx + 6 * u, my]); break;
       default: // neutral: lidded, flat smirk
         eyes(x => lidded(x)); brows(0, -1); ln(4, [mx - 6 * u, my], [mx + 6 * u, my - 1 * u]);
+    }
+    if ((p.talk || 0) > 0.12) { // talking: the mouth flaps open over the expression's mouth (every 2-4 f)
+      g.fillStyle = mul(this.o.head, SH_HEAD); g.beginPath(); g.ellipse(mx, my + 2 * u, 15 * u, 9 * u, 0, 0, 7); g.fill();
+      g.fillStyle = '#4a1822'; g.beginPath(); g.ellipse(mx, my + 3 * u, (8 + p.talk * 3) * u, (2.5 + p.talk * 7) * u, 0, 0, 7); g.fill(); g.lineWidth = 3 * u; g.strokeStyle = INK; g.stroke();
+      g.fillStyle = '#e8606e'; g.beginPath(); g.ellipse(mx, my + (5 + p.talk * 4) * u, 5 * u, (1 + p.talk * 2.5) * u, 0, 0, 7); g.fill(); g.fillStyle = INK;
     }
     if (this.o.glasses || p.glasses) { g.lineWidth = 3 * u; g.strokeStyle = INK; for (const x of [eL, eR]) { g.beginPath(); g.arc(x, ly, 12 * u, 0, 7); g.stroke(); } ln(3, [eL + 12 * u, ly], [eR - 12 * u, ly]); }
     if (this.o.beard) { g.fillStyle = this.o.beard; g.beginPath(); g.moveTo(mx - 20 * u, my - 10 * u); g.quadraticCurveTo(mx, my - 16 * u, mx + 20 * u, my - 10 * u); g.quadraticCurveTo(mx + 6 * u, my - 4 * u, mx, my - 6 * u); g.quadraticCurveTo(mx - 6 * u, my - 4 * u, mx - 20 * u, my - 10 * u); g.fill(); g.lineWidth = 1.5 * u; g.stroke(); }

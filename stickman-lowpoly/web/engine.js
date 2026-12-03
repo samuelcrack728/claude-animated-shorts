@@ -421,7 +421,15 @@ export function flailPose(t) {
 export const blinkAt = (t, seed = 0) => { const T = 2.3 + (seed % 3) * 0.4; return ((t + seed * 0.71) % T) < 0.12; };
 
 // ---------- camera ----------
+// studied style: the camera never stops — slow hand-held drift, roll drift and a constant push-in (video.drift)
+let DRIFT = null, NOW = 0, LT = 0;
 export function cam(pos, look, fov = 40, roll = 0) {
+  if (DRIFT) {
+    const t = NOW; pos = pos.clone();
+    pos.x += Math.sin(t * .9) * .035 + Math.sin(t * 2.3 + 1) * .008; pos.y += Math.sin(t * .7 + 1) * .025 + Math.sin(t * 1.9) * .006;
+    roll += Math.sin(t * .37) * (DRIFT.roll ?? 1.2) + Math.sin(t * 1.3 + 2) * .15;
+    fov *= 1 - Math.min(LT * (DRIFT.push ?? .03), .12);
+  }
   camera.position.copy(pos); camera.up.set(0, 1, 0); camera.lookAt(look);
   if (roll) camera.rotateZ(roll * DEG);
   if (camera.fov !== fov) { camera.fov = fov; camera.updateProjectionMatrix(); }
@@ -515,17 +523,34 @@ export function run(video) {
   const chunks = buildChunks(video.words);
   let lastSet = null;
   window.__video = { duration: video.duration, frames: Math.ceil(video.duration * FPS) };
-  window.renderFrame = (i, quality = 0.9) => {
-    const t = i / FPS;
-    const shot = video.shots.find(s => t >= s.a && t < s.b) || video.shots[video.shots.length - 1];
+  DRIFT = video.drift || null;
+  const xf = video.xfade || 0; let tmp = null;
+  const drawShot = (shot, t) => {
     if (shot.set !== lastSet) { for (const k in video.sets) video.sets[k].visible = k === shot.set; lastSet = shot.set; }
     if (shot.env) setEnv(shot.env);
+    NOW = t; LT = t - shot.a;
     shot.update(t, t - shot.a, clamp((t - shot.a) / (shot.b - shot.a)));
     if (video.render) video.render(t, shot); else renderer.render(scene, camera);
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
     ctx.drawImage(renderer.domElement, 0, 0);
     if (video.overlay) video.overlay(t, shot);
-    if (video.caption) video.caption(t, shot); else drawSubs(chunks, t, video.subY || 1330);
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
+  };
+  window.renderFrame = (i, quality = 0.9) => {
+    const t = i / FPS;
+    let si = video.shots.findIndex(s => t >= s.a && t < s.b); if (si < 0) si = video.shots.length - 1;
+    const shot = video.shots[si], nx = video.shots[si + 1], pv = video.shots[si - 1];
+    let A = null, B = shot, k = 1;
+    if (xf && nx && !nx.hard && t >= shot.b - xf / 2) { A = shot; B = nx; k = (t - (shot.b - xf / 2)) / xf; }
+    else if (xf && pv && !shot.hard && t < shot.a + xf / 2) { A = pv; k = (t - (shot.a - xf / 2)) / xf; }
+    if (A) {
+      drawShot(A, t);
+      if (!tmp) { tmp = document.createElement('canvas'); tmp.width = W; tmp.height = H; }
+      const tg = tmp.getContext('2d'); tg.clearRect(0, 0, W, H); tg.drawImage(out, 0, 0);
+      drawShot(B, t); k = k * k * (3 - 2 * k);
+      ctx.globalAlpha = 1 - k; ctx.drawImage(tmp, 0, 0); ctx.globalAlpha = 1;
+    } else drawShot(B, t);
+    if (video.caption) video.caption(t, B); else drawSubs(chunks, t, video.subY || 1330);
     return out.toDataURL('image/jpeg', quality);
   };
   window.__ready = true;

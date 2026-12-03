@@ -1,4 +1,5 @@
-// EL PUEBLO SIN RELOJES — historia inventada. Estilo cartoon 3D: personajes 2D en un mundo 3D pintado.
+// EL PUEBLO SIN RELOJES — historia inventada. Nuestro estilo (estudio Ricks, 2026-12): cámara siempre en movimiento,
+// fundidos de 8 f, cortes secos solo en golpes, caras que cambian en la palabra clave, bocas que hablan, pegatinas de emoción.
 import * as E from './engine.js';
 import * as L from './look.js';
 import * as K from './kit.js';
@@ -206,7 +207,8 @@ const ENV = {
 };
 
 // ---------- shots ----------
-const shots = []; const S = (a, b, env, update) => shots.push({ a, b, set: 'P', env: ENV[env], update });
+const shots = []; const S = (a, b, env, update, o = {}) => shots.push({ a, b, set: 'P', env: ENV[env], update, hard: !!o.hard });
+const talk = (t, t0, t1) => t >= t0 && t < t1 ? .35 + .65 * Math.abs(Math.sin(t * Math.PI * 9)) : 0; // mouth flap ~3 f
 let lens = {}, fx = () => {};
 const vis = (o = {}) => { pw.visible = !!o.watch; drawPwFace(o.t ?? 0, !!o.stopped); };
 const state = (o = {}) => { setWilt(o.wilt ?? 0); setStone(o.stone ?? 0, o.drop ?? 0); alcHair(o.hair ?? 0); panaAge(o.age ?? 0); martinChef(!!o.chef); };
@@ -254,8 +256,8 @@ S(C2, C3, 'day', (t, lt) => {
 const C4 = CUT(4), tPreg = T(3, 'preguntabas'), tEs = T(3, 'es');
 S(C3, C4, 'day', (t, lt) => {
   only(kid, old); vis(); state();
-  kid.set(-.8, 0, 0); kid.draw({ face: t > tEs ? 'think' : 'smile', facing: 1, armL: t > tPreg ? [120, 30] : [10, 10], blink: bl(t, 3), bob: Math.abs(Math.sin(t * 8)) * .2 * (t < tEs ? 1 : 0) });
-  old.set(.8, 0, -.2); old.draw({ face: t > tEs - .1 ? 'happy' : 'content', facing: -1, armL: t > tEs ? [70, 40] : [8, 10], headTilt: t > tEs ? 6 : 0, blink: bl(t, 6) });
+  kid.set(-.8, 0, 0); kid.draw({ face: t > tEs ? 'think' : 'smile', facing: 1, armL: t > tPreg ? [120, 30] : [10, 10], blink: bl(t, 3), talk: talk(t, tPreg, tEs - .25), bob: Math.abs(Math.sin(t * 8)) * .2 * (t < tEs ? 1 : 0) });
+  old.set(.8, 0, -.2); old.draw({ face: t > tEs - .1 ? 'happy' : 'content', facing: -1, armL: t > tEs ? [70, 40] : [8, 10], headTilt: t > tEs ? 6 : 0, blink: bl(t, 6), talk: talk(t, tEs, C4 - .1) });
   const k = easeOut(0, C4 - C3, lt);
   E.cam(v3(lerp(.6, .2, k), 1.5, lerp(5.6, 4.6, k)), v3(0, 1.45, -.2), 42, 0);
   lens = { focus: lerp(5.6, 4.7, k), blur: 10 };
@@ -267,7 +269,7 @@ S(C4, tReloj4, 'day', (t, lt) => {
   only(martin, kid, old); vis(); state();
   const x = lerp(6, 1.6, easeOut(0, tReloj4 - C4 + .3, lt)), w = E.walkPose(t, 1.5);
   martin.set(x, Math.abs(Math.sin(t * 9.4)) * .03, -.6); martin.draw(Object.assign({}, w, { face: 'grin', facing: -1, blink: bl(t, 2) }));
-  kid.set(-1.6, 0, -2.2); kid.draw({ face: 'shock', facing: 1, blink: false }); old.set(-2.6, 0, -2.8); old.draw({ face: 'worried', facing: 1, blink: bl(t, 5) });
+  kid.set(-1.6, 0, -2.2); kid.draw({ face: 'shock', facing: 1, blink: false }); old.set(-2.6, 0, -2.8); old.draw({ face: 'worried', facing: 1, blink: bl(t, 5), sticker: 'sweat' });
   E.cam(v3(lerp(2.5, 1.2, lt / (tReloj4 - C4)), 1.6, 7.5), v3(lerp(2.8, 1, lt / (tReloj4 - C4)), 1.5, -1.2), 44, 0);
   lens = { focus: 8, blur: 7 };
   fx = (t) => { if (t > T(4, 'Martín') - .05) E.bigText('MARTÍN', W / 2, 400, 120, { scale: backOut(T(4, 'Martín') - .05, T(4, 'Martín') + .25, t), color: '#6cc8ff' }); if (t > T(4, 'turista') - .05) E.bigText('el turista', W / 2, 520, 72, { scale: backOut(T(4, 'turista') - .05, T(4, 'turista') + .25, t), color: '#ffffff' }); };
@@ -287,7 +289,7 @@ S(C5, C6, 'day', (t, lt) => {
   only(martin, kid, old, lady); vis(); state();
   martin.set(1.2, 0, -.8); martin.draw({ face: 'grin', facing: -1, blink: false });
   kid.set(-1, 0, -2.4); kid.draw({ face: 'shock', facing: 1 }); old.set(-2.2, 0, -3); old.draw({ face: 'shock', facing: 1 }); lady.set(0, 0, -4.2); lady.draw({ face: 'shock', facing: 1 });
-  E.cam(v3(0, 1.6, 6), v3(0, 1.4, -1), 44, shake(t, tTic, .8, .3) + shake(t, tTac, .8, .3));
+  E.cam(v3(lerp(.4, -.3, sss(0, C6 - C5, lt)), 1.6, lerp(6.4, 5.4, sss(0, C6 - C5, lt))), v3(0, 1.4, -1), 44, shake(t, tTic, .8, .3) + shake(t, tTac, .8, .3));
   lens = { focus: 30, blur: 16 };
   fx = (t) => {
     const sw = t < tTac ? lerp(0, -.35, easeOut(tTic - .1, tTic + .15, t)) : lerp(-.35, .35, easeOut(tTac - .1, tTac + .15, t));
@@ -296,7 +298,7 @@ S(C5, C6, 'day', (t, lt) => {
     if (t > tTic - .03) E.bigText('TIC', W / 2 - 250, 1450, 170, { scale: backOut(tTic - .03, tTic + .2, t), rot: -.15, color: '#ffd23f' });
     if (t > tTac - .03) E.bigText('TAC', W / 2 + 250, 1450, 170, { scale: backOut(tTac - .03, tTac + .2, t), rot: .15, color: '#ff8a3a' });
   };
-});
+}, { hard: true });
 // 7 — "Toda la plaza se quedó en silencio." everyone frozen, staring; crickets
 const C7 = CUT(7), tSil = T(6, 'silencio');
 S(C6, C7, 'day', (t, lt) => {
@@ -313,7 +315,7 @@ const C8 = CUT(8), tGua = T(7, 'guárdelo');
 S(C7, C8, 'day', (t, lt) => {
   only(pana); vis(); state();
   pana.set(0, 0, 0); const beg = ss(T(7, 'suplicó') - .2, T(7, 'suplicó') + .2, t);
-  pana.draw({ face: 'scared', facing: 1, armL: [lerp(10, 75, beg), lerp(10, 75, beg)], armR: [lerp(-8, 75, beg), lerp(-10, 80, beg)], headTilt: 8, bob: Math.abs(Math.sin(t * 9)) * .15 * beg, blink: bl(t, 2) });
+  pana.draw({ face: 'scared', facing: 1, armL: [lerp(10, 75, beg), lerp(10, 75, beg)], armR: [lerp(-8, 75, beg), lerp(-10, 80, beg)], headTilt: 8, bob: Math.abs(Math.sin(t * 9)) * .15 * beg, blink: bl(t, 2), talk: talk(t, tGua, C8 - .1), sticker: 'sweat', stickerK: backOut(T(7, 'suplicó'), T(7, 'suplicó') + .2, t) });
   E.cam(v3(.4, 1.45, lerp(3.9, 3.2, easeOut(0, C8 - C7, lt))), v3(.1, 1.15, -.5), 40, 4 + shake(t, tGua, .5, .4));
   lens = { focus: 3.4, blur: 12 };
   fx = (t) => bubble(W / 2 + 40, 360, '¡Guárdelo, por favor!', backOut(tGua - .05, tGua + .25, t), { tail: -40, tailX: -30, size: 60 });
@@ -343,7 +345,7 @@ S(C9, C10, 'gloom', (t, lt) => {
 const C11 = CUT(11), tPelo = T(10, 'pelo'), tBlan = T(10, 'blanco');
 S(C10, C11, 'gloom', (t, lt) => {
   only(alc); vis(); const hk = ss(tPelo - .2, tBlan + .3, t); state({ wilt: 1, hair: hk });
-  alc.set(0, 0, 0); alc.draw({ face: hk > .4 ? 'shock' : 'worried', facing: 1, armL: [lerp(10, 165, ss(tBlan, tBlan + .2, t)), 30], armR: [lerp(-8, -165, ss(tBlan, tBlan + .2, t)), -30], squash: t > tBlan && t < tBlan + .2 ? .06 : 0, blink: false });
+  alc.set(0, 0, 0); alc.draw({ face: hk > .4 ? 'shock' : 'worried', facing: 1, armL: [lerp(10, 165, ss(tBlan, tBlan + .2, t)), 30], armR: [lerp(-8, -165, ss(tBlan, tBlan + .2, t)), -30], squash: t > tBlan && t < tBlan + .2 ? .06 : 0, blink: false, sticker: 'sweat', stickerK: backOut(tBlan, tBlan + .2, t) });
   E.cam(v3(.45, 1.45, lerp(3.7, 3.1, easeOut(0, C11 - C10, lt))), v3(.15, 1.15, -.5), 40, -5 + shake(t, tBlan, .6, .5));
   lens = { focus: 3.3, blur: 12, sat: .85 };
   fx = (t) => { E.flash(t > tBlan ? .5 * Math.exp(-(t - tBlan) * 10) : 0); if (t > tBlan) { ctx.save(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 12; ctx.lineCap = 'round'; const k = backOut(tBlan, tBlan + .2, t); for (let i = 0; i < 8; i++) { const a = -Math.PI / 2 + (i - 3.5) * .28; ctx.beginPath(); ctx.moveTo(W / 2 + 40 + Math.cos(a) * 360 * k, 690 + Math.sin(a) * 300 * k); ctx.lineTo(W / 2 + 40 + Math.cos(a) * 440 * k, 690 + Math.sin(a) * 380 * k); ctx.stroke(); } ctx.restore(); } };
@@ -352,7 +354,7 @@ S(C10, C11, 'gloom', (t, lt) => {
 const C12 = CUT(12), tPie = T(11, 'piedra');
 S(C11, C12, 'gloom', (t, lt) => {
   only(pana); vis(); const sk = ss(T(11, 'volvió') - .2, tPie + .2, t), drop = easeOut(tPie + .1, tPie + .35, t) ** 2; state({ wilt: 1, hair: 1, stone: sk, drop });
-  pana.set(-3.6, 0, -6.5); pana.draw({ face: sk > .6 ? 'shock' : 'worried', facing: 1, armL: [60, 40], blink: false });
+  pana.set(-3.6, 0, -6.5); pana.draw({ face: sk > .6 ? 'shock' : 'worried', facing: 1, armL: [60, 40], blink: false, sticker: sk > .6 ? 'sweat' : null, stickerK: backOut(tPie, tPie + .2, t) });
   const k = easeOut(0, C12 - C11, lt);
   E.cam(v3(lerp(-1.6, -1.9, k), 1.6, lerp(-1.8, -2.4, k)), v3(-3.4, 1.15, -5.9), 40, 2 + shake(t, tPie + .33, 1, .5));
   lens = { focus: 3.6, blur: 11, sat: .85 };
@@ -381,7 +383,7 @@ S(C13, C14, 'dusk', (t, lt) => {
 const C15 = CUT(15), tTen = T(14, 'tenía'), tDoce = T(14, 'doce');
 S(C14, C15, 'dusk', (t, lt) => {
   only(pana); vis(); const ag = ss(T(14, 'panadera'), tDoce + .2, t); state({ wilt: 1, hair: 1, stone: 1, drop: 1, age: ag });
-  pana.set(0, 0, 0); pana.draw({ face: t > tDoce ? 'shock' : 'sad', facing: 1, headTilt: lerp(0, 10, ag), lean: lerp(0, 8, ag), armL: [20, 40], blink: bl(t, 1), extra: wrinkles(ag) });
+  pana.set(0, 0, 0); pana.draw({ face: t > tDoce ? 'shock' : 'sad', facing: 1, headTilt: lerp(0, 10, ag), lean: lerp(0, 8, ag), armL: [20, 40], blink: bl(t, 1), extra: wrinkles(ag), sticker: t > tDoce ? 'sweat' : null, stickerK: backOut(tDoce, tDoce + .2, t) });
   const k = sss(0, C15 - C14, lt), a = lerp(-.35, .25, k);
   E.cam(v3(Math.sin(a) * 3.3 + .1, lerp(1.55, 1.45, k), Math.cos(a) * 3.3), v3(.1, 1.15, -.4), 40, lerp(5, -4, k));
   lens = { focus: 3.2, blur: 12 };
@@ -396,7 +398,7 @@ S(C15, C16, 'dusk', (t, lt) => {
   E.cam(v3(-.6, lerp(1.1, .95, lt / (C16 - C15)), 3.4), v3(-.1, 1.45, -.4), 44, -6 + shake(t, tHit, 1.6, .6));
   lens = { focus: 3.5, blur: 11 };
   fx = (t) => { if (t > tHit) { watch2D(W / 2, 1150, 120, t, { crack: 1, chain: false, alpha: 1 - ss(tHit + .1, tHit + .3, t), min: 1.1, hour: 3.6, sec: .4 }); shards(t, tHit); E.bigText('¡CRASH!', W / 2, 430, 160, { scale: backOut(tHit, tHit + .2, t), rot: -.1, color: '#ffd23f' }); } E.flash(t > tHit ? .8 * Math.exp(-(t - tHit) * 9) : 0); };
-});
+}, { hard: true });
 // 17 — "Todo se detuvo." everything freezes: grey frame, shards hang in the air
 const C17 = CUT(17);
 S(C16, C17, 'dusk', (t, lt) => {
@@ -407,12 +409,12 @@ S(C16, C17, 'dusk', (t, lt) => {
   E.cam(v3(lerp(-1.2, 1.2, k), 1.6, 5.4), v3(0, 1.4, -1.8), 42, lerp(-3, 3, k));
   lens = { focus: 5.6, blur: 7, sat: .12, lift: '#101830' };
   fx = (t) => { shards(t, tHit, tHit + .28); pauseIcon(backOut(C16, C16 + .25, t)); };
-});
+}, { hard: true });
 // 18 — "Y se quedó a vivir ahí." colour floods back, flowers rise, Martín now the baker's helper
 const C18 = CUT(18), tViv = T(17, 'vivir');
 S(C17, C18, 'day', (t, lt) => {
   only(martin, pana, alc, kid, old); vis(); const back = ss(C17, C17 + .6, t); state({ wilt: 1 - back, hair: 1 - back, age: 1 - back, chef: true });
-  martin.set(-1.6, 0, -4.4); martin.draw({ face: 'happy', facing: 1, armL: [165, 10], bob: Math.abs(Math.sin(t * 7)) * .3, blink: bl(t, 1) });
+  martin.set(-1.6, 0, -4.4); martin.draw({ face: 'happy', facing: 1, armL: [165, 10], bob: Math.abs(Math.sin(t * 7)) * .3, blink: bl(t, 1), sticker: 'sparkle', stickerK: backOut(C17 + .3, C17 + .5, t) });
   pana.set(-3.4, 0, -4.9); pana.draw({ face: 'happy', facing: 1, armR: [-150, -20], blink: bl(t, 2) });
   alc.set(1.2, 0, -3.2); alc.draw({ face: 'happy', facing: -1, armL: [150, 20], blink: bl(t, 3) }); kid.set(-.4, 0, -1.6); kid.draw({ face: 'happy', facing: -1, bob: Math.abs(Math.sin(t * 9)) * .5, armL: [160, 10], armR: [-160, -10] }); old.set(2.4, 0, -4.2); old.draw({ face: 'content', facing: -1, blink: bl(t, 4) });
   const k = easeOut(0, C18 - C17, lt);
@@ -432,15 +434,16 @@ S(C18, C19, 'day', (t, lt) => {
 // 20 — "Es temprano." sly look to camera, bubble, push-in
 S(C19, END, 'day', (t, lt) => {
   only(martin); vis(); state({ chef: true });
-  martin.set(0, 0, 0); martin.draw({ face: t > T(19, 'temprano') ? 'smug' : 'smile', facing: -1, look: [-1, 0], armL: [25, 30], armR: [-20, -30], blink: false });
+  martin.set(0, 0, 0); const tEs20 = T(19, 'es'); martin.draw({ face: t > T(19, 'temprano') + .35 ? 'smug' : 'smile', facing: -1, look: [-1, 0], armL: [25, 30], armR: [-20, -30], blink: bl(t, 1), talk: talk(t, tEs20, T(19, 'temprano') + .35), sticker: t > T(19, 'temprano') + .35 ? 'sparkle' : null, stickerK: backOut(T(19, 'temprano') + .35, T(19, 'temprano') + .55, t) });
   E.cam(v3(-.2, 1.45, lerp(3.8, 3.0, easeOut(0, END - C19, lt))), v3(-.2, 1.15, -.5), 40, 0);
   lens = { focus: 3.2, blur: 12 };
-  fx = (t) => bubble(W / 2 - 170, 470, 'Es temprano.', backOut(T(19, 'es'), T(19, 'es') + .25, t), { tail: 120, tailX: 60, size: 92, rot: -.04 });
+  fx = (t) => bubble(W / 2 - 170, 330, 'Es temprano.', backOut(T(19, 'es'), T(19, 'es') + .25, t), { tail: 120, tailX: 60, size: 92, rot: -.04 });
 });
 
 E.run({
   duration: END, sets: { P }, shots, words: WD,
   render: (t, shot) => { E.aimSun(v3(0, 0, -4), 30); L.tint(shot.env.tint); L.render(lens); },
   overlay: (t) => fx(t),
-  caption: (t) => L.drawWord(WD, t, 1215),
+  caption: (t) => L.drawCaption(WD, t, 1200),
+  drift: { roll: 1.2, push: .03 }, xfade: 8 / 30,
 });

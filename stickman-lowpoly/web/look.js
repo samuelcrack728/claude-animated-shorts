@@ -181,7 +181,9 @@ export function tint(c) { setCardTint(c); }
 let fontReady = false;
 export async function loadFont() {
   if (fontReady) return; const f = new FontFace('CapFont', 'url(/node_modules/@fontsource/nunito/files/nunito-latin-900-normal.woff2)', { weight: '900' });
-  await f.load(); document.fonts.add(f); fontReady = true;
+  await f.load(); document.fonts.add(f);
+  const m = new FontFace('SubFont', 'url(/node_modules/@fontsource/montserrat/files/montserrat-latin-800-normal.woff2)', { weight: '800' });
+  await m.load(); document.fonts.add(m); fontReady = true;
 }
 const capClean = (w) => w.replace(/[«»"“”]/g, '').replace(/[.,:;]+$/, '');
 export function drawWord(words, t, y = 1210, o = {}) {
@@ -196,5 +198,23 @@ export function drawWord(words, t, y = 1210, o = {}) {
   ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 6;
   ctx.lineWidth = fs * 0.2; ctx.strokeStyle = '#0a0a0a'; ctx.strokeText(s, 0, 0);
   ctx.shadowColor = 'transparent'; ctx.fillStyle = '#ffffff'; ctx.fillText(s, 0, 0);
+  ctx.restore();
+}
+
+// ---------- studied-style captions: 1-3 words, sentence case, punctuation kept, white Montserrat ExtraBold,
+// thin black outline + soft shadow, centred at y≈1200 (the reference shorts) ----------
+let capChunks = null, capSrc = null;
+export function drawCaption(words, t, y = 1200, o = {}) {
+  if (capSrc !== words) { capSrc = words; capChunks = E.buildChunks(words); }
+  const c = capChunks.find(c => t >= c.s && t < c.e); if (!c) return;
+  const s = c.words.map(w => w.w.replace(/[«»"“”]/g, '')).join(' ');
+  let fs = o.size || 80; ctx.save(); ctx.font = `800 ${fs}px SubFont, Inter`;
+  while (ctx.measureText(s).width > 900 && fs > 54) { fs -= 4; ctx.font = `800 ${fs}px SubFont, Inter`; }
+  const pop = backOut(c.s, c.s + 0.12, t);
+  ctx.translate(W / 2, y); ctx.scale(0.9 + 0.1 * pop, 0.9 + 0.1 * pop);
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+  ctx.shadowColor = 'rgba(0,0,0,.5)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 5;
+  ctx.lineWidth = fs * 0.15; ctx.strokeStyle = '#000'; ctx.strokeText(s, 0, 0);
+  ctx.shadowColor = 'transparent'; ctx.fillStyle = '#fff'; ctx.fillText(s, 0, 0);
   ctx.restore();
 }

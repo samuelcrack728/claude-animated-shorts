@@ -62,3 +62,11 @@ Export audio in **stereo** (`-ac 2`): mono AAC played too quietly on some phones
 - Portrait frames have a narrow horizontal FOV (~27° at fov 46): keep characters within ±2-3 m of the look point.
 - Keep characters above y≈65 % of the frame; subtitles sit at y≈1360-1380.
 - Characters are sprites in one set; move them with `set.add(stick.group)` when a shot changes set.
+
+## Nuestro estilo (desde 2026-12, estudio en `references/ESTUDIO_PROFUNDO_RICKS_2026-12.md`)
+
+Activalo en `E.run({... drift: { roll: 1.2, push: .03 }, xfade: 8 / 30, caption: (t) => L.drawCaption(WD, t, 1200) })`:
+- `drift`: la cámara nunca se queda quieta (deriva a mano, roll lento y push-in constante de ~0.1 %/f).
+- `xfade`: fundido de 8 f entre planos; `S(a, b, env, update, { hard: true })` marca un corte seco (solo en golpes, 1-3 por video).
+- `L.drawCaption`: 1-3 palabras, Montserrat ExtraBold blanca, contorno fino y sombra suave, y≈1200, mayúsculas normales con puntuación.
+- Toon: brillo especular en la cabeza (`shine: false` lo quita), `talk` (0..1) abre la boca al hablar, `sticker: 'sweat'|'vein'|'sparkle'|'tear'` con `stickerK`.
