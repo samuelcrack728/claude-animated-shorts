@@ -262,6 +262,17 @@ WORD_SFX = {
    (4, 'esperando', 0, 'tick', .7), (4, 'mientras', 0, 'whoosh', .7), (4, 'real', 0, 'rumble', .8), (4, 'normandía', 0, 'boom', .8),
    (5, 'operación', 0, 'thud', .9), (5, 'operación', .3, 'whoosh_dn', .8), (5, 'cambiar', 0, 'riser', .6), (5, 'guerra', 0, 'boom', .8)],
    off=[(5, 6, .6)]),
+ 'paises': dict(bpm=92, mood='tense', chords=[(50, 'm'), (46, 'M'), (53, 'M'), (45, 'm')], intro=[(0.0, 'boom', .7), (0.02, 'whoosh', .6)], ev=[
+   (0, 'desapareciera', 0, 'whoosh_dn', .8), (0, 'país', 0, 'boom', .8), (1, 'despertar', 0, 'chime', .5), (1, 'descubrir', 0, 'ring', .7), (1, 'desaparecido', 0, 'thud', 1), (1, 'rastro', 0, 'thud', 1),
+   (2, 'peor', 0, 'riser', .6), (2, 'otro', 0, 'boom', .8), (3, 'error', 0, 'pop', .8), (4, 'satélites', -.2, 'whoosh', .7), (4, 'satélites', 0, 'hum', .6), (4, 'imposible', 0, 'boom', .7),
+   (5, 'ciudades', 0, 'pop', .7), (5, 'carreteras', 0, 'pop', .7), (5, 'millones', 0, 'pop', .7), (5, 'ahora', -.05, 'glitch', .9), (5, 'vacío', 0, 'boom', 1),
+   (6, 'gobiernos', 0, 'siren', .7), (6, 'pánico', 0, 'thud', 1.2), (6, 'pánico', 0, 'boom', .6), (7, 'sentido', 0, 'whoosh', .6), (8, 'cancelados', -.25, 'ticks', .8), (8, 'cancelados', .3, 'thud', 1),
+   (8, 'descubrir', 0, 'pop', .6), (8, 'siguiente', 0, 'ding', .7), (9, 'aterrador', 0, 'boom', .9), (9, 'aterrador', 0, 'glitch', .6), (10, 'cambiar', 0, 'glitch', .7), (10, 'mapas', 0, 'whoosh', .5),
+   (11, 'internet', 0, 'glitch', .7), (11, 'libros', 0, 'whoosh', .6), (11, 'recuerdos', 0, 'chime', .6), (12, 'científicos', 0, 'hum', .6), (12, 'patrón', 0, 'ding', .8),
+   (13, 'no', 0, 'pop', .8), (13, 'azar', 0, 'thud', 1.1), (14, 'común', 0, 'riser', .6), (14, 'país', 0, 'boom', 1), (14, 'país', 0, 'siren', .7), (14, 'investigando', 0, 'thud', 1),
+   (15, 'aparecería', 0, 'glitch', .8), (15, 'señal', 0, 'boom', .8), (15, 'pantallas', 0, 'hum', .7), (16, None, 0, 'glitch', 1), (16, 'elegido', 0, 'boom', 1),
+   (17, 'debajo', 0, 'riser', .7), (17, 'país', 0, 'boom', 1.1), (18, 'harías', 0, 'hum', .6)],
+   off=[(9, 10, .4), (16, 17, .3), (18, 19, .5)]),
  'mentira': dict(bpm=98, mood='tense', chords=[(52, 'm'), (48, 'M'), (53, 'M'), (47, 'M')], ev=[
    (0, None, .85, 'glitch', .7), (1, 'mintiendo', -.1, 'boom', .8), (2, 'teléfono', 0, 'hum', .7), (2, 'escondido', 0, 'pop', .9), (3, 'enciendes', 0, 'click', 1), (3, 'carpeta', 0, 'pop', .8),
    (3, 'cientos', 0, 'riser', .5), (3, 'tuyas', 0, 'ding', .7), (4, 'extraño', -.1, 'whoosh', .6), (4, 'nacieras', 0, 'boom', .9), (5, 'archivo', 0, 'click', 1), (5, 'vídeo', 0, 'pop', .8),

@@ -109,6 +109,25 @@ SCRIPTS['relojes'] = ["En este pueblo, saber la hora estaba prohibido.",
   "Y se quedó a vivir ahí.",
   "¿Que cuánto tiempo lleva?",
   "Es temprano."]
+SCRIPTS['paises'] = ["¿Qué pasaría si cada noche desapareciera un país?",
+  "Imagina despertar mañana y descubrir que un país entero ha desaparecido... sin dejar rastro.",
+  "Y lo peor: esta noche desaparecerá otro.",
+  "Al principio, el mundo pensaría que es un error.",
+  "Pero los satélites confirmarían algo imposible:",
+  "donde antes había ciudades, carreteras y millones de personas, ahora solo habría un enorme vacío.",
+  "Los gobiernos entrarían en pánico.",
+  "Las fronteras dejarían de tener sentido.",
+  "Los vuelos serían cancelados y millones de personas intentarían descubrir qué lugar sería el siguiente.",
+  "Pero entonces ocurriría algo todavía más aterrador:",
+  "todos los mapas comenzarían a cambiar solos.",
+  "Un país desaparecería de internet, de los libros y hasta de los recuerdos de algunas personas.",
+  "Hasta que un grupo de científicos descubriría un patrón:",
+  "los países no estaban desapareciendo al azar.",
+  "Todos tenían algo en común... y el siguiente sería el país desde donde estaban investigando.",
+  "Entonces aparecería una última señal en las pantallas de todo el planeta:",
+  "«El siguiente país ya ha sido elegido».",
+  "Y debajo... aparecería el nombre de tu país.",
+  "¿Tú qué harías?"]
 # per-video voice: (voice, rate, pitch); default is the original draft voice
 SCRIPTS.update({
  'firmas': ["¿Quieres apoyar con tu firma? Te enseño cómo hacerlo en menos de un minuto.",
@@ -209,7 +228,7 @@ SCRIPTS.update({
   "Gracias por su apoyo y por diligenciar el formulario correctamente."],
 })
 # per-video voice: (voice, rate, pitch); default is the energetic shorts voice
-VOICES = {'firmas_serio': ('es-CO-SalomeNeural', '+0%', '+0Hz'), **{n: ('es-ES-AlvaroNeural', '+10%', '+0Hz') for n in ('identidad', 'factura', 'calais', 'formulario', 'relojes', 'paises')}}
+VOICES = {'firmas_serio': ('es-CO-SalomeNeural', '+0%', '+0Hz'), **{n: ('es-ES-AlvaroNeural', '+10%', '+0Hz') for n in ('identidad', 'factura', 'calais', 'formulario', 'relojes')}, 'paises': ('es-ES-AlvaroNeural', '+17%', '+0Hz')}
 SR = 48000
 def norm(x): return re.sub(r'[^\wáéíóúñü]', '', x.lower())
 async def main(name):
