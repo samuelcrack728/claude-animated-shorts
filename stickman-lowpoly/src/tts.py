@@ -110,18 +110,110 @@ SCRIPTS['relojes'] = ["En este pueblo, saber la hora estaba prohibido.",
   "¿Que cuánto tiempo lleva?",
   "Es temprano."]
 # per-video voice: (voice, rate, pitch); default is the original draft voice
-VOICES = {'relojes': ('es-ES-AlvaroNeural', '+10%', '+0Hz')}
+SCRIPTS.update({
+ 'firmas': ["¿Quieres apoyar con tu firma? Te enseño cómo hacerlo en menos de un minuto.",
+  "Primero, entra al enlace, escribe tu número de cédula y toca continuar.",
+  "Si es tu primera vez, te pide registrarte: escribe tu nombre completo, tu teléfono y elige tu municipio de Antioquia.",
+  "Marca que aceptas los términos y condiciones, y toca registrarme y empezar.",
+  "¡Listo! Ya tienes tu cuenta, y ahora puedes cargar las firmas de otras personas.",
+  "Escribe la cédula, el nombre completo, el municipio y el teléfono de quien firma, y toca guardar.",
+  "Cada firma guardada suma en tu contador de registros.",
+  "Y con el botón azul copias tu enlace para referidos y lo compartes por WhatsApp.",
+  "¡Entra ya y súmate con tu firma!"],
+})
+SCRIPTS.update({
+ 'firmas_serio': ["Guía para el registro de firmas. A continuación le explicamos el proceso, paso a paso.",
+  "Paso uno. Ingrese al enlace, escriba su número de cédula y seleccione Continuar.",
+  "Paso dos. Si es su primer ingreso, complete el registro con su nombre completo, su número de teléfono y su municipio de residencia en Antioquia.",
+  "Lea y acepte los términos y condiciones, y seleccione Registrarme y empezar.",
+  "Paso tres. Una vez dentro de su cuenta, podrá cargar las firmas de otras personas.",
+  "Ingrese la cédula, el nombre completo, el municipio y el teléfono de la persona que firma, y seleccione Guardar.",
+  "Paso cuatro. Cada firma guardada se suma al contador de registros de la sesión.",
+  "Paso cinco. Con el botón Copiar enlace para referidos, puede compartir su enlace con otras personas.",
+  "Gracias por su participación."],
+})
+SCRIPTS.update({
+ 'despertar': ["¡El hombre que despertó después de 19 años!",
+  "Imagina dormirte y despertar cuando el mundo ya no es el mismo...",
+  "En 1969, un hombre llamado Edward se sometió a una operación y pasó años enfrentando graves problemas de salud.",
+  "Pero imagina despertar después de casi dos décadas y descubrir que todo ha cambiado: la tecnología, las personas y hasta la forma de vivir.",
+  "Ahora piensa en esto: ¿qué sería lo primero que intentarías recuperar si perdieras 19 años de tu vida?"],
+ 'mensaje': ["¡El mensaje que recibió toda la humanidad!",
+  "Son las 8 de la mañana y, de repente, todos los teléfonos del planeta reciben exactamente el mismo mensaje.",
+  "No importa si estás en Colombia, Japón o Estados Unidos.",
+  "Todos leen una sola frase:",
+  "«No miren al cielo esta noche».",
+  "Al principio, muchos creen que es una broma.",
+  "Pero los gobiernos empiezan a cancelar vuelos y los observatorios dejan de transmitir.",
+  "Y cuando llega la noche, millones de personas descubren por qué recibieron aquella advertencia.",
+  "¿Qué crees que había en el cielo?"],
+ 'isla': ["¡La isla que rechaza al mundo!",
+  "Existe una isla donde acercarte demasiado puede costarte la vida.",
+  "Se llama Sentinel del Norte y está habitada por los sentineleses, uno de los pueblos más aislados del planeta.",
+  "Han rechazado durante generaciones el contacto con el exterior.",
+  "No quieren turistas, visitas ni tecnología moderna impuesta desde fuera.",
+  "Incluso existen leyes que prohíben acercarse a la isla para protegerlos.",
+  "Pero aquí viene lo más sorprendente: nadie sabe exactamente cómo es su vida cotidiana.",
+  "¿Qué secretos guarda esta isla?"],
+ 'avion': ["¡El avión que nunca apareció!",
+  "Un avión desaparece y, más de diez años después, todavía hay personas buscando respuestas.",
+  "El vuelo MH370 de Malaysia Airlines desapareció el 8 de marzo de 2014 con 239 personas a bordo.",
+  "Los radares perdieron su rastro y comenzó una de las búsquedas más grandes de la historia de la aviación.",
+  "Se encontraron fragmentos que fueron relacionados con el avión, pero nunca se ha localizado su ubicación principal.",
+  "Y la pregunta sigue siendo la misma:",
+  "¿Qué ocurrió realmente con el MH370?"],
+ 'identidad': ["Imagina despertar mañana y descubrir que absolutamente nadie sabe quién eres...",
+  "Tu familia no te reconocería.",
+  "Tus amigos te mirarían como a un completo desconocido, y hasta tus propias fotografías parecerían pertenecerle a otra persona.",
+  "Intentarías demostrar quién eres, pero tus documentos serían lo único que te conectaría con tu antigua vida.",
+  "Y lo peor es que, aunque tú recuerdes perfectamente a todos... para ellos, nunca has existido.",
+  "Pero hay una pregunta aterradora:",
+  "¿cómo demostrarías que eres tú?"],
+ 'factura': ["Un día recibió una factura por algo que jamás había comprado... y cuando investigó, descubrió algo absurdo.",
+  "Todo comenzó cuando un hombre recibió un cobro inesperado a su nombre.",
+  "Él estaba convencido de que se trataba de un error, así que decidió investigar.",
+  "Pero cuanto más revisaba los datos, más extraño parecía todo.",
+  "Había información que coincidía con la suya, aunque él aseguraba no haber realizado esa compra.",
+  "¿Un error administrativo? ¿Una identidad equivocada? ¿O alguien estaba utilizando sus datos?",
+  "Y lo más extraño es que la historia todavía necesitaba una explicación."],
+ 'calais': ["Una decisión equivocada pudo cambiar el destino de una guerra... y todo dependía de un solo hombre.",
+  "Durante la Segunda Guerra Mundial, los Aliados preparaban una de las operaciones militares más importantes de la historia: el desembarco de Normandía.",
+  "Pero había un problema: los alemanes esperaban una invasión en otro lugar.",
+  "Los Aliados utilizaron engaños, información falsa y estrategias para convencer a Hitler de que el ataque principal ocurriría en el paso de Calais.",
+  "Los alemanes mantuvieron fuerzas esperando allí, mientras el desembarco real se desarrollaba en Normandía.",
+  "Una operación de engaño que ayudó a cambiar el rumbo de la guerra."],
+ 'mentira': ["¡Tu vida entera fue una mentira!",
+  "Imagina descubrir que todas las personas que conoces te han estado mintiendo.",
+  "Un día encuentras un teléfono escondido en tu habitación.",
+  "Lo enciendes y descubres una carpeta con cientos de fotografías tuyas.",
+  "Pero hay algo extraño: algunas fueron tomadas antes de que nacieras.",
+  "Abres el último archivo y encuentras un vídeo.",
+  "En él aparece tu propia voz diciendo:",
+  "«Si estás viendo esto, significa que ya descubrieron que lo sabes».",
+  "Y entonces alguien toca la puerta.",
+  "Pero tú vives solo."],
+})
+# per-video voice: (voice, rate, pitch); default is the energetic shorts voice
+VOICES = {'firmas_serio': ('es-CO-SalomeNeural', '+0%', '+0Hz'), **{n: ('es-ES-AlvaroNeural', '+10%', '+0Hz') for n in ('identidad', 'factura', 'calais', 'relojes')}}
 SR = 48000
 def norm(x): return re.sub(r'[^\wáéíóúñü]', '', x.lower())
 async def main(name):
     sents = SCRIPTS[name]
-    vo, ra, pi = VOICES.get(name, ('es-MX-JorgeNeural', '+12%', '+3Hz'))
-    c = edge_tts.Communicate(' '.join(sents), vo, rate=ra, pitch=pi, boundary='WordBoundary', proxy=PROXY)
+    vo, rate, pitch = VOICES.get(name, ('es-MX-JorgeNeural', '+12%', '+3Hz'))
+    c = edge_tts.Communicate(' '.join(sents), vo, rate=rate, pitch=pitch, boundary='WordBoundary', proxy=PROXY)
     b = []
     with open(f'audio/{name}_raw.mp3', 'wb') as f:
         async for ch in c.stream():
             if ch['type'] == 'audio': f.write(ch['data'])
             elif ch['type'] == 'WordBoundary': b.append((ch['text'], ch['offset'] / 1e7, (ch['offset'] + ch['duration']) / 1e7))
+    # edge-tts merges numbers with the next word ("19 años"): split those boundaries proportionally
+    sb = []
+    for txt, s0, e0 in b:
+        parts = txt.split()
+        if len(parts) < 2: sb.append((txt, s0, e0)); continue
+        tot = sum(len(x) for x in parts); acc = s0
+        for x in parts: d = (e0 - s0) * len(x) / tot; sb.append((x, acc, acc + d)); acc += d
+    b = sb
     words, j = [], 0
     for si, s in enumerate(sents):
         for tk in s.split():

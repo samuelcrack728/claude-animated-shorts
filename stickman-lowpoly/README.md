@@ -11,7 +11,18 @@ with word-synced subtitles, a synthesized music bed and SFX. Rendered headless w
 | Un mundo sin humanos | `web/humanos.js` | edge-tts `es-MX-JorgeNeural` (`src/tts_humanos.py`) |
 | El lugar donde nunca deja de llover (cartoon 3D) | `web/lluvia.js` | edge-tts `es-MX-JorgeNeural` (`src/tts.py lluvia`) |
 | El pueblo sin relojes (cartoon 3D, historia inventada) | `web/relojes.js` | edge-tts `es-MX-JorgeNeural` +10 % / +6 Hz (`src/tts.py relojes`) |
+| Cómo cargar firmas (cartoon 3D, tutorial) | `web/firmas.js` + `web/firmas_ui.js` | edge-tts `es-MX-JorgeNeural` (`src/tts.py firmas`) |
+| Cómo cargar firmas (didáctico 2D, sin personajes) | `web/firmas2.js` (misma voz y mezcla `firmas`) | igual que arriba |
+| Registro de firmas (institucional, sobrio) | `web/firmas3.js` | edge-tts `es-CO-SalomeNeural` (`src/tts.py firmas_serio`), música `calm` |
 | Demo estilo cartoon 3D | `web/demo_estilo.js` | sin voz (tiempos de palabra sintéticos) |
+| El hombre que despertó después de 19 años (cartoon 3D) | `web/despertar.js` + `web/toonkit.js` | edge-tts `es-MX-JorgeNeural` (`src/tts.py despertar`) |
+| El mensaje que recibió toda la humanidad (cartoon 3D) | `web/mensaje.js` + `web/toonkit.js` | edge-tts `es-MX-JorgeNeural` (`src/tts.py mensaje`) |
+| La isla que rechaza al mundo (cartoon 3D) | `web/isla.js` + `web/toonkit.js` | edge-tts `es-MX-JorgeNeural` (`src/tts.py isla`) |
+| El avión que nunca apareció (MH370) (cartoon 3D) | `web/avion.js` + `web/toonkit.js` | edge-tts `es-MX-JorgeNeural` (`src/tts.py avion`) |
+| Tu vida entera fue una mentira (cartoon 3D) | `web/mentira.js` + `web/toonkit.js` | edge-tts `es-MX-JorgeNeural` (`src/tts.py mentira`) |
+| ¿Y si nadie supiera quién eres? (cartoon 3D) | `web/identidad.js` + `web/toonkit.js` | edge-tts `es-MX-JorgeNeural` (`src/tts.py identidad`) |
+| La factura de algo que nunca compró (cartoon 3D, historia ficticia) | `web/factura.js` + `web/toonkit.js` | edge-tts `es-MX-JorgeNeural` (`src/tts.py factura`) |
+| El engaño que cambió la guerra: Normandía vs. Calais (cartoon 3D) | `web/calais.js` + `web/toonkit.js` | edge-tts `es-MX-JorgeNeural` (`src/tts.py calais`) |
 
 Audio files are not committed: put the voice MP3s in `audio/` before rebuilding.
 

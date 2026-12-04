@@ -110,19 +110,19 @@ def music(dur, bpm, chords, mood):
         pad = lp_fast(pad, 1200 if mood != 'dream' else 1800) * env(len(tt), .3, .3) * 0.22
         out[i0:i0 + len(tt)] += pad
         # bass 8ths
-        for k in range(8):
-            ts = t0 + k * beat / 2; tb = t_(beat / 2 * .9)
+        for k in range(8 if mood != 'calm' else 2):
+            ts = t0 + k * beat * (.5 if mood != 'calm' else 2); tb = t_(beat / 2 * .9)
             bs = np.sin(2 * np.pi * NOTE(root - 12) * tb) + .3 * saw(NOTE(root - 12), tb)
             j = int(ts * SR); out[j:j + len(tb)] += bs * np.exp(-tb * 6) * 0.28
         # arp plucks 16ths
         seq = [0, 1, 2, 1, 2, 0, 1, 2] if mood != 'tense' else [0, 2, 1, 2, 0, 2, 1, 0]
-        for k in range(16):
-            ts = t0 + k * beat / 4; tp = t_(.22)
+        for k in range(16 if mood != 'calm' else 4):
+            ts = t0 + k * beat / (4 if mood != 'calm' else 1); tp = t_(.22)
             f = NOTE(root + 24 + tri[seq[k % 8]])
             pl = (np.sign(np.sin(2 * np.pi * f * tp)) * .3 + np.sin(2 * np.pi * f * tp)) * np.exp(-tp * 18)
             j = int(ts * SR); out[j:j + len(tp)] += pl * 0.06
         # drums
-        for k in range(4):
+        for k in range(4 if mood != 'calm' else 0):
             ts = t0 + k * beat; j = int(ts * SR)
             kk = thud(.3) * .55; out[j:j + len(kk)] += kk
             hh = hp_fast(noise(.05), 6000) * np.exp(-t_(.05) * 80) * .12; jh = int((ts + beat / 2) * SR); out[jh:jh + len(hh)] += hh
@@ -171,6 +171,18 @@ def pueblo_cfg():
 
 # word-anchored SFX for the TTS videos: (seg, word or None for segment start, offset, sfx, level)
 WORD_SFX = {
+ 'firmas_serio': dict(bpm=84, mood='calm', intro=[], chords=[(53, 'M'), (57, 'm'), (50, 'm'), (55, 'M')], ev=[
+   (1, 'cédula', 0, 'tick', .5), (1, 'continuar', 0, 'tick', .6), (2, 'nombre', 0, 'tick', .5), (2, 'teléfono', 0, 'tick', .5), (2, 'municipio', 0, 'tick', .5),
+   (3, 'acepte', 0, 'tick', .6), (3, 'registrarme', 0, 'tick', .6), (5, 'cédula', 0, 'tick', .5), (5, 'nombre', 0, 'tick', .5), (5, 'municipio', 0, 'tick', .5),
+   (5, 'teléfono', 0, 'tick', .5), (5, 'guardar', 0, 'tick', .6), (6, 'suma', 0, 'ding', .45), (7, 'copiar', 0, 'tick', .6), (8, None, 0, 'chime', .4)],
+   off=[(0, 9, .6)]),
+ 'firmas': dict(bpm=112, mood='fun', chords=[(55, 'M'), (52, 'm'), (48, 'M'), (50, 'M')], ev=[
+   (0, None, 0, 'pop', .6), (1, 'cédula', 0, 'tick', .7), (1, 'continuar', 0, 'pop', .8), (1, 'continuar', .45, 'whoosh', .5),
+   (2, 'nombre', 0, 'tick', .7), (2, 'teléfono', 0, 'tick', .7), (2, 'municipio', 0, 'pop', .6), (2, 'antioquia', .4, 'pop', .6),
+   (3, 'aceptas', 0, 'pop', .8), (3, 'registrarme', 0, 'pop', .8), (3, 'empezar', .45, 'whoosh', .5), (4, 'listo', 0, 'chime', .9),
+   (5, 'cédula', 0, 'tick', .7), (5, 'nombre', 0, 'tick', .7), (5, 'municipio', 0, 'pop', .6), (5, 'teléfono', 0, 'tick', .7), (5, 'guardar', 0, 'pop', .9),
+   (6, 'suma', 0, 'ding', .9), (7, 'copias', 0, 'pop', .9), (7, 'whatsapp', 0, 'chime', .7), (8, None, 0, 'cash', .6)],
+   off=[(1, 8, .75)]),
  'dolar': dict(bpm=120, mood='fun', chords=[(57, 'm'), (53, 'M'), (55, 'M'), (52, 'm')], ev=[
    (1, 'calle', -.1, 'cash', .9), (2, 'vendedor', 0, 'cash', .7), (2, 'mansión', -.25, 'whoosh', .8), (2, 'mansión', .05, 'boom', 1.0), (3, None, 0, 'pop', .7), (3, 'cualquier', 0, 'chime', .9),
    (4, 'carro', -.2, 'pop', .9), (4, 'casa', -.2, 'pop', .9), (4, 'avión', -.2, 'pop', .9), (4, 'avión', 0, 'whoosh', .7), (5, None, 0, 'hum', .7), (6, 'compra', 0, 'glitch', .4), (6, 'billete', 0, 'glitch', .5), (6, 'pequeño', 0, 'glitch', .6),
@@ -207,6 +219,49 @@ WORD_SFX = {
    (0, None, 0, 'chime', .8), (1, 'envejecer', -.2, 'pop', .7), (2, None, 0, 'cash', .5), (3, None, 0, 'chime', .8), (4, 'siglos', 0, 'whoosh', .5), (4, 'cosa', -.8, 'rumble', 1), (4, 'cosa', -.8, 'riser', .6), (5, None, 0, 'whoosh', .6),
    (6, 'ciudades', -.2, 'boom', .6), (7, None, 1, 'pop', .7), (8, 'cambia', -.3, 'chime', .9), (9, 'accidentes', .35, 'thud', 1), (9, 'enfermedades', 0, 'pop', .8), (10, None, 0, 'hum', .7)],
    off=[(10, 12, .4)]),
+ 'despertar': dict(bpm=96, mood='dream', chords=[(52, 'm'), (48, 'M'), (55, 'M'), (50, 'M')], ev=[
+   (0, None, 0, 'hum', .5), (0, 'despertó', 0, 'chime', .8), (1, 'despertar', -.2, 'whoosh', .7), (1, 'mismo', 0, 'tick', .6), (2, '1969', -.2, 'pop', .8), (2, 'Edward', 0, 'chime', .6),
+   (2, 'operación', 0, 'hum', .7), (2, 'graves', 0, 'whoosh_dn', .6), (3, 'despertar', -.3, 'riser', .6), (3, 'cambiado', -.1, 'boom', .8), (3, 'tecnología', 0, 'pop', .8), (3, 'personas', 0, 'pop', .8),
+   (3, 'vivir', 0, 'pop', .8), (4, 'piensa', 0, 'tick', .7), (4, 'recuperar', 0, 'chime', .7), (4, '19', -.1, 'boom', .7)],
+   off=[(4, 5, .45)]),
+ 'mensaje': dict(bpm=108, mood='tense', chords=[(50, 'm'), (46, 'M'), (53, 'M'), (48, 'M')], ev=[
+   (0, None, 0, 'ring', .9), (1, '8', 0, 'tick', .7), (1, 'repente', 0, 'ring', 1), (1, 'mensaje', 0, 'ding', .8), (2, 'Colombia', 0, 'pop', .8), (2, 'Japón', 0, 'pop', .8), (2, 'Estados', 0, 'pop', .8),
+   (3, 'frase', 0, 'riser', .6), (4, 'miren', 0, 'boom', .9), (4, 'noche', 0, 'hum', .6), (5, 'broma', 0, 'pop', .7), (6, 'cancelar', 0, 'thud', 1), (6, 'vuelos', 0, 'thud', 1),
+   (6, 'transmitir', 0, 'glitch', .7), (7, 'noche', -.2, 'whoosh_dn', .7), (7, 'millones', 0, 'rumble', .8), (7, 'advertencia', 0, 'boom', .8), (8, 'cielo', 0, 'chime', .7)],
+   off=[(4, 5, .4), (8, 9, .45)]),
+ 'isla': dict(bpm=100, mood='tense', chords=[(52, 'm'), (48, 'M'), (50, 'm'), (47, 'M')], ev=[
+   (0, None, 0, 'wave', .8), (1, 'acercarte', 0, 'whoosh', .6), (1, 'vida', -.15, 'whoosh', .8), (1, 'vida', 0, 'thud', 1.1), (2, 'Sentinel', 0, 'pop', .8), (2, 'aislados', 0, 'chime', .6),
+   (3, 'rechazado', 0, 'whoosh_dn', .7), (4, 'turistas', 0, 'thud', 1), (4, 'visitas', 0, 'thud', 1), (4, 'tecnología', 0, 'thud', 1), (5, 'leyes', 0, 'boom', .7),
+   (6, 'sorprendente', 0, 'riser', .6), (6, 'cotidiana', 0, 'chime', .7), (7, None, 0, 'wave', .7), (7, 'isla', 0, 'boom', .6)],
+   off=[(7, 8, .45)]),
+ 'avion': dict(bpm=90, mood='tense', chords=[(50, 'm'), (46, 'M'), (48, 'M'), (45, 'm')], ev=[
+   (0, None, .9, 'glitch', .7), (1, 'desaparece', 0, 'whoosh_dn', .8), (1, 'buscando', 0, 'tick', .6), (2, 'MH370', -.1, 'pop', .9), (2, '8', 0, 'tick', .7), (2, '239', 0, 'boom', .7),
+   (3, 'radares', 0, 'tick', .7), (3, 'rastro', 0, 'glitch', .8), (3, 'búsquedas', 0, 'wave', .7), (4, 'fragmentos', -.1, 'pop', .8), (4, 'nunca', 0, 'whoosh_dn', .6),
+   (5, None, 0, 'hum', .6), (6, 'MH370', 0, 'boom', .7)],
+   off=[(5, 7, .45)]),
+ 'identidad': dict(bpm=96, mood='tense', chords=[(52, 'm'), (48, 'M'), (55, 'M'), (50, 'M')], intro=[(0.0, 'ring', 1.0), (0.02, 'boom', .6)], ev=[
+   (0, 'despertar', 0, 'pop', .8), (0, 'nadie', -.1, 'whoosh_dn', .7), (0, 'quién', 0, 'pop', .8), (1, 'familia', 0, 'tick', .6), (1, 'reconocería', 0, 'boom', .7),
+   (2, 'amigos', 0, 'whoosh', .6), (2, 'desconocido', 0, 'thud', 1), (2, 'fotografías', 0, 'pop', .7), (2, 'otra', -.1, 'glitch', .8), (3, 'documentos', 0, 'pop', .9),
+   (3, 'único', 0, 'thud', 1), (3, 'conectaría', 0, 'chime', .7), (4, 'recuerdes', 0, 'chime', .6), (4, 'nunca', -.1, 'whoosh_dn', .8), (4, 'existido', 0, 'boom', .9),
+   (5, 'pregunta', 0, 'riser', .6), (6, 'cómo', 0, 'boom', .9)],
+   off=[(5, 7, .4)]),
+ 'factura': dict(bpm=112, mood='tense', chords=[(50, 'm'), (53, 'M'), (55, 'M'), (48, 'M')], ev=[
+   (0, None, 0, 'pop', .9), (0, 'jamás', 0, 'thud', 1), (0, 'absurdo', -.1, 'whoosh', .7), (0, 'absurdo', 0, 'boom', .7), (1, 'cobro', 0, 'ring', .9), (1, 'cobro', .1, 'cash', .6),
+   (2, 'error', 0, 'pop', .7), (2, 'investigar', -.15, 'whoosh', .7), (2, 'investigar', 0, 'chime', .7), (3, 'datos', 0, 'tick', .6), (3, 'extraño', 0, 'glitch', .6),
+   (4, 'coincidía', 0, 'ding', .7), (4, 'suya', 0, 'thud', 1), (4, 'no', 0, 'boom', .7), (5, 'un', 0, 'pop', .8), (5, 'una', 0, 'pop', .8), (5, 'o', 0, 'glitch', .8),
+   (6, 'historia', 0, 'thud', 1), (6, 'explicación', 0, 'chime', .7)],
+   off=[(6, 7, .45)]),
+ 'calais': dict(bpm=92, mood='tense', chords=[(50, 'm'), (46, 'M'), (53, 'M'), (48, 'M')], ev=[
+   (0, 'hombre', 0, 'boom', .9), (1, 'segunda', 0, 'thud', 1), (1, 'aliados', 0, 'wave', .6), (1, 'normandía', 0, 'pop', .8), (2, 'problema', 0, 'boom', .7), (2, 'otro', 0, 'whoosh', .6),
+   (3, 'engaños', 0, 'pop', .9), (3, 'información', 0, 'pop', .7), (3, 'falsa', 0, 'thud', 1), (3, 'hitler', 0, 'whoosh_dn', .6), (3, 'calais', 0, 'thud', 1),
+   (4, 'esperando', 0, 'tick', .7), (4, 'mientras', 0, 'whoosh', .7), (4, 'real', 0, 'rumble', .8), (4, 'normandía', 0, 'boom', .8),
+   (5, 'operación', 0, 'thud', .9), (5, 'operación', .3, 'whoosh_dn', .8), (5, 'cambiar', 0, 'riser', .6), (5, 'guerra', 0, 'boom', .8)],
+   off=[(5, 6, .6)]),
+ 'mentira': dict(bpm=98, mood='tense', chords=[(52, 'm'), (48, 'M'), (53, 'M'), (47, 'M')], ev=[
+   (0, None, .85, 'glitch', .7), (1, 'mintiendo', -.1, 'boom', .8), (2, 'teléfono', 0, 'hum', .7), (2, 'escondido', 0, 'pop', .9), (3, 'enciendes', 0, 'click', 1), (3, 'carpeta', 0, 'pop', .8),
+   (3, 'cientos', 0, 'riser', .5), (3, 'tuyas', 0, 'ding', .7), (4, 'extraño', -.1, 'whoosh', .6), (4, 'nacieras', 0, 'boom', .9), (5, 'archivo', 0, 'click', 1), (5, 'vídeo', 0, 'pop', .8),
+   (6, 'voz', 0, 'glitch', .6), (7, 'sabes', .2, 'boom', .8), (8, 'toca', 0, 'thud', 1.2), (8, 'toca', .28, 'thud', 1.2), (8, 'puerta', .25, 'thud', 1.2), (9, 'solo', 0, 'boom', 1)],
+   off=[(7, 8, .35), (8, 10, .2)]),
 }
 def word_cfg(name):
     d = json.load(open(f'src/{name}_words.json')); Wd = d['words']; c = WORD_SFX[name]
@@ -217,7 +272,7 @@ def word_cfg(name):
         return [x for x in Wd if x['seg'] == k and n(x['w']) == n(w)][0]['s']
     segst = lambda k: at(k, None) if any(x['seg'] == k for x in Wd) else d['duration'] + .6
     dur = d['duration'] + .6
-    sfx = [(0.0, 'boom', .7), (0.02, 'whoosh', .7)] + [(max(0, at(k, w) + o), kind, lv) for k, w, o, kind, lv in c['ev']]
+    sfx = c.get('intro', [(0.0, 'boom', .7), (0.02, 'whoosh', .7)]) + [(max(0, at(k, w) + o), kind, lv) for k, w, o, kind, lv in c['ev']]
     off = [(segst(a) - .1, min(dur, segst(b)), lv) for a, b, lv in c['off']]
     return dict(dur=dur, bpm=c['bpm'], mood=c['mood'], chords=c['chords'], voicefile=d['voice'], music_off=off, sfx=sfx)
 def load_file(path, dur):
