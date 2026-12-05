@@ -171,6 +171,27 @@ def pueblo_cfg():
 
 # word-anchored SFX for the TTS videos: (seg, word or None for segment start, offset, sfx, level)
 WORD_SFX = {
+ 'luna': dict(bpm=90, mood='tense', chords=[(45, 'm'), (48, 'M'), (43, 'M'), (41, 'M')], intro=[(0.0, 'riser', .5), (0.02, 'whoosh', .6)], ev=[
+   (0, 'luna', 0, 'hum', .6), (0, 'desapareciera', .1, 'shatter', .9), (0, 'desapareciera', .1, 'boom', .9), (1, 'cielo', 0, 'chime', .5), (1, 'falta', 0, 'thud', .8),
+   (2, 'desaparecido', 0, 'glitch', .7), (2, 'desaparecido', .1, 'boom', .8), (3, 'imposible', 0, 'whoosh', .6), (3, 'cambios', 0, 'rumble', .7),
+   (4, 'primero', 0, 'pop', .9), (4, 'mareas', 0, 'wave', .8), (4, 'drásticamente', 0, 'thud', 1), (5, 'principal', 0, 'whoosh', .6), (5, 'responsable', 0, 'pop', .8), (5, 'oceánicas', 0, 'wave', .7),
+   (6, 'todo', 0, 'boom', .8), (7, 'especies', 0, 'crickets', .5), (7, 'luz', 0, 'chime', .6), (7, 'orientarse', 0, 'pop', .8), (7, 'alimentarse', 0, 'pop', .8), (7, 'reproducirse', 0, 'pop', .8), (7, 'adaptarse', 0, 'thud', .9),
+   (8, 'importante', 0, 'riser', .6), (9, 'millones', 0, 'ticks', .7), (9, 'estabilizar', 0, 'ding', .7), (9, 'eje', 0, 'whoosh', .6),
+   (10, 'variar', 0, 'screech', .5), (10, 'mucho', 0, 'rumble', .8), (11, 'existiendo', 0, 'hum', .6), (11, 'diferente', 0, 'boom', 1), (12, 'luna', 0, 'chime', .7)],
+   off=[(8, 9, .35), (12, 13, .5)]),
+ 'voynich': dict(bpm=84, mood='tense', chords=[(45, 'm'), (41, 'M'), (43, 'M'), (40, 'm')], intro=[(0.0, 'boom', .8), (0.02, 'whoosh', .7)], ev=[
+   (0, 'descifrar', 0, 'glitch', .7), (1, 'siglos', 0, 'thud', .9), (1, 'expertos', 0, 'pop', .6), (1, 'nadie', 0, 'pop', .7), (1, 'qué', 0, 'pop', .8), (2, 'llama', -.1, 'whoosh', .6), (2, 'voynich', 0, 'boom', .9), (2, 'voynich', 0, 'chime', .6),
+   (3, 'escrito', 0, 'whoosh_dn', .6), (3, '600', 0, 'thud', 1), (4, 'cientos', 0, 'cart', .5), (4, 'símbolos', 0, 'glitch', .6), (4, 'plantas', 0, 'pop', .8), (4, 'diagramas', 0, 'pop', .8), (4, 'dibujos', 0, 'pop', .8), (4, 'otro', 0, 'hum', .7),
+   (5, 'no', 0, 'tick', .7), (5, 'ningún', 0, 'thud', .9), (5, 'identificado', 0, 'boom', .7), (6, 'criptógrafos', 0, 'pop', .8), (6, 'lingüistas', 0, 'pop', .8), (6, 'especialistas', 0, 'pop', .8), (6, 'generaciones', 0, 'ticks', .7),
+   (7, 'código', 0, 'click', 1), (7, 'idioma', 0, 'click', 1), (7, 'obra', 0, 'click', 1), (8, 'ninguna', .2, 'crunch', .9), (8, 'definitiva', 0, 'thud', 1), (9, 'pregunta', 0, 'riser', .7),
+   (10, 'conocimiento', 0, 'chime', .7), (10, 'o', 0, 'whoosh', .7), (10, 'engaño', 0, 'boom', 1), (10, 'historia', 0, 'thud', 1)],
+   off=[(9, 10, .35)]),
+ 'sol': dict(bpm=96, mood='tense', chords=[(50, 'm'), (46, 'M'), (53, 'M'), (48, 'M')], intro=[(0.0, 'riser', .5), (0.02, 'whoosh', .6)], ev=[
+   (0, 'sol', 0, 'hum', .6), (0, 'desapareciera', .15, 'boom', 1), (0, 'desapareciera', .15, 'whoosh_dn', .7), (1, 'miras', 0, 'chime', .5), (1, 'desaparecido', 0, 'pop', 1), (1, 'desaparecido', .1, 'thud', .9),
+   (2, 'extraño', 0, 'glitch', .6), (3, '8', -.15, 'ticks', .8), (3, '20', 0, 'ding', .7), (3, 'nada', 0, 'pop', .8), (4, 'por', 0, 'pop', .8), (4, 'porque', -.1, 'whoosh', .7), (4, 'luz', 0, 'riser', .6), (4, 'nosotros', 0, 'boom', .7),
+   (5, 'después', 0, 'thud', 1), (5, 'oscurecerse', 0, 'rumble', .8), (6, 'temperaturas', 0, 'wave', .5), (6, 'caer', 0, 'whoosh_dn', .8), (7, 'fotosíntesis', 0, 'pop', .7), (7, 'fotosíntesis', .4, 'thud', .9), (7, 'crisis', 0, 'boom', .9),
+   (8, 'pocos', 0, 'hum', .6), (9, 'dejaría', 0, 'boom', .8), (9, 'orbitar', 0, 'screech', .5), (9, 'línea', 0, 'whoosh', .8), (10, 'mundo', 0, 'boom', 1), (10, 'helado', 0, 'shatter', .7)],
+   off=[(8, 9, .35), (10, 11, .6)]),
  'formulario': dict(bpm=84, mood='calm', intro=[], chords=[(53, 'M'), (57, 'm'), (50, 'm'), (55, 'M')], ev=[
    (1, 'oficio', 0, 'tick', .5), (1, 'nada', 0, 'thud', .5), (2, 'modifica', 0, 'tick', .5), (4, 'puño', 0, 'tick', .4), (4, 'borrones', 0, 'tick', .4),
    (5, None, 0, 'tick', .55), (6, None, 0, 'tick', .55), (7, None, 0, 'tick', .55), (7, 'cuenta', 0, 'thud', .5), (8, 'huella', 0, 'tick', .5),

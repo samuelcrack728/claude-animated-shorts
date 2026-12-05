@@ -227,8 +227,45 @@ SCRIPTS.update({
   "Recuerde que la información se valida con la base de datos de la Registraduría, y que los datos personales se tratan conforme a la Ley 1581 de 2012.",
   "Gracias por su apoyo y por diligenciar el formulario correctamente."],
 })
+SCRIPTS.update({
+ 'sol': ["¿Qué pasaría si el Sol desapareciera?",
+  "Imagina que miras al cielo mañana... y el Sol simplemente ha desaparecido.",
+  "Pero hay algo todavía más extraño:",
+  "durante aproximadamente 8 minutos y 20 segundos, la Tierra no notaría absolutamente nada.",
+  "¿Por qué? Porque ese es el tiempo que tarda la luz solar en llegar hasta nosotros.",
+  "Después... el cielo comenzaría a oscurecerse.",
+  "Las temperaturas empezarían a caer,",
+  "las plantas dejarían de realizar la fotosíntesis y los ecosistemas entrarían en una crisis.",
+  "Pero hay algo que pocos saben:",
+  "la Tierra también dejaría de orbitar alrededor del Sol y continuaría moviéndose en línea recta por el espacio.",
+  "Y entonces nuestro planeta se convertiría en un mundo oscuro y helado."],
+ 'voynich': ["El libro que nadie ha conseguido descifrar.",
+  "Existe un libro que lleva siglos desafiando a los expertos... y nadie sabe con certeza qué significa.",
+  "Se llama manuscrito Voynich.",
+  "Fue escrito hace aproximadamente 600 años,",
+  "y contiene cientos de páginas llenas de símbolos, plantas extrañas, diagramas y dibujos que parecen sacados de otro mundo.",
+  "Lo más extraño es que su escritura no corresponde a ningún idioma identificado.",
+  "Criptógrafos, lingüistas y especialistas han intentado descifrarlo durante generaciones.",
+  "Incluso se ha propuesto que podría ser un código, un idioma desconocido o una obra inventada.",
+  "Pero ninguna explicación ha conseguido demostrar de forma definitiva qué significa.",
+  "Y aquí viene la pregunta:",
+  "¿esconde un conocimiento perdido... o es el engaño más elaborado de la historia?"],
+ 'luna': ["¿Qué pasaría si la Luna desapareciera esta noche?",
+  "Esta noche miras al cielo... pero hay algo que falta.",
+  "La Luna ha desaparecido.",
+  "Y aunque parezca imposible, nuestro planeta empezaría a experimentar cambios importantes.",
+  "Lo primero: las mareas cambiarían drásticamente,",
+  "porque la Luna es la principal responsable de las mareas oceánicas.",
+  "Pero eso no es todo.",
+  "Muchas especies que dependen de la luz lunar para orientarse, alimentarse o reproducirse tendrían que adaptarse.",
+  "Y existe algo todavía más importante:",
+  "a lo largo de millones de años, la Luna ha contribuido a estabilizar la inclinación del eje terrestre.",
+  "Sin ella, esa inclinación podría variar mucho más.",
+  "La Tierra seguiría existiendo... pero su futuro podría ser muy diferente.",
+  "¿Te imaginas un cielo sin Luna?"],
+})
 # per-video voice: (voice, rate, pitch); default is the energetic shorts voice
-VOICES = {'firmas_serio': ('es-CO-SalomeNeural', '+0%', '+0Hz'), **{n: ('es-ES-AlvaroNeural', '+10%', '+0Hz') for n in ('identidad', 'factura', 'calais', 'formulario', 'relojes')}, 'paises': ('es-ES-AlvaroNeural', '+17%', '+0Hz')}
+VOICES = {'firmas_serio': ('es-CO-SalomeNeural', '+0%', '+0Hz'), **{n: ('es-ES-AlvaroNeural', '+10%', '+0Hz') for n in ('identidad', 'factura', 'calais', 'formulario', 'relojes')}, 'paises': ('es-ES-AlvaroNeural', '+17%', '+0Hz'), **{n: ('es-ES-AlvaroNeural', '+2%', '+0Hz') for n in ('sol', 'voynich', 'luna')}}
 SR = 48000
 def norm(x): return re.sub(r'[^\wáéíóúñü]', '', x.lower())
 async def main(name):
