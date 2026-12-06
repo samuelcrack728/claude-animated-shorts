@@ -264,13 +264,17 @@ SCRIPTS.update({
   "La Tierra seguiría existiendo... pero su futuro podría ser muy diferente.",
   "¿Te imaginas un cielo sin Luna?"],
 })
-# per-video voice: (voice, rate, pitch); default is the energetic shorts voice
+# per-video voice: (voice, rate, pitch). Default = NARRADOR: male adult, neutral Latin-American Spanish,
+# fast/energetic/persuasive curiosity-narrator style (closest free match to ElevenLabs 'Fernando Martinez').
+NARRADOR = ('es-MX-JorgeNeural', '+14%', '+2Hz')
+# punchy narrator polish: presence EQ + compression (applied to the raw voice before timing)
+NARRADOR_FX = 'highpass=f=80,equalizer=f=180:t=q:w=1:g=2,equalizer=f=3200:t=q:w=1.2:g=3.5,equalizer=f=9000:t=q:w=1:g=1.5,acompressor=threshold=-20dB:ratio=3.5:attack=5:release=60:makeup=3'
 VOICES = {'firmas_serio': ('es-CO-SalomeNeural', '+0%', '+0Hz'), **{n: ('es-ES-AlvaroNeural', '+10%', '+0Hz') for n in ('identidad', 'factura', 'calais', 'formulario', 'relojes')}, 'paises': ('es-ES-AlvaroNeural', '+17%', '+0Hz'), **{n: ('es-ES-AlvaroNeural', '+2%', '+0Hz') for n in ('sol', 'voynich', 'luna')}}
 SR = 48000
 def norm(x): return re.sub(r'[^\wáéíóúñü]', '', x.lower())
 async def main(name):
     sents = SCRIPTS[name]
-    vo, rate, pitch = VOICES.get(name, ('es-MX-JorgeNeural', '+12%', '+3Hz'))
+    vo, rate, pitch = VOICES.get(name, NARRADOR)
     c = edge_tts.Communicate(' '.join(sents), vo, rate=rate, pitch=pitch, boundary='WordBoundary', proxy=PROXY)
     b = []
     with open(f'audio/{name}_raw.mp3', 'wb') as f:
@@ -292,13 +296,13 @@ async def main(name):
             while norm(b[j][0]) != norm(tk) and not norm(tk).startswith(norm(b[j][0])): j += 1
             words.append({'w': tk, 's': b[j][1], 'e': b[j][2], 'seg': si}); j += 1
     # tighten pauses between sentences
-    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', f'audio/{name}_raw.mp3', '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True).stdout
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', f'audio/{name}_raw.mp3', '-af', NARRADOR_FX, '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True).stdout
     a = np.frombuffer(raw, np.float32)
     segs = {}
     for w in words: segs.setdefault(w['seg'], [w['s'], w['e']]); segs[w['seg']][1] = w['e']
     pieces, outt, shift = [np.zeros(int(.05 * SR), np.float32)], .05, {}
     for k in sorted(segs):
-        s, e = segs[k]; e += .08; gap = .5 if k in (0, len(segs) - 2) else .36
+        s, e = segs[k]; e += .08; gap = .34 if k in (0, len(segs) - 2) else .22  # narrador: no long pauses
         shift[k] = outt - s
         pieces += [a[int(s * SR):int(e * SR)], np.zeros(int(gap * SR), np.float32)]; outt += (int(e * SR) - int(s * SR)) / SR + gap
     out = np.concatenate(pieces)
