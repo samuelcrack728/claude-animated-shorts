@@ -128,6 +128,19 @@ SCRIPTS['paises'] = ["¿Qué pasaría si cada noche desapareciera un país?",
   "«El siguiente país ya ha sido elegido».",
   "Y debajo... aparecería el nombre de tu país.",
   "¿Tú qué harías?"]
+SCRIPTS.update({
+ 'embarazo': ["¿Qué pasa dentro de una mamá durante el embarazo?",
+  "Todo empieza con una sola célula, más pequeña que un grano de sal.",
+  "Alrededor de la quinta semana, ya tiene un corazón diminuto que empieza a latir.",
+  "A los tres meses mide como un limón, y ya puede mover sus manos y sus pies.",
+  "Mientras tanto, la placenta y el cordón umbilical le llevan oxígeno y alimento desde la mamá.",
+  "Alrededor de los cinco meses, el bebé empieza a escuchar sonidos, y con el tiempo aprende a reconocer la voz de su mamá.",
+  "El cuerpo de la mamá también cambia: su corazón bombea casi un cincuenta por ciento más de sangre.",
+  "En los últimos meses, el bebé gana peso rápidamente y se acomoda cabeza abajo.",
+  "Y después de unas cuarenta semanas, llega el gran momento.",
+  "Una sola célula se convirtió en una persona nueva.",
+  "¿Sabías todo lo que pasa en solo nueve meses?"],
+})
 # per-video voice: (voice, rate, pitch); default is the original draft voice
 SCRIPTS.update({
  'firmas': ["¿Quieres apoyar con tu firma? Te enseño cómo hacerlo en menos de un minuto.",
@@ -264,8 +277,21 @@ SCRIPTS.update({
   "La Tierra seguiría existiendo... pero su futuro podría ser muy diferente.",
   "¿Te imaginas un cielo sin Luna?"],
 })
+SCRIPTS.update({
+ 'embarazo': ["¿Qué pasa dentro de una mamá durante el embarazo?",
+  "Todo empieza con una sola célula, más pequeña que un grano de sal.",
+  "Alrededor de la quinta semana, ya tiene un corazón diminuto que empieza a latir.",
+  "A los tres meses mide como un limón, y ya puede mover sus manos y sus pies.",
+  "Mientras tanto, la placenta y el cordón umbilical le llevan oxígeno y alimento desde la mamá.",
+  "Alrededor de los cinco meses, el bebé empieza a escuchar sonidos, y con el tiempo aprende a reconocer la voz de su mamá.",
+  "El cuerpo de la mamá también cambia: su corazón bombea casi un cincuenta por ciento más de sangre.",
+  "En los últimos meses, el bebé gana peso rápidamente y se acomoda cabeza abajo.",
+  "Y después de unas cuarenta semanas, llega el gran momento.",
+  "Una sola célula se convirtió en una persona nueva.",
+  "¿Sabías todo lo que pasa en solo nueve meses?"],
+})
 # per-video voice: (voice, rate, pitch); default is the energetic shorts voice
-VOICES = {'firmas_serio': ('es-CO-SalomeNeural', '+0%', '+0Hz'), **{n: ('es-ES-AlvaroNeural', '+10%', '+0Hz') for n in ('identidad', 'factura', 'calais', 'formulario', 'relojes')}, 'paises': ('es-ES-AlvaroNeural', '+17%', '+0Hz'), **{n: ('es-ES-AlvaroNeural', '+2%', '+0Hz') for n in ('sol', 'voynich', 'luna')}}
+VOICES = {'firmas_serio': ('es-CO-SalomeNeural', '+0%', '+0Hz'), **{n: ('es-ES-AlvaroNeural', '+10%', '+0Hz') for n in ('identidad', 'factura', 'calais', 'formulario', 'relojes')}, 'paises': ('es-ES-AlvaroNeural', '+17%', '+0Hz'), **{n: ('es-ES-AlvaroNeural', '+2%', '+0Hz') for n in ('sol', 'voynich', 'luna', 'embarazo')}}
 SR = 48000
 def norm(x): return re.sub(r'[^\wáéíóúñü]', '', x.lower())
 async def main(name):

@@ -300,6 +300,17 @@ WORD_SFX = {
    (6, 'voz', 0, 'glitch', .6), (7, 'sabes', .2, 'boom', .8), (8, 'toca', 0, 'thud', 1.2), (8, 'toca', .28, 'thud', 1.2), (8, 'puerta', .25, 'thud', 1.2), (9, 'solo', 0, 'boom', 1)],
    off=[(7, 8, .35), (8, 10, .2)]),
 }
+WORD_SFX['embarazo'] = dict(bpm=92, mood='dream', chords=[(53, 'M'), (57, 'm'), (50, 'm'), (55, 'M')], intro=[(0.0, 'chime', .6), (0.02, 'whoosh', .5)], ev=[
+   (0, 'dentro', 0, 'riser', .4), (0, 'embarazo', 0, 'chime', .7), (1, None, -.1, 'whoosh', .6), (1, 'célula', 0, 'pop', .9), (1, 'grano', -.3, 'whoosh', .5), (1, 'sal', 0, 'thud', .7),
+   (2, None, -.1, 'whoosh', .5), (2, 'quinta', 0, 'pop', .7), (2, 'corazón', -.2, 'thud', .9), (2, 'corazón', .0, 'thud', .7), (2, 'diminuto', .2, 'thud', .9), (2, 'diminuto', .4, 'thud', .7),
+   (2, 'latir', 0, 'thud', 1.1), (2, 'latir', .2, 'thud', .9), (2, 'latir', 0, 'ding', .6), (3, 'tres', 0, 'pop', .7), (3, 'limón', -.1, 'pop', .9), (3, 'manos', 0, 'pop', .6), (3, 'pies', 0, 'pop', .6),
+   (4, None, -.1, 'whoosh', .5), (4, 'placenta', 0, 'pop', .7), (4, 'cordón', 0, 'pop', .7), (4, 'oxígeno', 0, 'chime', .5), (4, 'alimento', 0, 'ding', .6),
+   (5, 'cinco', 0, 'pop', .7), (5, 'escuchar', 0, 'chime', .7), (5, 'con', -.1, 'whoosh', .5), (5, 'voz', 0, 'chime', .8),
+   (6, 'cambia', 0, 'whoosh', .5), (6, 'bombea', 0, 'thud', 1.0), (6, 'bombea', .25, 'thud', .8), (6, 'cincuenta', 0, 'thud', 1.0), (6, 'cincuenta', .25, 'thud', .8), (6, 'sangre', 0, 'ding', .7),
+   (7, 'últimos', 0, 'pop', .6), (7, 'peso', 0, 'riser', .4), (7, 'cabeza', -.3, 'whoosh_dn', .7), (7, 'abajo', 0, 'thud', .7),
+   (8, None, 0, 'tick', .6), (8, 'semanas', 0, 'tick', .6), (8, 'llega', -.2, 'riser', .6), (8, 'momento', 0, 'boom', .6), (8, 'momento', 0, 'chime', 1.0),
+   (9, 'célula', 0, 'pop', .7), (9, 'persona', 0, 'chime', .9), (10, 'nueve', 0, 'ding', .8)],
+   off=[(9, 11, .55)])
 def word_cfg(name):
     d = json.load(open(f'src/{name}_words.json')); Wd = d['words']; c = WORD_SFX[name]
     import re
