@@ -171,6 +171,29 @@ def pueblo_cfg():
 
 # word-anchored SFX for the TTS videos: (seg, word or None for segment start, offset, sfx, level)
 WORD_SFX = {
+ 'saturno': dict(bpm=100, mood='tense', chords=[(45, 'm'), (41, 'M'), (48, 'M'), (43, 'M')], intro=[(0.0, 'riser', .5), (0.02, 'whoosh', .7)], ev=[
+   (0, 'saturno…', 0, 'boom', .8), (0, 'nunca', 0, 'whoosh_dn', .8), (0, 'suelo', 0, 'thud', 1), (1, 'anillos', 0, 'whoosh', .8), (1, 'millones', 0, 'crunch', .7), (1, 'hielo', 0, 'shatter', .5), (1, 'bala', 0, 'screech', .5), (1, 'bala', 0, 'boom', .7),
+   (2, 'nubes', 0, 'whoosh', .6), (2, '140', 0, 'shatter', .6), (2, 'cero', 0, 'ding', .6), (3, 'vientos', 0, 'rumble', .9), (3, '1.800', 0, 'pop', .9), (3, 'rayos', 0, 'thunder', .9), (3, 'potentes', 0, 'thunder', .8), (3, 'tierra', 0, 'boom', .7),
+   (4, 'cayendo', 0, 'whoosh_dn', .7), (4, 'suelo', 0, 'thud', 1), (4, 'gas', 0, 'hum', .6), (4, 'presión', 0, 'riser', .6), (4, 'aplastaría', 0, 'crunch', 1), (4, 'lata', 0, 'crunch', 1), (4, 'lata', 0, 'thud', .9),
+   (5, 'abajo', 0, 'whoosh_dn', .6), (5, 'diamantes', 0, 'chime', .9), (5, 'diamantes', .3, 'ding', .7), (6, 'nadie', 0, 'hum', .5), (6, 'saltarías', 0, 'boom', 1)],
+   off=[(4, 5, .4), (6, 7, .45)]),
+ 'agua': dict(bpm=96, mood='tense', chords=[(50, 'm'), (46, 'M'), (48, 'M'), (45, 'm')], intro=[(0.0, 'boom', .7), (0.02, 'whoosh', .7)], ev=[
+   (0, 'llegaría', 0, 'pop', .9), (0, '7', 0, 'thud', 1), (1, 'día', 0, 'pop', .9), (1, 'sed', 0, 'whoosh', .5), (1, 'dolor', 0, 'thud', .8), (1, 'orina', 0, 'pop', .7), (1, 'oscura', 0, 'ding', .6),
+   (2, 'día', 0, 'pop', .9), (2, 'espesa', 0, 'hum', .7), (2, 'corazón', 0, 'tock', .9), (2, 'rápido', 0, 'ticks', .8), (3, 'día', 0, 'pop', .9), (3, 'riñones', 0, 'siren', .5), (3, 'fallar', 0, 'boom', .8),
+   (3, 'confundes', 0, 'glitch', .6), (3, 'mareas', 0, 'whoosh', .6), (3, 'claridad', 0, 'glitch', .5), (4, 'colapsa', 0, 'boom', 1), (4, 'colapsa', .1, 'siren', .6),
+   (5, '7', 0, 'whoosh', .7), (5, 'clima', 0, 'pop', .9), (5, 'temperatura', 0, 'pop', .9), (5, 'suerte', 0, 'chime', .8), (6, 'cuerpo', 0, 'wave', .6), (6, '60', 0, 'ding', .8), (6, 'toma', 0, 'wave', .7), (6, 'ahora', 0, 'chime', .8)],
+   off=[(5, 6, .45), (6, 7, .55)]),
+ 'cubo': dict(bpm=104, mood='fun', chords=[(48, 'M'), (55, 'M'), (57, 'm'), (53, 'M')], intro=[(0.0, 'riser', .5), (0.02, 'whoosh', .6)], ev=[
+   (0, 'tierra', 0, 'hum', .5), (0, 'convertida', 0, 'riser', .6), (0, 'cubo', 0, 'boom', 1), (0, 'cubo', 0, 'crunch', .6), (1, 'gravedad', 0, 'whoosh', .7), (1, 'océanos', 0, 'wave', .8), (1, 'cara', 0, 'pop', .8),
+   (2, 'borde', 0, 'pop', .7), (2, 'montaña', 0, 'whoosh', .6), (2, 'empinada', 0, 'thud', .8), (3, 'aire', 0, 'whoosh', .6), (3, 'bordes', 0, 'thud', .9), (3, 'espacio', 0, 'hum', .7),
+   (4, 'vida', 0, 'chime', .7), (4, 'seis', 0, 'pop', .9), (4, 'zonas', 0, 'pop', .9), (4, 'cubo', 0, 'pop', .9), (5, 'duraría', 0, 'rumble', 1), (5, 'aplastaría', 0, 'crunch', 1), (5, 'esquinas…', 0, 'boom', .9),
+   (6, 'esfera', 0, 'whoosh', .8), (6, 'esfera', .2, 'chime', .7), (6, 'redondos', 0, 'boom', .9)],
+   off=[(3, 4, .5)]),
+ 'dolor': dict(bpm=98, mood='tense', chords=[(52, 'm'), (48, 'M'), (55, 'M'), (50, 'M')], intro=[(0.0, 'boom', .7), (0.02, 'whoosh', .7)], ev=[
+   (0, 'superpoder', 0, 'chime', .7), (0, 'matarte', 0, 'boom', 1), (1, 'hueso', 0, 'crunch', 1), (1, 'caminando', 0, 'pop', .6), (1, 'empeorándolo', 0, 'thud', 1),
+   (2, 'quemarías', 0, 'hum', .6), (2, 'alguien', 0, 'pop', .7), (2, 'herida', 0, 'boom', .8), (3, 'apendicitis', 0, 'hum', .7), (3, 'silencio', 0, 'thud', .7), (3, 'alarma', 0, 'glitch', .5),
+   (4, 'existe', 0, 'thud', 1), (4, 'peligrosa', 0, 'boom', .8), (5, 'alarma', 0, 'siren', .7), (5, 'avisa', 0, 'ding', .7), (6, 'duela', 0, 'whoosh', .8), (6, 'duela', .05, 'thud', .9), (6, 'agradécele', 0, 'chime', .9)],
+   off=[(3, 4, .45), (6, 7, .55)]),
  'luna': dict(bpm=90, mood='tense', chords=[(45, 'm'), (48, 'M'), (43, 'M'), (41, 'M')], intro=[(0.0, 'riser', .5), (0.02, 'whoosh', .6)], ev=[
    (0, 'luna', 0, 'hum', .6), (0, 'desapareciera', .1, 'shatter', .9), (0, 'desapareciera', .1, 'boom', .9), (1, 'cielo', 0, 'chime', .5), (1, 'falta', 0, 'thud', .8),
    (2, 'desaparecido', 0, 'glitch', .7), (2, 'desaparecido', .1, 'boom', .8), (3, 'imposible', 0, 'whoosh', .6), (3, 'cambios', 0, 'rumble', .7),

@@ -141,6 +141,36 @@ SCRIPTS.update({
   "Una sola célula se convirtió en una persona nueva.",
   "¿Sabías todo lo que pasa en solo nueve meses?"],
 })
+SCRIPTS.update({
+ 'saturno': ["Saltaste dentro de Saturno… y nunca vas a tocar el suelo.",
+  "Primero cruzas los anillos: millones de rocas de hielo que se mueven más rápido que una bala.",
+  "Entras a las nubes a unos 140 grados bajo cero.",
+  "Te golpean vientos de casi 1.800 kilómetros por hora y rayos miles de veces más potentes que los de la Tierra.",
+  "Sigues cayendo, pero Saturno no tiene suelo: es gas. La presión aumenta tanto que te aplastaría como una lata.",
+  "Y más abajo, los científicos creen que llueven diamantes.",
+  "Nadie sabría jamás que estuviste ahí. ¿Saltarías?"],
+ 'agua': ["La mayoría de personas no llegaría al día 7.",
+  "Día 1: sed intensa, dolor de cabeza y la orina se pone oscura.",
+  "Día 2: tu sangre se espesa y el corazón late más rápido para moverla.",
+  "Día 3: los riñones empiezan a fallar. Te confundes, te mareas y ya no puedes pensar con claridad.",
+  "Entre el día 3 y el 4, el cuerpo de casi cualquier persona colapsa.",
+  "Llegar al día 7 depende del clima, de la temperatura y de mucha suerte.",
+  "Tu cuerpo es 60% agua. Toma agua ahora mismo."],
+ 'cubo': ["Imagina que mañana la Tierra amanece convertida en un cubo.",
+  "La gravedad jala todo hacia el centro, así que los océanos se juntan en el medio de cada cara.",
+  "Si caminas hacia un borde, sentirías que subes una montaña cada vez más empinada.",
+  "Y el aire también se va al centro: los bordes y las esquinas quedarían sin aire, como el espacio.",
+  "La vida solo sobreviviría en seis zonas, una en cada cara del cubo.",
+  "Pero no duraría: la propia gravedad aplastaría las esquinas…",
+  "…hasta convertirla otra vez en una esfera. Por eso los planetas son redondos."],
+ 'dolor': ["Suena como un superpoder, pero no sentir dolor podría matarte.",
+  "Te podrías romper un hueso y seguir caminando como si nada, empeorándolo.",
+  "Te quemarías sin darte cuenta, hasta que alguien viera la herida.",
+  "Una apendicitis o una infección avanzarían en silencio, sin ninguna alarma.",
+  "Esto existe: hay personas que nacen sin sentir dolor, y su vida es mucho más peligrosa.",
+  "El dolor es la alarma de tu cuerpo. Te avisa que algo anda mal.",
+  "Así que la próxima vez que te duela algo… agradécele a tu cuerpo."],
+})
 # per-video voice: (voice, rate, pitch); default is the original draft voice
 SCRIPTS.update({
  'firmas': ["¿Quieres apoyar con tu firma? Te enseño cómo hacerlo en menos de un minuto.",
@@ -295,7 +325,7 @@ SCRIPTS.update({
 NARRADOR = ('es-MX-JorgeNeural', '+14%', '+2Hz')
 # punchy narrator polish: presence EQ + compression (applied to the raw voice before timing)
 NARRADOR_FX = 'highpass=f=80,equalizer=f=180:t=q:w=1:g=2,equalizer=f=3200:t=q:w=1.2:g=3.5,equalizer=f=9000:t=q:w=1:g=1.5,acompressor=threshold=-20dB:ratio=3.5:attack=5:release=60:makeup=3'
-VOICES = {'firmas_serio': ('es-CO-SalomeNeural', '+0%', '+0Hz'), **{n: ('es-ES-AlvaroNeural', '+10%', '+0Hz') for n in ('identidad', 'factura', 'calais', 'formulario', 'relojes')}, 'paises': ('es-ES-AlvaroNeural', '+17%', '+0Hz'), **{n: ('es-ES-AlvaroNeural', '+2%', '+0Hz') for n in ('sol', 'voynich', 'luna', 'embarazo')}}
+VOICES = {'firmas_serio': ('es-CO-SalomeNeural', '+0%', '+0Hz'), **{n: ('es-ES-AlvaroNeural', '+10%', '+0Hz') for n in ('identidad', 'factura', 'calais', 'formulario', 'relojes')}, 'paises': ('es-ES-AlvaroNeural', '+17%', '+0Hz'), **{n: ('es-ES-AlvaroNeural', '+2%', '+0Hz') for n in ('sol', 'voynich', 'luna', 'embarazo')}, **{n: ('es-ES-AlvaroNeural', '+10%', '+0Hz') for n in ('saturno', 'agua', 'cubo', 'dolor')}}
 SR = 48000
 def norm(x): return re.sub(r'[^\wáéíóúñü]', '', x.lower())
 async def main(name):

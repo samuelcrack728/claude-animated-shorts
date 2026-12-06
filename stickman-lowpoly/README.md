@@ -26,6 +26,10 @@ with word-synced subtitles, a synthesized music bed and SFX. Rendered headless w
 | El engaño que cambió la guerra: Normandía vs. Calais (cartoon 3D) | `web/calais.js` + `web/toonkit.js` | edge-tts `es-MX-JorgeNeural` (`src/tts.py calais`) |
 | ¿Qué pasaría si cada noche desapareciera un país? (cartoon 3D, grado cine) | `web/paises.js` + `web/toonkit.js` | edge-tts `es-ES-AlvaroNeural` +17 % (`src/tts.py paises`) |
 | ¿Qué pasa dentro de una mamá durante el embarazo? (cartoon 3D, muy iluminado) | `web/embarazo.js` (cuarto del bebé, útero, célula, hospital) | edge-tts `es-ES-AlvaroNeural` +2 % (`src/tts.py embarazo`) |
+| Saltar dentro de Saturno es peor de lo que imaginas (cartoon 3D) | `web/saturno.js` + `web/fx2d.js` (nave, anillos de hielo, nubes, tormenta, lata, diamantes) | edge-tts `es-ES-AlvaroNeural` +10 % (`src/tts.py saturno`) |
+| Esto le pasa a tu cuerpo sin agua por 7 días (cartoon 3D) | `web/agua.js` (casa, vena, riñones, hospital, vaso en cámara lenta) | edge-tts `es-ES-AlvaroNeural` +10 % (`src/tts.py agua`) |
+| Si la Tierra fuera un cubo, casi todos moriríamos (cartoon 3D) | `web/cubo.js` (planeta que se transforma esfera↔cubo, burbujas de aire) | edge-tts `es-ES-AlvaroNeural` +10 % (`src/tts.py cubo`) |
+| No sentir dolor es lo más peligroso que te puede pasar (cartoon 3D) | `web/dolor.js` (cocina, rayos X, apéndice, diagnóstico, neuronas) | edge-tts `es-ES-AlvaroNeural` +10 % (`src/tts.py dolor`) |
 
 Audio files are not committed: put the voice MP3s in `audio/` before rebuilding.
 
