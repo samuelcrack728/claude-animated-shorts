@@ -373,8 +373,12 @@ for name, cfg in VIDEOS.items():
         s = SFX[kind](); i = int(t0 * SR); pan = 0.0 if kind in ('boom', 'thud', 'rumble', 'riser', 'hum') else (-.45 if k % 2 else .45)
         sfxL[i:i + len(s)] += s * lv * np.sqrt((1 - pan) / 2) * 1.414; sfxR[i:i + len(s)] += s * lv * np.sqrt((1 + pan) / 2) * 1.414
     sfxL, sfxR = sfxL[:N], sfxR[:N]
-    d = int(0.014 * SR); musR = np.concatenate([np.zeros(d), mus[:-d]])
-    side = (mus - musR) * 0.5; musL2 = mus + side * .6; musR2 = musR - side * .6
+    DRY = name in ('saturno', 'agua', 'cubo', 'dolor')  # the user asked for no echo: no delay-based widening, SFX centred
+    if DRY:
+        musL2 = musR2 = mus; sfxL = sfxR = (sfxL + sfxR) * .5
+    else:
+        d = int(0.014 * SR); musR = np.concatenate([np.zeros(d), mus[:-d]])
+        side = (mus - musR) * 0.5; musL2 = mus + side * .6; musR2 = musR - side * .6
     vrms = np.sqrt(np.mean(voice[np.abs(voice) > .01] ** 2))
     vgain = 0.12 if name in ('tierra', 'gta', 'futuro') else 0.15; mgain = 0.22 if name in ('tierra', 'gta', 'futuro') else 0.17
     L = voice * (vgain / vrms) + musL2 * mgain + sfxL * 0.2
