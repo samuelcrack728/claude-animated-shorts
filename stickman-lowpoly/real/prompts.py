@@ -46,7 +46,7 @@ S = {
   (6, f"{TOMAS} begging the {GENIE}, hands together"),
   (7, f"close-up of {GENIE} smiling with relief, soft golden light"),
   (8, "golden smoke swirling into darkness, almost black frame"),
-  (9, f"{TOMAS} waking up inside a small golden round room with curved gold walls, confused"),
+  (9, f"interior of a tiny round chamber with curved ornate shiny gold walls and golden light, {TOMAS} sitting on the golden floor looking around confused, wide shot"),
   (10, "a man in a dark coat holding an old golden oil lamp in a street at night, mysterious smile, glowing eyes"),
  ],
  'sofia': [
