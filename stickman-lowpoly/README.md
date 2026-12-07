@@ -30,6 +30,11 @@ with word-synced subtitles, a synthesized music bed and SFX. Rendered headless w
 | Esto le pasa a tu cuerpo sin agua por 7 días (cartoon 3D) | `web/agua.js` (casa, vena, riñones, hospital, vaso en cámara lenta) | edge-tts `es-ES-AlvaroNeural` +10 % (`src/tts.py agua`) |
 | Si la Tierra fuera un cubo, casi todos moriríamos (cartoon 3D) | `web/cubo.js` (planeta que se transforma esfera↔cubo, burbujas de aire) | edge-tts `es-ES-AlvaroNeural` +10 % (`src/tts.py cubo`) |
 | No sentir dolor es lo más peligroso que te puede pasar (cartoon 3D) | `web/dolor.js` (cocina, rayos X, apéndice, diagnóstico, neuronas) | edge-tts `es-ES-AlvaroNeural` +10 % (`src/tts.py dolor`) |
+| Gravedad 10 segundos | `web/gravedad.js` | edge-tts `es-MX-JorgeNeural` +14% / +6Hz (`RATE=+14% PITCH=+6Hz python3 src/tts.py gravedad`) |
+| Lluvia de diamantes (Neptuno) | `web/diamantes.js` | edge-tts, same settings |
+| Todos los volcanes despiertan | `web/volcanes.js` | edge-tts, same settings |
+| Tsutomu Yamaguchi | `web/yamaguchi.js` | edge-tts, same settings |
+| La puerta bajo la casa | `web/sotano.js` | edge-tts, same settings |
 
 Audio files are not committed: put the voice MP3s in `audio/` before rebuilding.
 
