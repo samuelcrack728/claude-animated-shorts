@@ -36,6 +36,11 @@ with word-synced subtitles, a synthesized music bed and SFX. Rendered headless w
 | Tsutomu Yamaguchi | `web/yamaguchi.js` | edge-tts, same settings |
 | La puerta bajo la casa | `web/sotano.js` | edge-tts, same settings |
 
+| **Canal «historias con giro inesperado» (2026-12-07)** | | |
+| El ladrón que entró a la casa equivocada (cartoon 3D, grado cine) | `web/ladron.js` (fachada de noche, sala, cocina) | edge-tts narrador Jorge (`src/tts.py ladron`) |
+| ¿Qué pedirías si un genio te diera tres deseos? (cartoon 3D, grado cine) | `web/genio.js` (lámpara 3D, mansión con oro, fama, interior de la lámpara) | edge-tts narrador Jorge (`src/tts.py genio`) |
+| El mensaje que llegó desde su propio teléfono (cartoon 3D, grado cine) | `web/sofia.js` (chat 2D, tormenta, oficina, golpes en la puerta) | edge-tts narrador Jorge (`src/tts.py sofia`) |
+
 Audio files are not committed: put the voice MP3s in `audio/` before rebuilding.
 
 ## Estilo por defecto desde 2026-11-29: cartoon 3D

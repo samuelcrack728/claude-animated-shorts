@@ -377,6 +377,43 @@ SCRIPTS.update({
   "Incluso había una fotografía de ellos mismos entrando a la casa.",
   "¿Cómo podía existir una fotografía de algo que acababa de suceder?"],
 })
+
+# ---- canal "historias con giro inesperado" (2026-12-07) ----
+SCRIPTS.update({
+ 'ladron': ["¡El ladrón que entró a la casa equivocada!",
+  "Una noche, un ladrón entró por la ventana de una casa enorme.",
+  "Llenó su bolsa con relojes, joyas, y hasta una televisión.",
+  "Pero cuando iba a salir, la luz se encendió.",
+  "Un abuelito en pijama lo estaba mirando.",
+  "El ladrón se quedó congelado... pero el abuelito solo sonrió y le dijo: «¿Quieres un café?»",
+  "Se sentaron en la cocina, y el anciano le contó que vivía muy solo.",
+  "El ladrón se sintió tan culpable, que devolvió todo, y hasta le dejó dinero sobre la mesa.",
+  "Se despidió con un abrazo, y salió por la puerta principal.",
+  "Diez minutos después, el abuelito también salió... con la bolsa llena.",
+  "Porque esa casa... tampoco era suya."],
+ 'genio': ["¿Qué pedirías si un genio te diera tres deseos?",
+  "Tomás encontró una lámpara vieja en una tienda de antigüedades.",
+  "Al frotarla, apareció un genio enorme que le concedió tres deseos.",
+  "Primero pidió ser millonario, y su casa se llenó de oro.",
+  "Después pidió ser famoso, y el mundo entero empezó a gritar su nombre.",
+  "Pero pronto ya no podía salir a la calle. No tenía amigos, ni paz, ni un minuto para él.",
+  "Así que usó su último deseo: «Quiero volver a mi vida normal».",
+  "El genio sonrió... y por primera vez, pareció aliviado.",
+  "Todo se volvió oscuro.",
+  "Tomás despertó en un lugar pequeño y dorado... dentro de la lámpara.",
+  "Y afuera, el genio, ahora con forma humana, susurró: «Yo también pedí lo mismo»."],
+ 'sofia': ["¡El mensaje que llegó desde su propio teléfono!",
+  "Sofía recibió un mensaje de un número desconocido: «Mañana va a llover. Lleva paraguas».",
+  "El cielo estaba despejado, pero al día siguiente cayó una tormenta.",
+  "Después llegó otro: «Tu jefe te va a felicitar»... y así fue.",
+  "Cada mensaje se cumplía al pie de la letra.",
+  "Hasta que una noche llegó uno diferente:",
+  "«Pase lo que pase, no abras la puerta».",
+  "Minutos después, alguien tocó tres veces.",
+  "Sofía no abrió. Revisó el número otra vez... y se le heló la sangre.",
+  "Era su propio número.",
+  "Y del otro lado de la puerta, se escuchó su propia voz: «Sofía, ábreme. Soy tú»."],
+})
 SR = 48000
 GAPS = {}
 VOICE = os.environ.get('VOICE', 'es-MX-JorgeNeural'); RATE = os.environ.get('RATE', '+12%'); PITCH = os.environ.get('PITCH', '+3Hz')
