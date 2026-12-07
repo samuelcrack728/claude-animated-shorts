@@ -40,6 +40,9 @@ with word-synced subtitles, a synthesized music bed and SFX. Rendered headless w
 | El ladrón que entró a la casa equivocada (cartoon 3D, grado cine) | `web/ladron.js` (fachada de noche, sala, cocina) | edge-tts narrador Jorge (`src/tts.py ladron`) |
 | ¿Qué pedirías si un genio te diera tres deseos? (cartoon 3D, grado cine) | `web/genio.js` (lámpara 3D, mansión con oro, fama, interior de la lámpara) | edge-tts narrador Jorge (`src/tts.py genio`) |
 | El mensaje que llegó desde su propio teléfono (cartoon 3D, grado cine) | `web/sofia.js` (chat 2D, tormenta, oficina, golpes en la puerta) | edge-tts narrador Jorge (`src/tts.py sofia`) |
+| Dejó 500 dólares de propina por un café (guion del usuario, cartoon 3D, grado cine) | `web/propina.js` (café, calle, flashback desaturado) | edge-tts narrador Jorge (`src/tts.py propina`) |
+| El examen de una sola pregunta (guion del usuario, cartoon 3D, grado cine) | `web/examen.js` (salón, hoja 2D, carrito de limpieza) | edge-tts narrador Jorge (`src/tts.py examen`) |
+| Se negó a despegar (guion del usuario, cartoon 3D, grado cine) | `web/piloto.js` (cabina de mando, cabina de pasajeros, pista con avión, pieza rota 2D) | edge-tts narrador Jorge (`src/tts.py piloto`) |
 
 Audio files are not committed: put the voice MP3s in `audio/` before rebuilding.
 

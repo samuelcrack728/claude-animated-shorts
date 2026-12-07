@@ -414,6 +414,34 @@ SCRIPTS.update({
   "Era su propio número.",
   "Y del otro lado de la puerta, se escuchó su propia voz: «Sofía, ábreme. Soy tú»."],
 })
+
+# ---- guiones del usuario (2026-12-07): propina, examen, piloto ----
+SCRIPTS.update({
+ 'propina': ["Este hombre dejó quinientos dólares de propina... por un café.",
+  "La mesera pensó que era un error, y corrió tras él.",
+  "«Señor, se le olvidó esto.» Él sonrió y le dijo: «No es para ti.»",
+  "«Es para la señora que trabajaba aquí hace quince años.»",
+  "«Un día entré sin un peso. Tenía tanta hambre que no podía ni pararme.»",
+  "«Una mesera me dio de comer... y lo pagó de su propio sueldo.»",
+  "La mesera joven se quedó en silencio... esa señora era su mamá.",
+  "A veces el bien que haces... regresa a tu familia. ¿Lo adivinaste?"],
+ 'examen': ["Este profesor puso un examen con una sola pregunta... y casi todos reprobaron.",
+  "Los estudiantes pensaron que sería el examen más fácil de su vida.",
+  "Hasta que leyeron la pregunta...",
+  "«¿Cómo se llama la señora que limpia este salón?»",
+  "«¡Eso no es justo, profe! ¿Eso qué tiene que ver?»",
+  "Ella había limpiado ese salón todos los días durante cuatro años... y nadie sabía su nombre.",
+  "El profesor dijo: «En la vida conocerán a muchas personas. Todas importan.»",
+  "¿Tú sabes cómo se llama la persona que limpia tu lugar?"],
+ 'piloto': ["Este piloto se negó a despegar... y doscientos pasajeros lo odiaron.",
+  "El vuelo ya llevaba una hora de retraso. Todos estaban furiosos.",
+  "«Damas y caballeros, no vamos a despegar.» No dio ninguna explicación.",
+  "Lo insultaron. Lo grabaron. Lo llamaron incompetente.",
+  "Pero minutos antes, él había notado algo que nadie más vio...",
+  "Los mecánicos revisaron el motor... y encontraron una pieza a punto de romperse.",
+  "«Si hubieras despegado... ese avión no habría llegado.»",
+  "Los que lo insultaron... le debían la vida. ¿Tú qué hubieras hecho?"],
+})
 SR = 48000
 GAPS = {}
 VOICE = os.environ.get('VOICE', 'es-MX-JorgeNeural'); RATE = os.environ.get('RATE', '+12%'); PITCH = os.environ.get('PITCH', '+3Hz')
