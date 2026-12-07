@@ -81,7 +81,7 @@ function rec(t0, t) {
   if (t < t0) return; TK.phone(W - 240, 620, 300, (g, w, h) => { g.fillStyle = '#2a3040'; g.fillRect(0, 0, w, h); g.fillStyle = '#5a6478'; g.beginPath(); g.ellipse(w / 2, h * .62, w * .22, h * .3, 0, 0, 7); g.fill(); g.beginPath(); g.arc(w / 2, h * .32, w * .17, 0, 7); g.fill();
     if (Math.sin(t * 8) > -.3) { g.fillStyle = R; g.beginPath(); g.arc(34, 40, 13, 0, 7); g.fill(); } TK.text(g, 'REC', 90, 41, 26, R); }, { rot: .1, scale: backOut(t0, t0 + .2, t) });
 }
-function title(lines, t) { const k = 1 - ss(segB(0) - .4, segB(0), t); if (k <= 0) return; ctx.save(); ctx.globalAlpha = k; lines.forEach((l, i) => E.bigText(l, W / 2, 300 + i * 120, i ? 82 : 92, { scale: backOut(.05 + i * .2, .3 + i * .2, t), color: i ? Y : '#ffffff', stroke: INK })); ctx.restore(); }
+function title(lines, t) { const k = 1 - ss(segB(0) - .4, segB(0), t); if (k <= 0) return; ctx.save(); ctx.globalAlpha = k; lines.forEach((l, i) => E.bigText(l, W / 2, 300 + i * 120, Math.min(i ? 76 : 86, 980 / (l.length * .62)), { scale: backOut(.05 + i * .2, .3 + i * .2, t), color: i ? Y : '#ffffff', stroke: INK })); ctx.restore(); }
 
 // ---------- grain + grade ----------
 const grain = document.createElement('canvas'); grain.width = 512; grain.height = 512;
@@ -111,7 +111,7 @@ function drawPhoto(shot, t) {
 function overlays(t) {
   for (const [seg, word, kind, ...a] of FX.ev) {
     const t0 = word ? T(seg, word) - .05 : segA(seg) + .05, t1 = kind === 'end' ? END : segB(seg) - .02; if (t < t0 || t > t1) continue;
-    if (kind === 'stamp') TK.stamp(a[0], W / 2, 300, a[2] ?? (a[0].length > 12 ? 78 : 120), t0, t, -.06, a[1]);
+    if (kind === 'stamp') TK.stamp(a[0], W / 2, 300, a[2] ?? Math.min(120, 820 / (a[0].length * .66 + .6)), t0, t, -.05, a[1]);
     else if (kind === 'pill') F.pill(a[0], W / 2, 470, 62, a[1], t0, t, a[2] ?? '#ffffff');
     else if (kind === 'say') say(a[0], W / 2 + 40, 640, t0, t, { tail: -1 });
     else if (kind === 'say2') say(a[0], W / 2 - 40, 900, t0, t, { tail: 1, bg: '#fff6d8', rot: .04 });
