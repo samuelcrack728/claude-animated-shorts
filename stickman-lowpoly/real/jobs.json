@@ -1,0 +1,597 @@
+[
+{
+"id": "ladron_00",
+"video": "ladron",
+"seg": 0,
+"prompt": "a thin man in his thirties wearing a black beanie and a dark grey sweater climbing through the window of a huge mansion at night, moonlight, blue tones",
+"seed": 1640
+},
+{
+"id": "ladron_01",
+"video": "ladron",
+"seg": 1,
+"prompt": "a huge luxurious mansion at night with one open window, full moon, blue night",
+"seed": 1641
+},
+{
+"id": "ladron_02",
+"video": "ladron",
+"seg": 1,
+"prompt": "a thin man in his thirties wearing a black beanie and a dark grey sweater sneaking into a dark luxurious living room, flashlight beam",
+"seed": 1642
+},
+{
+"id": "ladron_03",
+"video": "ladron",
+"seg": 2,
+"prompt": "close-up of hands putting gold watches and jewelry into a black sack, flashlight",
+"seed": 1643
+},
+{
+"id": "ladron_04",
+"video": "ladron",
+"seg": 2,
+"prompt": "a thin man in his thirties wearing a black beanie and a dark grey sweater carrying a big black sack and a television in a dark living room",
+"seed": 1644
+},
+{
+"id": "ladron_05",
+"video": "ladron",
+"seg": 3,
+"prompt": "a thin man in his thirties wearing a black beanie and a dark grey sweater frozen in shock as the lights suddenly turn on, warm lamp light",
+"seed": 1645
+},
+{
+"id": "ladron_06",
+"video": "ladron",
+"seg": 4,
+"prompt": "a kind old grandfather with a white beard and round glasses wearing blue striped pajamas standing in a doorway in a lit hallway, looking calmly",
+"seed": 1646
+},
+{
+"id": "ladron_07",
+"video": "ladron",
+"seg": 5,
+"prompt": "a kind old grandfather with a white beard and round glasses wearing blue striped pajamas smiling warmly and holding a coffee pot, cozy kitchen",
+"seed": 1647
+},
+{
+"id": "ladron_08",
+"video": "ladron",
+"seg": 5,
+"prompt": "close-up of a thin man in his thirties wearing a black beanie and a dark grey sweater, eyes wide, frozen in fear",
+"seed": 1648
+},
+{
+"id": "ladron_09",
+"video": "ladron",
+"seg": 6,
+"prompt": "a thin man in his thirties wearing a black beanie and a dark grey sweater and a kind old grandfather with a white beard and round glasses wearing blue striped pajamas sitting at a kitchen table drinking coffee at night, warm light",
+"seed": 1649
+},
+{
+"id": "ladron_10",
+"video": "ladron",
+"seg": 7,
+"prompt": "a thin man in his thirties wearing a black beanie and a dark grey sweater looking guilty, putting watches and jewelry back on a kitchen table",
+"seed": 1650
+},
+{
+"id": "ladron_11",
+"video": "ladron",
+"seg": 7,
+"prompt": "close-up of banknotes left on a wooden kitchen table next to a coffee mug",
+"seed": 1651
+},
+{
+"id": "ladron_12",
+"video": "ladron",
+"seg": 8,
+"prompt": "a thin man in his thirties wearing a black beanie and a dark grey sweater hugging a kind old grandfather with a white beard and round glasses wearing blue striped pajamas at the front door of a mansion at night",
+"seed": 1652
+},
+{
+"id": "ladron_13",
+"video": "ladron",
+"seg": 9,
+"prompt": "a kind old grandfather with a white beard and round glasses wearing blue striped pajamas walking out of a mansion at night carrying a full black sack, sly smile",
+"seed": 1653
+},
+{
+"id": "ladron_14",
+"video": "ladron",
+"seg": 10,
+"prompt": "a kind old grandfather with a white beard and round glasses wearing blue striped pajamas smirking under a street lamp at night carrying a heavy sack, mansion behind",
+"seed": 1654
+},
+{
+"id": "genio_00",
+"video": "genio",
+"seg": 0,
+"prompt": "a giant muscular blue-skinned genie with glowing golden eyes and a smoky tail rising from a golden oil lamp in purple smoke, dramatic",
+"seed": 1530
+},
+{
+"id": "genio_01",
+"video": "genio",
+"seg": 1,
+"prompt": "a young man with curly brown hair wearing a green hoodie in a dusty antique shop holding an old golden oil lamp, warm light",
+"seed": 1531
+},
+{
+"id": "genio_02",
+"video": "genio",
+"seg": 1,
+"prompt": "close-up of an old golden oil lamp on a dusty shelf in an antique shop",
+"seed": 1532
+},
+{
+"id": "genio_03",
+"video": "genio",
+"seg": 2,
+"prompt": "a young man with curly brown hair wearing a green hoodie rubbing an old golden lamp as glowing blue smoke bursts out",
+"seed": 1533
+},
+{
+"id": "genio_04",
+"video": "genio",
+"seg": 2,
+"prompt": "a giant muscular blue-skinned genie with glowing golden eyes and a smoky tail towering over a terrified young man in an antique shop",
+"seed": 1534
+},
+{
+"id": "genio_05",
+"video": "genio",
+"seg": 3,
+"prompt": "a young man with curly brown hair wearing a green hoodie amazed in a mansion room overflowing with piles of gold coins",
+"seed": 1535
+},
+{
+"id": "genio_06",
+"video": "genio",
+"seg": 3,
+"prompt": "a luxurious mansion hall filled with mountains of gold coins and treasure",
+"seed": 1536
+},
+{
+"id": "genio_07",
+"video": "genio",
+"seg": 4,
+"prompt": "a young man with curly brown hair wearing a green hoodie on a red carpet surrounded by camera flashes and screaming fans at night",
+"seed": 1537
+},
+{
+"id": "genio_08",
+"video": "genio",
+"seg": 4,
+"prompt": "a crowd of screaming fans holding phones at a red carpet event at night",
+"seed": 1538
+},
+{
+"id": "genio_09",
+"video": "genio",
+"seg": 5,
+"prompt": "a young man with curly brown hair wearing a green hoodie hiding from paparazzi behind dark curtains in a mansion, sad and tired",
+"seed": 1539
+},
+{
+"id": "genio_10",
+"video": "genio",
+"seg": 5,
+"prompt": "a young man with curly brown hair wearing a green hoodie sitting alone on a huge empty bed in a dark mansion, lonely",
+"seed": 1540
+},
+{
+"id": "genio_11",
+"video": "genio",
+"seg": 6,
+"prompt": "a young man with curly brown hair wearing a green hoodie begging the a giant muscular blue-skinned genie with glowing golden eyes and a smoky tail, hands together",
+"seed": 1541
+},
+{
+"id": "genio_12",
+"video": "genio",
+"seg": 7,
+"prompt": "close-up of a giant muscular blue-skinned genie with glowing golden eyes and a smoky tail smiling with relief, soft golden light",
+"seed": 1542
+},
+{
+"id": "genio_13",
+"video": "genio",
+"seg": 8,
+"prompt": "golden smoke swirling into darkness, almost black frame",
+"seed": 1543
+},
+{
+"id": "genio_14",
+"video": "genio",
+"seg": 9,
+"prompt": "a young man with curly brown hair wearing a green hoodie waking up inside a small golden round room with curved gold walls, confused",
+"seed": 1544
+},
+{
+"id": "genio_15",
+"video": "genio",
+"seg": 10,
+"prompt": "a man in a dark coat holding an old golden oil lamp in a street at night, mysterious smile, glowing eyes",
+"seed": 1545
+},
+{
+"id": "sofia_00",
+"video": "sofia",
+"seg": 0,
+"prompt": "a young latina woman with long dark hair wearing a beige knit sweater in a dark bedroom staring at her glowing phone, face lit by the screen",
+"seed": 1530
+},
+{
+"id": "sofia_01",
+"video": "sofia",
+"seg": 1,
+"prompt": "a young latina woman with long dark hair wearing a beige knit sweater sitting on her bed looking at her phone, morning light, curious",
+"seed": 1531
+},
+{
+"id": "sofia_02",
+"video": "sofia",
+"seg": 2,
+"prompt": "a clear sunny blue sky over a city street, bright day",
+"seed": 1532
+},
+{
+"id": "sofia_03",
+"video": "sofia",
+"seg": 2,
+"prompt": "a young latina woman with long dark hair wearing a beige knit sweater with an umbrella in a heavy thunderstorm in a city street, lightning",
+"seed": 1533
+},
+{
+"id": "sofia_04",
+"video": "sofia",
+"seg": 3,
+"prompt": "a smiling boss in a suit shaking hands with a young latina woman with long dark hair wearing a beige knit sweater in a modern office",
+"seed": 1534
+},
+{
+"id": "sofia_05",
+"video": "sofia",
+"seg": 4,
+"prompt": "a young latina woman with long dark hair wearing a beige knit sweater looking at her phone with a worried face, office background",
+"seed": 1535
+},
+{
+"id": "sofia_06",
+"video": "sofia",
+"seg": 5,
+"prompt": "a young latina woman with long dark hair wearing a beige knit sweater in bed at night, phone glowing, dark bedroom",
+"seed": 1536
+},
+{
+"id": "sofia_07",
+"video": "sofia",
+"seg": 6,
+"prompt": "a closed apartment front door at night, a thin line of light under the door, ominous",
+"seed": 1537
+},
+{
+"id": "sofia_08",
+"video": "sofia",
+"seg": 7,
+"prompt": "a closed apartment door at night seen from inside, shadow of feet under the door, horror",
+"seed": 1538
+},
+{
+"id": "sofia_09",
+"video": "sofia",
+"seg": 7,
+"prompt": "a young latina woman with long dark hair wearing a beige knit sweater frozen with fear in a dark hallway, staring at the front door",
+"seed": 1539
+},
+{
+"id": "sofia_10",
+"video": "sofia",
+"seg": 8,
+"prompt": "close-up of a young latina woman with long dark hair wearing a beige knit sweater's terrified face lit by her phone screen at night",
+"seed": 1540
+},
+{
+"id": "sofia_11",
+"video": "sofia",
+"seg": 9,
+"prompt": "a young latina woman with long dark hair wearing a beige knit sweater pale, eyes wide in horror, holding her phone, dark room",
+"seed": 1541
+},
+{
+"id": "sofia_12",
+"video": "sofia",
+"seg": 10,
+"prompt": "a dark silhouette of a young woman with long dark hair standing outside an apartment door in a dim corridor, horror",
+"seed": 1542
+},
+{
+"id": "propina_00",
+"video": "propina",
+"seg": 0,
+"prompt": "close-up of a hand leaving a thick stack of hundred dollar bills on a cafe table next to a coffee cup",
+"seed": 1761
+},
+{
+"id": "propina_01",
+"video": "propina",
+"seg": 1,
+"prompt": "a young latina waitress in a red apron over a white shirt in a cozy small cafe looking at a stack of money on a table, surprised",
+"seed": 1762
+},
+{
+"id": "propina_02",
+"video": "propina",
+"seg": 1,
+"prompt": "a young latina waitress in a red apron over a white shirt running out of the door of a small cafe onto the street",
+"seed": 1763
+},
+{
+"id": "propina_03",
+"video": "propina",
+"seg": 2,
+"prompt": "an elegant latino man in his thirties in a dark navy suit on a city sidewalk turning back toward the camera with a gentle smile, cafe behind",
+"seed": 1764
+},
+{
+"id": "propina_04",
+"video": "propina",
+"seg": 2,
+"prompt": "a young latina waitress in a red apron over a white shirt holding money out toward an elegant latino man in his thirties in a dark navy suit on a sidewalk in front of a small cafe",
+"seed": 1765
+},
+{
+"id": "propina_05",
+"video": "propina",
+"seg": 3,
+"prompt": "medium shot of an elegant latino man in his thirties in a dark navy suit looking at an old small cafe with nostalgia, golden hour",
+"seed": 1766
+},
+{
+"id": "propina_06",
+"video": "propina",
+"seg": 4,
+"prompt": "a thin dirty hungry teenage boy in ragged clothes staring hungrily at pastries through a cafe display case, faded muted colors, vintage photo",
+"seed": 1767
+},
+{
+"id": "propina_07",
+"video": "propina",
+"seg": 4,
+"prompt": "a thin dirty hungry teenage boy in ragged clothes sitting on the sidewalk outside a cafe, weak and hungry, faded vintage colors",
+"seed": 1768
+},
+{
+"id": "propina_08",
+"video": "propina",
+"seg": 5,
+"prompt": "a kind middle-aged latina waitress with glasses and a red apron serving a plate of food to a thin dirty hungry teenage boy in ragged clothes at a cafe table, winking, faded vintage colors",
+"seed": 1769
+},
+{
+"id": "propina_09",
+"video": "propina",
+"seg": 5,
+"prompt": "a thin dirty hungry teenage boy in ragged clothes eating hungrily at a small cafe table, grateful, faded vintage colors",
+"seed": 1770
+},
+{
+"id": "propina_10",
+"video": "propina",
+"seg": 6,
+"prompt": "close-up of a young latina waitress in a red apron over a white shirt with tears in her eyes, emotional, warm light",
+"seed": 1771
+},
+{
+"id": "propina_11",
+"video": "propina",
+"seg": 7,
+"prompt": "wide shot of an elegant latino man in his thirties in a dark navy suit and a young latina waitress in a red apron over a white shirt in front of a small cafe at golden hour, she is crying, emotional",
+"seed": 1772
+},
+{
+"id": "examen_00",
+"video": "examen",
+"seg": 0,
+"prompt": "close-up of a university exam sheet on a wooden desk with a single question and a pen",
+"seed": 1638
+},
+{
+"id": "examen_01",
+"video": "examen",
+"seg": 0,
+"prompt": "a grey-bearded university professor with glasses in a brown tweed jacket handing out exam sheets in a lecture hall, smug smile",
+"seed": 1639
+},
+{
+"id": "examen_02",
+"video": "examen",
+"seg": 1,
+"prompt": "confident university students laughing in a classroom, sunny",
+"seed": 1640
+},
+{
+"id": "examen_03",
+"video": "examen",
+"seg": 2,
+"prompt": "a university student turning over an exam sheet, his smile fading, classroom",
+"seed": 1641
+},
+{
+"id": "examen_04",
+"video": "examen",
+"seg": 2,
+"prompt": "close-up of a confused university student staring at an exam sheet",
+"seed": 1642
+},
+{
+"id": "examen_05",
+"video": "examen",
+"seg": 3,
+"prompt": "extreme close-up of a handwritten exam question on white paper, pen, desk",
+"seed": 1643
+},
+{
+"id": "examen_06",
+"video": "examen",
+"seg": 4,
+"prompt": "confused university students in a classroom, one raising his hand, annoyed",
+"seed": 1644
+},
+{
+"id": "examen_07",
+"video": "examen",
+"seg": 4,
+"prompt": "an annoyed university student arguing with raised hand in class",
+"seed": 1645
+},
+{
+"id": "examen_08",
+"video": "examen",
+"seg": 5,
+"prompt": "an older latina cleaning lady with grey hair in a bun wearing a light blue uniform pushing a cleaning cart past an open classroom door",
+"seed": 1646
+},
+{
+"id": "examen_09",
+"video": "examen",
+"seg": 5,
+"prompt": "an older latina cleaning lady with grey hair in a bun wearing a light blue uniform mopping a classroom floor alone, quiet, early morning light",
+"seed": 1647
+},
+{
+"id": "examen_10",
+"video": "examen",
+"seg": 6,
+"prompt": "a grey-bearded university professor with glasses in a brown tweed jacket smiling and greeting an older latina cleaning lady with grey hair in a bun wearing a light blue uniform at a classroom door",
+"seed": 1648
+},
+{
+"id": "examen_11",
+"video": "examen",
+"seg": 6,
+"prompt": "an older latina cleaning lady with grey hair in a bun wearing a light blue uniform smiling warmly, classroom background, soft light",
+"seed": 1649
+},
+{
+"id": "examen_12",
+"video": "examen",
+"seg": 7,
+"prompt": "university students looking at an older latina cleaning lady with grey hair in a bun wearing a light blue uniform with respect in a classroom, she smiles",
+"seed": 1650
+},
+{
+"id": "piloto_00",
+"video": "piloto",
+"seg": 0,
+"prompt": "close-up of a pilot's hand pulling away from the throttle levers in an airliner cockpit, dusk",
+"seed": 1663
+},
+{
+"id": "piloto_01",
+"video": "piloto",
+"seg": 0,
+"prompt": "a serious airline captain in his forties in a white shirt with gold epaulettes and a black pilot cap in an airliner cockpit with a stern expression, dusk light through the windshield",
+"seed": 1664
+},
+{
+"id": "piloto_02",
+"video": "piloto",
+"seg": 1,
+"prompt": "angry airline passengers in their seats checking their watches, airplane cabin",
+"seed": 1665
+},
+{
+"id": "piloto_03",
+"video": "piloto",
+"seg": 1,
+"prompt": "an angry middle-aged passenger shouting in an airplane cabin",
+"seed": 1666
+},
+{
+"id": "piloto_04",
+"video": "piloto",
+"seg": 2,
+"prompt": "a serious airline captain in his forties in a white shirt with gold epaulettes and a black pilot cap speaking into a cockpit microphone, serious face",
+"seed": 1667
+},
+{
+"id": "piloto_05",
+"video": "piloto",
+"seg": 2,
+"prompt": "airplane cabin full of passengers looking up at the speakers in shock",
+"seed": 1668
+},
+{
+"id": "piloto_06",
+"video": "piloto",
+"seg": 3,
+"prompt": "angry passengers getting off an airplane, insulting, one man filming with his phone",
+"seed": 1669
+},
+{
+"id": "piloto_07",
+"video": "piloto",
+"seg": 3,
+"prompt": "close-up of a man filming with a smartphone in an airplane aisle, angry",
+"seed": 1670
+},
+{
+"id": "piloto_08",
+"video": "piloto",
+"seg": 4,
+"prompt": "a serious airline captain in his forties in a white shirt with gold epaulettes and a black pilot cap on the tarmac at dusk inspecting an airliner wing and engine with a flashlight, frowning, faded colors",
+"seed": 1671
+},
+{
+"id": "piloto_09",
+"video": "piloto",
+"seg": 4,
+"prompt": "a serious airline captain in his forties in a white shirt with gold epaulettes and a black pilot cap looking through an airplane window at the wing, frowning, faded colors",
+"seed": 1672
+},
+{
+"id": "piloto_10",
+"video": "piloto",
+"seg": 5,
+"prompt": "two aircraft mechanics in orange vests inspecting an open jet engine on the tarmac at dusk",
+"seed": 1673
+},
+{
+"id": "piloto_11",
+"video": "piloto",
+"seg": 5,
+"prompt": "extreme close-up of a cracked metal part inside a jet engine, mechanic's gloved hand, flashlight",
+"seed": 1674
+},
+{
+"id": "piloto_12",
+"video": "piloto",
+"seg": 6,
+"prompt": "a pale shocked aircraft mechanic in an orange vest looking at a pilot on the tarmac at dusk",
+"seed": 1675
+},
+{
+"id": "piloto_13",
+"video": "piloto",
+"seg": 6,
+"prompt": "a serious airline captain in his forties in a white shirt with gold epaulettes and a black pilot cap on the tarmac at dusk next to an airliner, quiet serious expression",
+"seed": 1676
+},
+{
+"id": "piloto_14",
+"video": "piloto",
+"seg": 7,
+"prompt": "an ashamed man in an airport terminal looking down at his smartphone, deleting a video",
+"seed": 1677
+},
+{
+"id": "piloto_15",
+"video": "piloto",
+"seg": 7,
+"prompt": "close-up of a thumb pressing delete on a smartphone screen, airport lights",
+"seed": 1678
+}
+]

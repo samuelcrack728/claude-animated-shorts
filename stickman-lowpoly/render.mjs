@@ -11,7 +11,7 @@ const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=sw
 const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
 page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') console.log('PAGE', m.text()); });
 page.on('pageerror', e => console.log('PAGEERR', e.message));
-const types = { '.js': 'text/javascript', '.html': 'text/html', '.json': 'application/json' };
+const types = { '.js': 'text/javascript', '.html': 'text/html', '.json': 'application/json', '.jpg': 'image/jpeg', '.png': 'image/png' };
 await page.route('http://shorts.local/**', async (route) => {
   const p = path.join(ROOT, decodeURIComponent(new URL(route.request().url()).pathname));
   if (!fs.existsSync(p)) return route.fulfill({ status: 404, body: 'nf' });
