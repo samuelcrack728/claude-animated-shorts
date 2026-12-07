@@ -62,13 +62,19 @@ function say(s, x, y, t0, t, o = {}) {
 }
 function chat(msgs, t0, t) {
   if (t < t0) return; const k = backOut(t0, t0 + .25, t);
-  TK.phone(W - 250, 640, 330, (g, w, h) => {
+  TK.phone(W - 210, 1560, 300, (g, w, h) => {
     g.fillStyle = '#e8ecf4'; g.fillRect(0, 0, w, h); g.fillStyle = '#1a2340'; g.fillRect(0, 0, w, 90); TK.text(g, 'Mensajes', w / 2, 52, 30, '#ffffff');
     let y = 130; msgs.forEach(([m, bubble, col], i) => { if (t < t0 + .25 + i * .35) return; const lines = m.split('\n');
       if (!bubble) { lines.forEach(l => { TK.text(g, l, w / 2, y + 10, 22, col ?? '#5a6070', { weight: 800 }); y += 32; }); y += 10; return; }
       const bh = lines.length * 34 + 30; g.fillStyle = col ?? '#ffffff'; g.beginPath(); g.roundRect(18, y, w - 50, bh, 22); g.fill();
       lines.forEach((l, j) => TK.text(g, l, 38, y + 32 + j * 34, 25, col ? '#ffffff' : '#1a2030', { align: 'left', weight: 800 })); y += bh + 18; });
   }, { rot: .06, scale: k });
+}
+function stamp(s, x, y, size, t0, t, rot, col) {
+  const k = lerp(2.2, 1, easeOut(t0, t0 + .16, t)); ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(k, k); ctx.globalAlpha = clamp((t - t0) / .08);
+  ctx.font = `900 ${size}px CapFont, Inter`; const w = ctx.measureText(s).width + size * .6;
+  E.roundRect(-w / 2, -size * .7, w, size * 1.4, size * .2); ctx.fillStyle = 'rgba(12,12,18,.72)'; ctx.fill(); ctx.lineWidth = size * .1; ctx.strokeStyle = col; ctx.stroke();
+  ctx.fillStyle = col; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(s, 0, size * .05); ctx.restore();
 }
 function paper(lines, t0, t) {
   if (t < t0) return; const s = backOut(t0, t0 + .22, t), w = lerp(780, 860, easeOut(t0, t0 + 3, t)), h = w * 1.3; ctx.save(); ctx.translate(W / 2, 760); ctx.rotate(.03); ctx.scale(s, s);
@@ -111,7 +117,7 @@ function drawPhoto(shot, t) {
 function overlays(t) {
   for (const [seg, word, kind, ...a] of FX.ev) {
     const t0 = word ? T(seg, word) - .05 : segA(seg) + .05, t1 = kind === 'end' ? END : segB(seg) - .02; if (t < t0 || t > t1) continue;
-    if (kind === 'stamp') TK.stamp(a[0], W / 2, 300, a[2] ?? Math.min(120, 820 / (a[0].length * .66 + .6)), t0, t, -.05, a[1]);
+    if (kind === 'stamp') stamp(a[0], W / 2, 300, a[2] ?? Math.min(120, 820 / (a[0].length * .66 + .6)), t0, t, -.05, a[1]);
     else if (kind === 'pill') F.pill(a[0], W / 2, 470, 62, a[1], t0, t, a[2] ?? '#ffffff');
     else if (kind === 'say') say(a[0], W / 2 + 40, 640, t0, t, { tail: -1 });
     else if (kind === 'say2') say(a[0], W / 2 - 40, 900, t0, t, { tail: 1, bg: '#fff6d8', rot: .04 });
