@@ -2,7 +2,7 @@
 import * as THREE from '/node_modules/three/build/three.module.js';
 export { THREE };
 
-export const W = 1080, H = 1920, FPS = 30;
+export const W = 1080, H = 1920, FPS = +(new URLSearchParams(location.search).get('fps') || 30);
 
 // ---------- math helpers ----------
 export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -31,7 +31,7 @@ export function noise3(x, y, z) {
 // impact shake: flips sign every frame, decays
 export function shake(t, t0, amp = 0.3, dur = 0.5) {
   if (t < t0 || t > t0 + dur) return 0;
-  const f = Math.floor((t - t0) * FPS);
+  const f = Math.floor((t - t0) * 30);
   return amp * (f % 2 ? -1 : 1) * Math.pow(1 - (t - t0) / dur, 2);
 }
 export function rumble(t, amp) { return amp * (noise3(t * 9, 1.3, 0) - 0.5) * 2; }

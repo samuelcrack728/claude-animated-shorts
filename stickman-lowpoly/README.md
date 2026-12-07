@@ -43,6 +43,9 @@ with word-synced subtitles, a synthesized music bed and SFX. Rendered headless w
 | Dejó 500 dólares de propina por un café (guion del usuario, cartoon 3D, grado cine) | `web/propina.js` (café, calle, flashback desaturado) | edge-tts narrador Jorge (`src/tts.py propina`) |
 | El examen de una sola pregunta (guion del usuario, cartoon 3D, grado cine) | `web/examen.js` (salón, hoja 2D, carrito de limpieza) | edge-tts narrador Jorge (`src/tts.py examen`) |
 | Se negó a despegar (guion del usuario, cartoon 3D, grado cine) | `web/piloto.js` (cabina de mando, cabina de pasajeros, pista con avión, pieza rota 2D) | edge-tts narrador Jorge (`src/tts.py piloto`) |
+| ¿Cuánto sobrevivirías en cada planeta sin traje? (guion del usuario, cartoon 3D, 60 fps) | `web/planetas.js` (espacio, Marte, Venus, caída en Júpiter, tormenta de Neptuno, Tierra al amanecer) | edge-tts narrador Jorge (`src/tts.py planetas`) |
+| ¿Qué pasaría si le dieras un encendedor a un hombre de las cavernas? (guion del usuario, cartoon 3D, 60 fps) | `web/encendedor.js` (cueva con antorchas, pinturas rupestres, trono de huesos, encendedor 3D) | edge-tts narrador Jorge (`src/tts.py encendedor`) |
+| Si tu carro cae al agua, NO abras la puerta (guion del usuario, cartoon 3D, 60 fps) | `web/carro.js` (puente y río, cabina por dentro con agua que sube, bajo el agua, superficie) | edge-tts narrador Jorge (`src/tts.py carro`) |
 
 Audio files are not committed: put the voice MP3s in `audio/` before rebuilding.
 
@@ -83,6 +86,7 @@ npm install
 python3 src/timing.py                      # ElevenLabs videos: words JSON
 node render.mjs tierra --stills 30,300,900 # look checks -> out/tierra/s_*.jpg
 node render.mjs tierra --full              # -> out/tierra/part_0000.mp4 (~0.3 s/frame)
+FPS=60 node render.mjs planetas --range 0:600   # 60 fps (default 30); render parts in parallel, then concat
 python3 src/audio.py tierra                # -> audio/out/tierra_mix.wav
 ffmpeg -i out/tierra/part_0000.mp4 -i audio/out/tierra_mix.wav -map 0:v:0 -map 1:a:0 -c:v copy \
   -af "loudnorm=I=-14:TP=-1.5:LRA=11" -ar 48000 -ac 2 -c:a aac -b:a 192k -shortest -movflags +faststart final.mp4

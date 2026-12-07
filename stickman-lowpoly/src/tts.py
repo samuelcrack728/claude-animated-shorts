@@ -442,8 +442,50 @@ SCRIPTS.update({
   "«Si hubieras despegado... ese avión no habría llegado.»",
   "Los que lo insultaron... le debían la vida. ¿Tú qué hubieras hecho?"],
 })
+
+# 2026-12-07: three user scripts (supervivencia, combinación absurda, peligro real), cartoon 3D at 60 fps, NARRADOR voice
+SCRIPTS.update({
+ 'planetas': ["Te dejan en cada planeta sin traje. ¿Cuánto aguantas?",
+  "Marte.",
+  "El aire es tan delgado que la saliva te empieza a hervir en la lengua.",
+  "En 15 segundos te desmayas.",
+  "En dos minutos, se acabó.",
+  "Venus.",
+  "Hace 460 grados y la presión es como estar a casi un kilómetro bajo el mar.",
+  "No alcanzas ni a gritar. Menos de un segundo.",
+  "Júpiter.",
+  "No hay suelo. Caes, y caes, y caes… mientras la presión te aplasta poco a poco.",
+  "Neptuno.",
+  "Doscientos grados bajo cero y vientos de dos mil kilómetros por hora.",
+  "Solo hay un planeta donde sobrevives sin traje… y lo estás pisando ahora mismo."],
+ 'encendedor': ["Hace 50 mil años, un hombre de las cavernas encuentra esto.",
+  "Lo aprieta sin querer… y aparece fuego.",
+  "Para su tribu, hacer fuego toma horas frotando palos.",
+  "Él lo hace en un segundo.",
+  "Lo vuelven jefe.",
+  "Le traen la mejor carne.",
+  "Le temen.",
+  "Lo adoran como a un dios.",
+  "Pero un día…",
+  "Clic.", "Clic.", "Clic.",
+  "Nada.",
+  "El gas se acabó.",
+  "Y esa misma noche, la tribu entera descubre que su dios… era solo un hombre con suerte."],
+ 'carro': ["Si tu carro cae al agua, lo primero que vas a querer hacer es abrir la puerta.",
+  "No lo hagas.",
+  "El agua empuja la puerta con una fuerza enorme.",
+  "No vas a poder abrirla, y vas a perder los segundos que importan.",
+  "Tienes casi un minuto antes de que el agua llegue a las ventanas.",
+  "Úsalo así:",
+  "Uno: quítate el cinturón.",
+  "Dos: abre o rompe la ventana de inmediato, antes de que se hunda.",
+  "Tres: si vas con niños, sácalos primero.",
+  "Cuatro: sal por la ventana. No esperes.",
+  "Cinturón, ventana, fuera.",
+  "Recuérdalo… algún día puede salvarte la vida."],
+})
 SR = 48000
-GAPS = {}
+GAPS = {'encendedor': {8: .3, 9: .38, 10: .38, 11: .55, 12: .3}, 'planetas': {0: .3, 4: .3, 7: .3, 9: .3, 11: .4}, 'carro': {1: .3, 5: .25, 10: .35}}
 VOICE = os.environ.get('VOICE', 'es-MX-JorgeNeural'); RATE = os.environ.get('RATE', '+12%'); PITCH = os.environ.get('PITCH', '+3Hz')
 def norm(x): return re.sub(r'[^\wáéíóúñü]', '', x.lower())
 async def main(name):

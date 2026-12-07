@@ -398,6 +398,30 @@ WORD_SFX.update({
    (4, 'pero', 0, 'glitch', .5), (4, 'algo', 0, 'riser', .6), (5, 'motor...', 0, 'rumble', .6), (5, 'pieza', 0, 'boom', .9), (5, 'romperse.', 0, 'shatter', .6),
    (6, '«si', 0, 'hum', .6), (6, 'llegado.»', 0, 'boom', 1.0), (7, 'vida.', 0, 'chime', .7), (7, '¿tú', 0, 'riser', .5)],
    off=[(4, 5, .4)]),
+ 'planetas': dict(bpm=100, mood='tense', chords=[(45, 'm'), (41, 'M'), (48, 'M'), (43, 'M')], intro=[(0.0, 'riser', .5), (0.02, 'whoosh', .7)], ev=[
+   (0, 'sin', .1, 'pop', .9), (0, 'cuánto', 0, 'whoosh', .6), (1, 'marte', 0, 'whoosh_dn', .8), (1, 'marte', .1, 'thud', 1.1), (2, 'delgado', 0, 'pop', .8), (2, 'hervir', 0, 'hum', .7), (2, 'lengua', 0, 'pop', .7),
+   (3, '15', 0, 'ticks', .8), (3, 'desmayas', .45, 'thud', 1), (4, 'minutos', 0, 'tick', .8), (4, 'acabó', 0, 'boom', .9),
+   (5, 'venus', 0, 'whoosh_dn', .8), (5, 'venus', .05, 'thud', 1), (6, '460', 0, 'riser', .6), (6, 'presión', 0, 'crunch', .7), (6, 'kilómetro', 0, 'ding', .7),
+   (7, 'gritar', .2, 'boom', 1.2), (7, 'gritar', .2, 'shatter', .6), (7, 'menos', 0, 'tick', .8),
+   (8, 'júpiter', 0, 'whoosh_dn', 1), (9, 'suelo', 0, 'whoosh', .6), (9, 'caes', 0, 'whoosh_dn', .8), (9, 'caes', .71, 'whoosh_dn', .8), (9, 'caes', 1.42, 'whoosh_dn', .8), (9, 'aplasta', 0, 'crunch', .9), (9, 'aplasta', .1, 'siren', .45),
+   (10, 'neptuno', 0, 'thunder', .9), (11, 'doscientos', 0, 'shatter', .5), (11, 'vientos', 0, 'rumble', .9), (11, 'kilómetros', 0, 'whoosh', .9),
+   (12, 'planeta', 0, 'chime', .7), (12, 'pisando', 0, 'chime', .9), (12, 'mismo', 0, 'ding', .6)],
+   off=[(12, 13, .5)]),
+ 'encendedor': dict(bpm=92, mood='tense', chords=[(50, 'm'), (46, 'M'), (48, 'M'), (45, 'm')], intro=[(0.0, 'boom', .6), (0.02, 'whoosh', .6)], ev=[
+   (0, 'cavernas', 0, 'hum', .5), (0, 'esto', 0, 'ding', .7), (1, 'aprieta', 0, 'click', 1), (1, 'fuego', 0, 'whoosh', .9), (1, 'fuego', .05, 'boom', .6),
+   (2, 'horas', 0, 'ticks', .8), (2, 'frotando', 0, 'crunch', .5), (3, 'segundo', 0, 'click', 1), (3, 'segundo', .05, 'whoosh', .7),
+   (4, 'jefe', 0, 'chime', .8), (5, 'carne', 0, 'pop', .9), (6, 'temen', 0, 'thud', .9), (7, 'dios', 0, 'chime', 1), (7, 'dios', 0, 'riser', .5),
+   (8, 'día', 0, 'hum', .6), (9, 'clic', 0, 'click', 1.1), (10, 'clic', 0, 'click', 1.1), (11, 'clic', 0, 'click', 1.1), (12, 'nada', 0, 'thud', .8),
+   (13, 'acabó', 0, 'glitch', .6), (14, 'noche', 0, 'crickets', .7), (14, 'descubre', 0, 'riser', .6), (14, 'suerte', 0, 'boom', .9)],
+   off=[(9, 13, .3)]),
+ 'carro': dict(bpm=104, mood='tense', chords=[(50, 'm'), (46, 'M'), (41, 'M'), (48, 'M')], intro=[(0.0, 'riser', .5), (0.02, 'whoosh_dn', .8)], ev=[
+   (0, 'agua', 0, 'boom', 1.2), (0, 'agua', 0, 'wave', 1.1), (0, 'abrir', 0, 'thud', .7), (1, 'no', 0, 'boom', .9), (1, 'hagas', 0, 'thud', .7),
+   (2, 'empuja', 0, 'wave', .8), (2, 'fuerza', 0, 'rumble', .9), (3, 'abrirla', 0, 'thud', .9), (3, 'segundos', 0, 'ticks', .9),
+   (4, 'minuto', 0, 'tick', .9), (4, 'ventanas', 0, 'ding', .7), (5, 'úsalo', .2, 'whoosh', .8),
+   (6, 'uno', 0, 'pop', 1), (6, 'cinturón', 0, 'click', 1.2), (7, 'dos', 0, 'pop', 1), (7, 'rompe', .1, 'shatter', 1.2), (7, 'rompe', .1, 'boom', .8), (7, 'inmediato', 0, 'wave', .8),
+   (8, 'tres', 0, 'pop', 1), (8, 'primero', 0, 'whoosh', .7), (9, 'cuatro', 0, 'pop', 1), (9, 'sal', 0, 'whoosh', .7), (9, 'esperes', 0, 'riser', .6),
+   (10, None, 0, 'wave', 1), (10, 'cinturón', 0, 'pop', .9), (10, 'ventana', 0, 'pop', .9), (10, 'fuera', 0, 'ding', .9), (11, 'salvarte', 0, 'chime', .9)],
+   off=[(11, 12, .45)]),
 })
 def word_cfg(name):
     d = json.load(open(f'src/{name}_words.json')); Wd = d['words']; c = WORD_SFX[name]
@@ -438,7 +462,7 @@ for name, cfg in VIDEOS.items():
         s = SFX[kind](); i = int(t0 * SR); pan = 0.0 if kind in ('boom', 'thud', 'rumble', 'riser', 'hum') else (-.45 if k % 2 else .45)
         sfxL[i:i + len(s)] += s * lv * np.sqrt((1 - pan) / 2) * 1.414; sfxR[i:i + len(s)] += s * lv * np.sqrt((1 + pan) / 2) * 1.414
     sfxL, sfxR = sfxL[:N], sfxR[:N]
-    DRY = name in ('saturno', 'agua', 'cubo', 'dolor', 'ladron', 'genio', 'sofia', 'propina', 'examen', 'piloto')  # the user asked for no echo: no delay-based widening, SFX centred
+    DRY = name in ('saturno', 'agua', 'cubo', 'dolor', 'ladron', 'genio', 'sofia', 'propina', 'examen', 'piloto', 'planetas', 'encendedor', 'carro')  # the user asked for no echo: no delay-based widening, SFX centred
     if DRY:
         musL2 = musR2 = mus; sfxL = sfxR = (sfxL + sfxR) * .5
     else:

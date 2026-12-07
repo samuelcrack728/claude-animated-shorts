@@ -7,6 +7,7 @@ import fs from 'fs';
 import path from 'path';
 const ROOT = path.dirname(new URL(import.meta.url).pathname);
 const [, , vid, mode, arg, , outArg] = process.argv;
+const FPS = +(process.env.FPS || 30);
 const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--ignore-gpu-blocklist'] });
 const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
 page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') console.log('PAGE', m.text()); });
@@ -18,7 +19,7 @@ await page.route('http://shorts.local/**', async (route) => {
   route.fulfill({ status: 200, body: fs.readFileSync(p), contentType: types[path.extname(p)] || 'application/octet-stream' });
 });
 if (process.env.INKDBG) await page.addInitScript((v) => { window.__inkDbg = +v; }, process.env.INKDBG);
-await page.goto(`http://shorts.local/web/index.html?v=${vid}`);
+await page.goto(`http://shorts.local/web/index.html?v=${vid}&fps=${FPS}`);
 await page.waitForFunction(() => window.__ready, null, { timeout: 120000 });
 const { frames } = await page.evaluate(() => window.__video);
 const b64 = (s) => Buffer.from(s.slice(s.indexOf(',') + 1), 'base64');
@@ -33,7 +34,7 @@ if (mode === '--stills') {
 } else {
   const [a, b] = mode === '--range' ? arg.split(':').map(Number) : [0, frames];
   const out = outArg || (mode === '--range' ? `${ROOT}/out/${vid}/range_${a}_${b}.mp4` : `${ROOT}/out/${vid}/part_0000.mp4`);
-  const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', '30', '-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', out], { stdio: ['pipe', 'inherit', 'inherit'] });
+  const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', out], { stdio: ['pipe', 'inherit', 'inherit'] });
   const t0 = Date.now();
   for (let f = a; f < Math.min(b, frames); f++) {
     const d = await page.evaluate((f) => window.renderFrame(f, 0.93), f);
