@@ -49,6 +49,9 @@ with word-synced subtitles, a synthesized music bed and SFX. Rendered headless w
 | Rompió la ventana de su vecino a las 3 a.m. (cartoon 3D, giro inesperado, 60 fps) | `web/ventana.js` + `web/twistkit.js` | edge-tts `es-MX-JorgeNeural` +14 % / +2 Hz, narrador (`src/tts.py ventana`) |
 | En mi ciudad cada mentira te hace más bajito (cartoon 3D, giro inesperado, 60 fps) | `web/altura.js` + `web/twistkit.js` | edge-tts `es-MX-JorgeNeural` +14 % / +2 Hz, narrador (`src/tts.py altura`) |
 | El reloj del abuelo marcaba las 4:17 (cartoon 3D, giro inesperado, 60 fps) | `web/abuelo.js` + `web/twistkit.js` | edge-tts `es-MX-JorgeNeural` +14 % / +2 Hz, narrador (`src/tts.py abuelo`) |
+| ¿Qué pasaría si todos pudieran leer tu mente un día? (cartoon 3D, curiosidades, 60 fps) | `web/mente.js` + `web/quekit.js` | edge-tts `es-MX-JorgeNeural` +14 % / +2 Hz, narrador (`src/tts.py mente`) |
+| ¿Qué pasaría si cada vez que bostezas todos se durmieran? (cartoon 3D, curiosidades, 60 fps) | `web/bostezo.js` + `web/quekit.js` | edge-tts `es-MX-JorgeNeural` +14 % / +2 Hz, narrador (`src/tts.py bostezo`) |
+| ¿Qué pasaría si todos gritáramos al mismo tiempo? (cartoon 3D, curiosidades, 60 fps) | `web/grito.js` + `web/quekit.js` | edge-tts `es-MX-JorgeNeural` +14 % / +2 Hz, narrador (`src/tts.py grito`) |
 
 Audio files are not committed: put the voice MP3s in `audio/` before rebuilding.
 

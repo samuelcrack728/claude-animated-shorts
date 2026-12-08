@@ -304,6 +304,12 @@ export class Toon {
       case 'blissful': eyes(happyEye); brows(-4, -4); arc(mx, my - 8 * u, 12 * u, Math.PI * .15, Math.PI * .85, 4); g.fillStyle = 'rgba(255,110,130,.45)'; for (const x of [eL - 8 * u, eR + 8 * u]) { g.beginPath(); g.ellipse(x, ly + 13 * u, 7 * u, 4 * u, 0, 0, 7); g.fill(); } g.fillStyle = INK; break;
       case 'suspicious': eyes(x => lidded(x, .55)); brow(eL, 4, 2, -1); brow(eR, -5, -8, 1); ln(4, [mx - 8 * u, my + 1 * u], [mx + 6 * u, my + 3 * u]); break;
       case 'frozen': eyes(x => dot(x, ly, 4 * u, 5 * u)); brows(-4, 3); g.strokeStyle = '#3a7fd8'; g.lineWidth = 3.4 * u; g.beginPath(); for (let i = 0; i <= 8; i++) g.lineTo(mx - 12 * u + i * 3 * u, my + 2 * u + (i % 2 ? -3 : 3) * u + Math.sin((p.t ?? E.now()) * 60 + i) * u); g.stroke(); g.strokeStyle = INK; break;
+      // ---- 2026-12-08: yawn (squeezed eyes, huge tall mouth) and bored (half-shut eyes, flat mouth) ----
+      case 'yawn': { ln(4, [eL - 9 * u, ly + 1 * u], [eL, ly - 3 * u], [eL + 9 * u, ly + 1 * u]); ln(4, [eR - 9 * u, ly + 1 * u], [eR, ly - 3 * u], [eR + 9 * u, ly + 1 * u]); brows(-6, -2);
+        const h = (16 + mo * 14) * u; g.fillStyle = '#4a1822'; g.beginPath(); g.ellipse(mx, my + h * .45, 12 * u, h * .7, 0, 0, 7); g.fill(); g.lineWidth = 3 * u; g.stroke();
+        g.fillStyle = '#e8606e'; g.beginPath(); g.ellipse(mx, my + h * .9, 8 * u, 4 * u, 0, 0, 7); g.fill(); g.fillStyle = INK;
+        for (const sx of [-1, 1]) { g.fillStyle = '#9fd4ff'; g.beginPath(); g.arc(hx + sx * 12 * u + 10 * u, ly + 9 * u, 3 * u, 0, 7); g.fill(); } g.fillStyle = INK; break; }
+      case 'bored': eyes(x => lidded(x, .45)); brows(2, 2); ln(4, [mx - 9 * u, my + 2 * u], [mx + 9 * u, my + 2 * u]); break;
       default: // neutral: lidded, flat smirk
         eyes(x => lidded(x)); brows(0, -1); ln(4, [mx - 6 * u, my], [mx + 6 * u, my - 1 * u]);
     }

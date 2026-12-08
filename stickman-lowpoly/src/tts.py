@@ -531,8 +531,52 @@ SCRIPTS.update({
   "«4:17.",
   "La hora en que tu abuela me dijo que sí.»"],
 })
+# 2026-12-08 (later): canal curiosidades "¿Qué pasaría si…?", guiones del usuario, cartoon 3D, 60 fps, NARRADOR voice
+SCRIPTS.update({
+ 'mente': ["¿Qué pasaría si mañana todo el mundo pudiera escuchar lo que piensas?",
+  "Siete de la mañana.", "Tu mamá te pregunta si te gustó el desayuno.",
+  "Dices «riquísimo»…", "pero todos escuchan: «sabe a cartón».",
+  "Primer castigo del día.",
+  "Ocho de la mañana.", "En el bus nadie habla, pero el ruido es insoportable:",
+  "cuarenta cabezas pensando en comida, en sueño y en el chisme del vecino.",
+  "Diez de la mañana.", "Tu jefe da una reunión.",
+  "Todos sonríen…", "y todos piensan: «qué aburrido».",
+  "Él lo escucha.", "Y él también piensa lo mismo.",
+  "Una de la tarde.", "Las tiendas quiebran: ya nadie puede decir «solo estoy mirando».",
+  "Seis de la tarde.", "Las primeras citas duran tres segundos.",
+  "Pero las parejas que siguen juntas… se aman de verdad.",
+  "El único que tiene un día tranquilo es tu perro.",
+  "Siempre ha pensado lo mismo: «comida, comida, te quiero»."],
+ 'bostezo': ["¿Y si tu bostezo fuera un arma?",
+  "Cada vez que bostezas, todos a tu alrededor se quedan dormidos.",
+  "Día uno.", "Bostezas en clase, y se duermen treinta alumnos y la profesora.",
+  "Nadie hace el examen.", "Te vuelves una leyenda.",
+  "Día dos.", "Bostezas en el cine.", "Se duerme toda la sala…",
+  "y tú también te pierdes el final.",
+  "Día tres.", "Tu hermano no deja de gritar.",
+  "Un bostezo, y paz absoluta.", "Tu mamá te ofrece dinero por cada noche.",
+  "Día cuatro.", "Te contratan en un hospital para dormir a los pacientes nerviosos.",
+  "Eres el empleado del mes.",
+  "Día cinco.", "Error grave: bostezas en el carro…",
+  "y el chofer eras tú.",
+  "Despiertas.", "Estás en clase.",
+  "La profesora te mira y te dice: «¿Otra vez dormido?»",
+  "Y en ese momento… ella bosteza."],
+ 'grito': ["Ocho mil millones de personas gritando a la vez… ¿se escucharía desde el espacio?",
+  "Imagina que a las doce en punto todo el planeta grita con todas sus fuerzas.",
+  "Lo lógico sería que el grito se sumara y se volviera un rugido gigante.",
+  "Pues no.",
+  "Estamos repartidos por todo el mundo, y el sonido se apaga rápido con la distancia.",
+  "Solo escucharías a tus vecinos.",
+  "Y desde el espacio no se oye nada de nada, porque allí no hay aire que lleve el sonido.",
+  "Pero el verdadero problema viene después:",
+  "millones de bebés despertando, perros ladrando, alarmas de carro sonando…",
+  "y todo el mundo con la garganta destrozada.",
+  "El día del grito mundial no se acabaría el mundo…",
+  "solo se acabarían las pastillas para la garganta."],
+})
 SR = 48000
-GAPS = {'ventana': {0: .3, 5: .3, 7: .35, 8: .3, 12: .35}, 'altura': {0: .3, 3: .3, 6: .35, 8: .3, 11: .4}, 'abuelo': {0: .35, 5: .3, 8: .3, 11: .3, 13: .18, 14: .3}, 'encendedor': {8: .3, 9: .38, 10: .38, 11: .55, 12: .3}, 'planetas': {0: .3, 4: .3, 7: .3, 9: .3, 11: .4}, 'carro': {1: .3, 5: .25, 10: .35}}
+GAPS = {'mente': {0: .35, 5: .3, 8: .3, 14: .3, 16: .25, 19: .3, 20: .2}, 'bostezo': {0: .3, 1: .3, 5: .3, 9: .3, 13: .3, 16: .3, 18: .12, 19: .6, 20: .3, 22: .25}, 'grito': {0: .4, 2: .2, 3: .3, 5: .3, 6: .3, 9: .35}, 'ventana': {0: .3, 5: .3, 7: .35, 8: .3, 12: .35}, 'altura': {0: .3, 3: .3, 6: .35, 8: .3, 11: .4}, 'abuelo': {0: .35, 5: .3, 8: .3, 11: .3, 13: .18, 14: .3}, 'encendedor': {8: .3, 9: .38, 10: .38, 11: .55, 12: .3}, 'planetas': {0: .3, 4: .3, 7: .3, 9: .3, 11: .4}, 'carro': {1: .3, 5: .25, 10: .35}}
 VOICE = os.environ.get('VOICE', 'es-MX-JorgeNeural'); RATE = os.environ.get('RATE', '+12%'); PITCH = os.environ.get('PITCH', '+3Hz')
 def norm(x): return re.sub(r'[^\wáéíóúñü]', '', x.lower())
 async def main(name):
