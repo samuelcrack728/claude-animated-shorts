@@ -46,6 +46,9 @@ with word-synced subtitles, a synthesized music bed and SFX. Rendered headless w
 | ¿Cuánto sobrevivirías en cada planeta sin traje? (guion del usuario, cartoon 3D, 60 fps) | `web/planetas.js` (espacio, Marte, Venus, caída en Júpiter, tormenta de Neptuno, Tierra al amanecer) | edge-tts narrador Jorge (`src/tts.py planetas`) |
 | ¿Qué pasaría si le dieras un encendedor a un hombre de las cavernas? (guion del usuario, cartoon 3D, 60 fps) | `web/encendedor.js` (cueva con antorchas, pinturas rupestres, trono de huesos, encendedor 3D) | edge-tts narrador Jorge (`src/tts.py encendedor`) |
 | Si tu carro cae al agua, NO abras la puerta (guion del usuario, cartoon 3D, 60 fps) | `web/carro.js` (puente y río, cabina por dentro con agua que sube, bajo el agua, superficie) | edge-tts narrador Jorge (`src/tts.py carro`) |
+| Rompió la ventana de su vecino a las 3 a.m. (cartoon 3D, giro inesperado, 60 fps) | `web/ventana.js` + `web/twistkit.js` | edge-tts `es-MX-JorgeNeural` +14 % / +2 Hz, narrador (`src/tts.py ventana`) |
+| En mi ciudad cada mentira te hace más bajito (cartoon 3D, giro inesperado, 60 fps) | `web/altura.js` + `web/twistkit.js` | edge-tts `es-MX-JorgeNeural` +14 % / +2 Hz, narrador (`src/tts.py altura`) |
+| El reloj del abuelo marcaba las 4:17 (cartoon 3D, giro inesperado, 60 fps) | `web/abuelo.js` + `web/twistkit.js` | edge-tts `es-MX-JorgeNeural` +14 % / +2 Hz, narrador (`src/tts.py abuelo`) |
 
 Audio files are not committed: put the voice MP3s in `audio/` before rebuilding.
 

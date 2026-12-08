@@ -484,8 +484,55 @@ SCRIPTS.update({
   "Cinturón, ventana, fuera.",
   "Recuérdalo… algún día puede salvarte la vida."],
 })
+
+# 2026-12-08: three user scripts (giro inesperado), cartoon 3D, 60 fps, NARRADOR voice
+SCRIPTS.update({
+ 'ventana': ["A las 3 de la mañana, Tomás agarró una piedra y rompió la ventana de su vecino.",
+  "Los vidrios cayeron dentro de la casa.",
+  "Se encendieron las luces.",
+  "El vecino salió gritando, furioso, y llamó a la policía.",
+  "Tomás no dijo nada.",
+  "Solo se quedó ahí, parado, mirando la casa.",
+  "Cuando llegó la patrulla, el policía entró…",
+  "y salió corriendo a abrir todas las puertas.",
+  "La casa estaba llena de gas.",
+  "Tomás lo había olido desde la calle.",
+  "Tocó el timbre diez veces.",
+  "Nadie abrió.",
+  "Toda la familia ya estaba dormida… y no iba a despertar.",
+  "Esa piedra fue lo único que los mantuvo vivos."],
+ 'altura': ["En mi ciudad, cada mentira que dices te quita un centímetro de altura.",
+  "Por eso aquí nadie miente.",
+  "Los más altos son los más respetados.",
+  "Mi mamá mide apenas un metro.",
+  "En el barrio la señalan.",
+  "Dicen que es la mujer más mentirosa del pueblo.",
+  "Yo crecí con vergüenza de caminar a su lado.",
+  "Hasta que un día encontré su diario.",
+  "Tenía todas sus mentiras anotadas.",
+  "«No tengo hambre, ya comí.»",
+  "«No estoy cansada.»",
+  "«Todo va a estar bien, hijo.»",
+  "Cada centímetro que perdió… lo perdió por mí."],
+ 'abuelo': ["Mi abuelo nunca dejó que nadie arreglara su reloj…",
+  "El reloj de mi abuelo llevaba 40 años marcando las 4:17.",
+  "Le ofrecimos arreglarlo mil veces.",
+  "Le regalamos relojes nuevos.",
+  "Nunca se los puso.",
+  "«Así está bien», decía.",
+  "Cuando murió, me lo dejaron a mí.",
+  "Lo llevé a un relojero para por fin repararlo.",
+  "El relojero lo abrió… y me miró raro.",
+  "«Este reloj no está dañado.",
+  "Alguien lo detiene a mano.",
+  "Todos los días.»",
+  "Adentro había un papelito doblado.",
+  "Decía:",
+  "«4:17.",
+  "La hora en que tu abuela me dijo que sí.»"],
+})
 SR = 48000
-GAPS = {'encendedor': {8: .3, 9: .38, 10: .38, 11: .55, 12: .3}, 'planetas': {0: .3, 4: .3, 7: .3, 9: .3, 11: .4}, 'carro': {1: .3, 5: .25, 10: .35}}
+GAPS = {'ventana': {0: .3, 5: .3, 7: .35, 8: .3, 12: .35}, 'altura': {0: .3, 3: .3, 6: .35, 8: .3, 11: .4}, 'abuelo': {0: .35, 5: .3, 8: .3, 11: .3, 13: .18, 14: .3}, 'encendedor': {8: .3, 9: .38, 10: .38, 11: .55, 12: .3}, 'planetas': {0: .3, 4: .3, 7: .3, 9: .3, 11: .4}, 'carro': {1: .3, 5: .25, 10: .35}}
 VOICE = os.environ.get('VOICE', 'es-MX-JorgeNeural'); RATE = os.environ.get('RATE', '+12%'); PITCH = os.environ.get('PITCH', '+3Hz')
 def norm(x): return re.sub(r'[^\wáéíóúñü]', '', x.lower())
 async def main(name):
