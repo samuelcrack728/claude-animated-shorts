@@ -52,6 +52,9 @@ with word-synced subtitles, a synthesized music bed and SFX. Rendered headless w
 | ¿Qué pasaría si todos pudieran leer tu mente un día? (cartoon 3D, curiosidades, 60 fps) | `web/mente.js` + `web/quekit.js` | edge-tts `es-MX-JorgeNeural` +14 % / +2 Hz, narrador (`src/tts.py mente`) |
 | ¿Qué pasaría si cada vez que bostezas todos se durmieran? (cartoon 3D, curiosidades, 60 fps) | `web/bostezo.js` + `web/quekit.js` | edge-tts `es-MX-JorgeNeural` +14 % / +2 Hz, narrador (`src/tts.py bostezo`) |
 | ¿Qué pasaría si todos gritáramos al mismo tiempo? (cartoon 3D, curiosidades, 60 fps) | `web/grito.js` + `web/quekit.js` | edge-tts `es-MX-JorgeNeural` +14 % / +2 Hz, narrador (`src/tts.py grito`) |
+| ¿Qué pasaría si vendieras arepas en la Antigua Roma? (cartoon 3D, curiosidades, 60 fps) | `web/arepas.js` + `web/histkit.js` (foro, Coliseo, carrito, Senado, mapa antiguo, pergamino) | narrador Jorge (`src/tts.py arepas`) |
+| ¿Qué pasaría si llevaras un celular al Imperio Azteca? (cartoon 3D, curiosidades, 60 fps) | `web/azteca.js` + `web/histkit.js` (Tenochtitlan, palacio dorado, batería, notas) | narrador Jorge (`src/tts.py azteca`) |
+| ¿Qué pasaría si la gravedad desapareciera 5 segundos? (cartoon 3D, curiosidades, 60 fps) | `web/gravedad5.js` + `web/histkit.js` (cuenta de segundos, regla 40 cm) | narrador Jorge (`src/tts.py gravedad5`) |
 
 Audio files are not committed: put the voice MP3s in `audio/` before rebuilding.
 
@@ -64,7 +67,7 @@ Referencia estudiada: `../references/STYLE_BIBLE.md` y `../references/reports/` 
   frijol con ropa (rayas, chaleco, corbata, cinturón), brazos y piernas de un trazo fino, manos de punto, pies cortos.
   Caras: `neutral` (párpados a media asta), `smug`, `stern`, `happy`, `content`, `grin`, `smile`, `shock`, `scared`,
   `sad`, `pain`, `sleep`, `think`. Sin rubor, sin brillos en los ojos. Gorros: `flatcap` (+`hatStripes`), `cap`,
-  `helmet`, `band`, `tophat`, `cowboy`, `chef`, `beanie`; pelo `side`, `bowl`, `spiky`, `bun`.
+  `helmet`, `galea` (casco romano, `crest`), `laurel`, `plumes` (penacho azteca), `eagle` (guerrero águila), `band`, `tophat`, `cowboy`, `chef`, `beanie`; pelo `side`, `bowl`, `spiky`, `bun`.
 - **Mundo** (`web/look.js`): nada de low poly. Geometría suave con texturas pintadas (`paint(color, 'sand'|'rockStrata'|
   'wood'|'stone'|'gravel'|'grass'|'tiles'|'metal'|'plaster'|'grain')`, proyección triplanar), colores saturados,
   luz cálida + sombras azuladas, niebla del color del horizonte, cielo en degradado.
