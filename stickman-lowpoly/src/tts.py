@@ -576,7 +576,48 @@ SCRIPTS.update({
   "solo se acabarían las pastillas para la garganta."],
 })
 SR = 48000
-GAPS = {'mente': {0: .35, 5: .3, 8: .3, 14: .3, 16: .25, 19: .3, 20: .2}, 'bostezo': {0: .3, 1: .3, 5: .3, 9: .3, 13: .3, 16: .3, 18: .12, 19: .6, 20: .3, 22: .25}, 'grito': {0: .4, 2: .2, 3: .3, 5: .3, 6: .3, 9: .35}, 'ventana': {0: .3, 5: .3, 7: .35, 8: .3, 12: .35}, 'altura': {0: .3, 3: .3, 6: .35, 8: .3, 11: .4}, 'abuelo': {0: .35, 5: .3, 8: .3, 11: .3, 13: .18, 14: .3}, 'encendedor': {8: .3, 9: .38, 10: .38, 11: .55, 12: .3}, 'planetas': {0: .3, 4: .3, 7: .3, 9: .3, 11: .4}, 'carro': {1: .3, 5: .25, 10: .35}}
+# 2026-12-09: canal historias con giro, guiones del usuario (billeteras, cocinero, platos), cartoon 3D, 60 fps, NARRADOR voice
+SCRIPTS.update({
+ 'billeteras': ["Robaba una billetera cada día… y al día siguiente la devolvía.",
+  "Siempre en el mismo vagón, siempre a la misma hora.",
+  "La policía lo estuvo siguiendo durante semanas.",
+  "No entendían nada.",
+  "Las víctimas tampoco: les volvía la billetera completa, con una notita adentro.",
+  "Hasta que un día lo atrapan.",
+  "«¿Por qué robas si lo devuelves todo?»",
+  "Él saca una foto vieja: un hombre en ese mismo vagón.",
+  "«Mi papá se murió ahí de un infarto.",
+  "Nadie lo ayudó porque nadie lo miró.",
+  "Yo solo quería que, por un día, la gente revisara sus bolsillos…",
+  "y se diera cuenta de que hay alguien al lado.»"],
+ 'cocinero': ["Lo humillaron en su primer día… sin saber quién era.",
+  "El chef le tiró la comida a la basura.",
+  "«Esto no sirve, abuelo.»",
+  "Los meseros se burlaban de él a sus espaldas.",
+  "Él no decía nada.",
+  "Solo observaba y anotaba todo en una libretita.",
+  "Pero lo que más vio fue a la muchacha que lavaba los platos, la única que le compartía su almuerzo.",
+  "Un viernes, el gerente reúne a todo el personal.",
+  "«Les presento al nuevo dueño.»",
+  "Era él.",
+  "El chef se puso pálido.",
+  "Pero no despidió a nadie.",
+  "Solo hizo un anuncio: la nueva jefa de cocina sería la muchacha que lavaba los platos."],
+ 'platos': ["Todas las noches servía dos platos… aunque vivía solo.",
+  "Los vecinos decían que había perdido la cabeza.",
+  "Un día, un niño del edificio se atrevió a preguntarle:",
+  "«¿Para quién es el otro plato?»",
+  "«Para quien lo necesite», respondió.",
+  "El niño se rió y se fue.",
+  "Pero años después, ese niño ya creció y la vida se le derrumba.",
+  "Perdió el trabajo y no tiene a dónde ir.",
+  "Sin saber por qué, termina caminando hasta el viejo edificio.",
+  "La puerta está abierta.",
+  "El anciano ya no está…",
+  "Pero en la mesa hay dos platos servidos, todavía calientes, y una nota:",
+  "«Sabía que algún día vendrías.»"],
+})
+GAPS = {'billeteras': {0: .35, 3: .3, 5: .35, 7: .3, 9: .3}, 'cocinero': {0: .35, 2: .3, 5: .3, 6: .3, 8: .25, 9: .35, 10: .3}, 'platos': {0: .35, 1: .3, 5: .4, 8: .3, 10: .35}, 'mente': {0: .35, 5: .3, 8: .3, 14: .3, 16: .25, 19: .3, 20: .2}, 'bostezo': {0: .3, 1: .3, 5: .3, 9: .3, 13: .3, 16: .3, 18: .12, 19: .6, 20: .3, 22: .25}, 'grito': {0: .4, 2: .2, 3: .3, 5: .3, 6: .3, 9: .35}, 'ventana': {0: .3, 5: .3, 7: .35, 8: .3, 12: .35}, 'altura': {0: .3, 3: .3, 6: .35, 8: .3, 11: .4}, 'abuelo': {0: .35, 5: .3, 8: .3, 11: .3, 13: .18, 14: .3}, 'encendedor': {8: .3, 9: .38, 10: .38, 11: .55, 12: .3}, 'planetas': {0: .3, 4: .3, 7: .3, 9: .3, 11: .4}, 'carro': {1: .3, 5: .25, 10: .35}}
 VOICE = os.environ.get('VOICE', 'es-MX-JorgeNeural'); RATE = os.environ.get('RATE', '+12%'); PITCH = os.environ.get('PITCH', '+3Hz')
 def norm(x): return re.sub(r'[^\wáéíóúñü]', '', x.lower())
 async def main(name):

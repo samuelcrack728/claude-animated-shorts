@@ -52,6 +52,9 @@ with word-synced subtitles, a synthesized music bed and SFX. Rendered headless w
 | ¿Qué pasaría si todos pudieran leer tu mente un día? (cartoon 3D, curiosidades, 60 fps) | `web/mente.js` + `web/quekit.js` | edge-tts `es-MX-JorgeNeural` +14 % / +2 Hz, narrador (`src/tts.py mente`) |
 | ¿Qué pasaría si cada vez que bostezas todos se durmieran? (cartoon 3D, curiosidades, 60 fps) | `web/bostezo.js` + `web/quekit.js` | edge-tts `es-MX-JorgeNeural` +14 % / +2 Hz, narrador (`src/tts.py bostezo`) |
 | ¿Qué pasaría si todos gritáramos al mismo tiempo? (cartoon 3D, curiosidades, 60 fps) | `web/grito.js` + `web/quekit.js` | edge-tts `es-MX-JorgeNeural` +14 % / +2 Hz, narrador (`src/tts.py grito`) |
+| El ladrón que devolvía las billeteras (guion del usuario, cartoon 3D, giro, 60 fps) | `web/billeteras.js` (vagón de metro, andén 7:15, tablero del detective, interrogatorio, flashback) | edge-tts narrador Jorge (`src/tts.py billeteras`) |
+| El cocinero que nadie respetaba (guion del usuario, cartoon 3D, giro, 60 fps) | `web/cocinero.js` (cocina de lujo, libretita, delantal que cae → traje) | edge-tts narrador Jorge (`src/tts.py cocinero`) |
+| Los dos platos (guion del usuario, cartoon 3D, giro, 60 fps) | `web/platos.js` (cocina cálida, pasillo, calle con lluvia, nota) | edge-tts narrador Jorge (`src/tts.py platos`) |
 
 Audio files are not committed: put the voice MP3s in `audio/` before rebuilding.
 

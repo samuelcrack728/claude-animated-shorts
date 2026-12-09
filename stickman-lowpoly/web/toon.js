@@ -214,6 +214,11 @@ export class Toon {
       if (o.hatStripes) { g.save(); path(); g.clip(); g.strokeStyle = o.hatStripes; g.lineWidth = 3.4 * U; for (let i = -6; i < 8; i++) { g.beginPath(); g.moveTo(x + i * 9 * U, y - b * 1.6); g.lineTo(x + i * 9 * U + 30, y - b * 0.3); g.stroke(); } g.restore(); path(); g.lineWidth = lw; g.strokeStyle = INK; g.stroke(); }
       g.beginPath(); g.moveTo(x - a * 0.95, y - b * 0.44); g.quadraticCurveTo(x, y - b * 0.66, x + a * 0.95, y - b * 0.5); g.lineTo(x + a * 0.96, y - b * 0.33); g.quadraticCurveTo(x, y - b * 0.44, x - a * 0.95, y - b * 0.3); g.closePath(); fillStroke(mix(c, INK, 0.45));
       g.beginPath(); g.arc(x + a * 0.05, y - b * 1.22, 2.6 * U, 0, 7); fillStroke(mix(c, '#ffffff', .5));
+    } else if (o.hat === 'hood') { // hoodie hood framing the face (ring with an oval opening)
+      g.beginPath(); g.ellipse(x, y - b * .08, a * 1.18, b * 1.16, 0, 0, Math.PI * 2); g.ellipse(x + a * .1, y + b * .08, a * .8, b * .78, 0, Math.PI * 2, 0);
+      g.fillStyle = c; g.fill('evenodd'); g.stroke();
+      g.beginPath(); g.ellipse(x + a * .1, y + b * .08, a * .8, b * .78, 0, 0, Math.PI * 2); g.lineWidth = lw * 1.2; g.strokeStyle = mix(c, INK, .55); g.stroke();
+      g.lineWidth = 2 * U; g.strokeStyle = INK; for (const s of [-1, 1]) { g.beginPath(); g.moveTo(x + s * a * .35, y + b * .82); g.lineTo(x + s * a * .3, y + b * 1.25); g.stroke(); }
     } else if (o.hat === 'cap') {
       g.beginPath(); g.arc(x, y - b * 0.35, a * 0.98, Math.PI * 1.03, Math.PI * 1.97); g.closePath(); fillStroke(c);
       g.beginPath(); g.moveTo(x + a * 0.6, y - b * 0.42); g.quadraticCurveTo(x + a * 1.3, y - b * 0.48, x + a * 1.45, y - b * 0.3); g.lineTo(x + a * 0.55, y - b * 0.28); g.closePath(); fillStroke(mix(c, INK, .3));
