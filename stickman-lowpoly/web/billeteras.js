@@ -45,7 +45,7 @@ const PL = new THREE.Group();
   const pit = L.pbox(30, .1, 3.4, '#2a2a30', 'gravel'); pit.position.set(0, -1.1, -3.1); PL.add(pit);
   const wall = L.pbox(30, 6, .3, '#e8e0cc', 'tiles', { scale: .35 }); wall.position.set(0, 2.5, -7); PL.add(wall);
   const band = L.pbox(30, .5, .32, '#2f6ad0', 'tiles'); band.position.set(0, 2.2, -6.98); PL.add(band);
-  for (const x of [-6, 0, 6]) { const c = L.pbox(.5, 4, .5, '#c8c0b0', 'stone'); c.position.set(x, 2, 2.6); PL.add(c); } }
+  for (const x of [-6, 6]) { const c = L.pbox(.5, 4, .5, '#c8c0b0', 'stone'); c.position.set(x, 2, 2.6); PL.add(c); } }
 const clockB = TK.board(400, 400, 1.3, null, { glow: true }); clockB.position.set(.4, 3.1, -1.0); PL.add(clockB);
 const drawClock = (h, m) => { const { g, t } = clockB.userData; g.clearRect(0, 0, 400, 400); g.fillStyle = '#fffaf0'; g.beginPath(); g.arc(200, 200, 186, 0, 7); g.fill(); g.lineWidth = 22; g.strokeStyle = INK; g.stroke();
   for (let k = 0; k < 12; k++) { const a = k / 12 * Math.PI * 2; g.beginPath(); g.moveTo(200 + Math.sin(a) * 150, 200 - Math.cos(a) * 150); g.lineTo(200 + Math.sin(a) * 168, 200 - Math.cos(a) * 168); g.lineWidth = k % 3 ? 6 : 14; g.stroke(); }

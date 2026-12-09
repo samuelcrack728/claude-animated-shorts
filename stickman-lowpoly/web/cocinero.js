@@ -56,7 +56,7 @@ const chica = new Toon({ shirt: '#7fc8e8', pants: '#3a4a6a', hair: { color: '#3a
 const chicaC = new Toon({ shirt: '#ffffff', pants: '#2a2a30', hat: 'chef', hatColor: '#ffffff', hair: { color: '#3a2214', style: 'side' }, h: 1.64, seed: 25 });
 const gerente = new Toon({ shirt: '#6a6e7a', pants: '#3a3e48', collar: '#f4f4f4', tie: '#2a4a8a', hair: { color: '#3a2a20', style: 'side' }, seed: 9 });
 const cast = [dueno, duenoS, chef, mesero1, mesero2, chica, chicaC, gerente];
-const only = (set, ...vis) => cast.forEach(c => { if (c.group.parent !== set) set.add(c.group); c.group.visible = vis.includes(c); });
+const only = (set, ...vis) => { plate.visible = false; cast.forEach(c => { if (c.group.parent !== set) set.add(c.group); c.group.visible = vis.includes(c); }); };
 const bl = E.blinkAt;
 const talk = (t, t0, t1) => t >= t0 && t < t1 ? .35 + .65 * Math.abs(Math.sin(t * Math.PI * 9)) : 0;
 const fire = (t) => flames.forEach((f, i) => { const s = .9 + .2 * Math.sin(t * 14 + i * 2); f.scale.set(s, s * (1 + .15 * Math.sin(t * 19 + i)), 1); });
