@@ -921,10 +921,24 @@ Sk(122, null, 'IN', 'inside', (t, lt) => {
     const tc = SEGE(122) + .3; if (t > tc) { TK.blackout(ss(tc, tc + .4, t) * .7); X.hand(ctx, 'continuará…', W / 2, 860, 130, clamp((t - tc - .2) / 1), '#ffffff'); } };
 }, { hard: true });
 
+// ---- thumbnail mode (?thumb=1): three 1-second stills composed into the miniatura by a script ----
+const THUMB = new URLSearchParams(location.search).get('thumb'); const thumbGR = new THREE.Group();
+if (THUMB) {
+  shots.length = 0; L.cine({ sat: 1.32, contrast: .4, split: 1, grain: 0, ca: 0 });
+  ENV.green = { skyTop: '#00ff00', skyBot: '#00ff00', fog: null, hemiSky: '#fff0d8', hemiGround: '#8a7a6a', hemiI: 1.3, sunI: 2.2, sunColor: '#fff0d0', sunDir: [-.4, .8, 1], exposure: 1.1, tint: '#ffffff' };
+  ENV.streetNight = { ...ENV.parkNight, fog: ['#05070f', 30, 160] };
+  
+  S(0, 1, 'CL', 'street', () => { only(CL); momCar.visible = false; ball.visible = false; E.cam(v3(0, 1.0, 9), v3(-1, 6.5, -8), 52, 0); lens = { focus: 20, blur: 0 }; fx = () => skySun(300, 330, 110, 1); });
+  S(1, 2, 'CL', 'streetNight', () => { only(CL); momCar.visible = false; ball.visible = false; E.cam(v3(0, 1.0, 9), v3(-1, 6.5, -8), 52, 0); lens = { focus: 20, blur: 0 }; fx = (t) => starsPop(t, -5, 1, 420); });
+  S(2, 3, 'GR', 'green', () => { only(thumbGR, tu, luna);
+    tu.set(-.15, 0, 0); tu.draw({ face: 'terror', facing: 1, look: [.2, 1], armL: [150, 10], armR: [-30, -110], blink: false, sticker: 'sweat', stickerK: 1.3, extra: P.phone(1) });
+    luna.set(.55, 0, .45); luna.draw({ face: 'scream', facing: -1, look: [-.2, 1], armL: [120, 30], armR: [-120, -30], blink: false });
+    E.cam(v3(.2, 1.15, 4.2), v3(.2, 1.05, 0), 40, 0); lens = { focus: 4, blur: 0, vig: 0, split: 0, contrast: .25, sat: 1.25 }; fx = () => {}; });
+}
 E.run({
-  duration: END, sets: { CA, CL, FR, CR, PK, SP, HW, MT, IN }, shots, words: WD,
+  duration: END, sets: { CA, CL, FR, CR, PK, SP, HW, MT, IN, ...(THUMB ? { GR: thumbGR } : {}) }, shots, words: WD,
   render: (t, shot) => { E.aimSun(v3(0, 0, 0), 26); L.tint(shot.env.tint); L.render(lens); },
-  overlay: (t) => { fx(t); hud(t); },
-  caption: (t) => L.drawCaption(WD, t, 1200),
-  drift: { roll: 1.1, push: .045, kick: .12 }, xfade: 4 / 30,
+  overlay: (t) => { fx(t); if (!THUMB) hud(t); },
+  caption: (t) => { if (!THUMB) L.drawCaption(WD, t, 1200); },
+  drift: THUMB ? { roll: 0, push: 0, kick: 0 } : { roll: 1.1, push: .045, kick: .12 }, xfade: THUMB ? 0 : 4 / 30,
 });
