@@ -58,6 +58,9 @@ with word-synced subtitles, a synthesized music bed and SFX. Rendered headless w
 | ¿Qué pasaría si vendieras arepas en la Antigua Roma? (cartoon 3D, curiosidades, 60 fps) | `web/arepas.js` + `web/histkit.js` (foro, Coliseo, carrito, Senado, mapa antiguo, pergamino) | narrador Jorge (`src/tts.py arepas`) |
 | ¿Qué pasaría si llevaras un celular al Imperio Azteca? (cartoon 3D, curiosidades, 60 fps) | `web/azteca.js` + `web/histkit.js` (Tenochtitlan, palacio dorado, batería, notas) | narrador Jorge (`src/tts.py azteca`) |
 | ¿Qué pasaría si la gravedad desapareciera 5 segundos? (cartoon 3D, curiosidades, 60 fps) | `web/gravedad5.js` + `web/histkit.js` (cuenta de segundos, regla 40 cm) | narrador Jorge (`src/tts.py gravedad5`) |
+| Si detuvieras el tiempo 5 segundos (guion del usuario, cartoon 3D, curiosidades, 60 fps) | `web/congelar.js` + `web/ifkit.js` (calle congelada, paloma en el aire, ciego/sin sonido/cemento/sin aire) | narrador Jorge (`src/tts.py congelar`) |
+| Si empezaras a correr y no pudieras parar (guion del usuario, cartoon 3D, curiosidades, 60 fps) | `web/acelerar.js` + `web/ifkit.js` (pista, autopista, Fórmula 1, avión y mosquito, barrera del sonido, órbita) | narrador Jorge (`src/tts.py acelerar`) |
+| Si crecieras un metro cada día (guion del usuario, cartoon 3D, curiosidades, 60 fps) | `web/crecer.js` + `web/ifkit.js` (aro, jirafa, corazón, camión de comida, 70 t, huesos, Torre Eiffel, Everest) | narrador Jorge (`src/tts.py crecer`) |
 
 Audio files are not committed: put the voice MP3s in `audio/` before rebuilding.
 
