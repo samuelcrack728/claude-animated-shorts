@@ -575,6 +575,37 @@ SCRIPTS.update({
   "El día del grito mundial no se acabaría el mundo…",
   "solo se acabarían las pastillas para la garganta."],
 })
+# 2026-12-09: canal curiosidades "¿Qué pasaría si…?", guiones del usuario, cartoon 3D, 60 fps, NARRADOR voice
+SCRIPTS.update({
+ 'arepas': ["Llegas a Roma con arepas… y te arrestan en diez segundos.",
+  "¿Por qué?", "Porque en Roma el maíz no existía.",
+  "Venía de América, y faltaban más de mil años para que llegara a Europa.",
+  "Para ellos eres un brujo con comida amarilla y misteriosa.",
+  "Un soldado se atreve a probarla…", "y se le iluminan los ojos.",
+  "Al día siguiente la fila le da la vuelta al Coliseo.",
+  "Los vendedores de pan te odian.", "El Senado discute si tus arepas son legales.",
+  "Pero entonces llega una orden directa del César…",
+  "No viene a arrestarte.", "Te quiere como su cocinero personal.",
+  "¿Y tú qué llevarías a Roma? Comenta."],
+ 'azteca': ["Llegas a Tenochtitlan con cien por ciento de batería… y tienes un problema enorme.",
+  "Sin señal, sin wifi y sin enchufes.", "Pero te queda la cámara.",
+  "Le tomas una foto a un guerrero águila…", "y él ve su cara atrapada en una piedra brillante.",
+  "En minutos te llevan ante el emperador Moctezuma.",
+  "Le pones música.", "Le muestras la linterna.", "Todos se arrodillan: creen que eres un dios.",
+  "Durante días vives como un rey.",
+  "Hasta que la pantalla te muestra lo que temías…", "uno por ciento de batería.",
+  "El dios se está quedando sin poder…", "y todos te están mirando.",
+  "¿Qué harías tú?"],
+ 'gravedad5': ["Durante cinco segundos la gravedad se apaga… y lo peor no es cuando se va.",
+  "Segundo uno:", "la Tierra gira a más de mil seiscientos kilómetros por hora en el ecuador.",
+  "Sin nada que te sujete, sales disparado en línea recta…",
+  "Segundo dos:", "todo lo que no está anclado flota: autos, perros, el café de alguien.",
+  "Segundo tres:", "los océanos, que ya no tienen nada que los empuje hacia abajo, empiezan a levantarse.",
+  "Segundo cuatro:", "el aire empieza a escaparse hacia el espacio y te zumban los oídos.",
+  "Segundo cinco:", "ya estás a unos cuarenta centímetros del suelo…",
+  "Y entonces… la gravedad vuelve.", "Todo lo que subió cae al mismo tiempo.",
+  "¿Tú sobrevivirías?"],
+})
 SR = 48000
 # 2026-12-09: canal historias con giro, guiones del usuario (billeteras, cocinero, platos), cartoon 3D, 60 fps, NARRADOR voice
 SCRIPTS.update({
@@ -618,6 +649,7 @@ SCRIPTS.update({
   "«Sabía que algún día vendrías.»"],
 })
 GAPS = {'billeteras': {0: .35, 3: .3, 5: .35, 7: .3, 9: .3}, 'cocinero': {0: .35, 2: .3, 5: .3, 6: .3, 8: .25, 9: .35, 10: .3}, 'platos': {0: .35, 1: .3, 5: .4, 8: .3, 10: .35}, 'mente': {0: .35, 5: .3, 8: .3, 14: .3, 16: .25, 19: .3, 20: .2}, 'bostezo': {0: .3, 1: .3, 5: .3, 9: .3, 13: .3, 16: .3, 18: .12, 19: .6, 20: .3, 22: .25}, 'grito': {0: .4, 2: .2, 3: .3, 5: .3, 6: .3, 9: .35}, 'ventana': {0: .3, 5: .3, 7: .35, 8: .3, 12: .35}, 'altura': {0: .3, 3: .3, 6: .35, 8: .3, 11: .4}, 'abuelo': {0: .35, 5: .3, 8: .3, 11: .3, 13: .18, 14: .3}, 'encendedor': {8: .3, 9: .38, 10: .38, 11: .55, 12: .3}, 'planetas': {0: .3, 4: .3, 7: .3, 9: .3, 11: .4}, 'carro': {1: .3, 5: .25, 10: .35}}
+GAPS = {**GAPS, 'arepas': {0: .35, 1: .12, 3: .28, 6: .3, 9: .3, 10: .3, 12: .35}, 'azteca': {0: .35, 2: .15, 4: .3, 5: .25, 8: .3, 9: .3, 11: .35, 13: .35}, 'gravedad5': {0: .35, 3: .3, 5: .25, 7: .25, 9: .25, 11: .2, 12: .1, 13: .35}, 'mente': {0: .35, 5: .3, 8: .3, 14: .3, 16: .25, 19: .3, 20: .2}, 'bostezo': {0: .3, 1: .3, 5: .3, 9: .3, 13: .3, 16: .3, 18: .12, 19: .6, 20: .3, 22: .25}, 'grito': {0: .4, 2: .2, 3: .3, 5: .3, 6: .3, 9: .35}, 'ventana': {0: .3, 5: .3, 7: .35, 8: .3, 12: .35}, 'altura': {0: .3, 3: .3, 6: .35, 8: .3, 11: .4}, 'abuelo': {0: .35, 5: .3, 8: .3, 11: .3, 13: .18, 14: .3}, 'encendedor': {8: .3, 9: .38, 10: .38, 11: .55, 12: .3}, 'planetas': {0: .3, 4: .3, 7: .3, 9: .3, 11: .4}, 'carro': {1: .3, 5: .25, 10: .35}}
 VOICE = os.environ.get('VOICE', 'es-MX-JorgeNeural'); RATE = os.environ.get('RATE', '+12%'); PITCH = os.environ.get('PITCH', '+3Hz')
 def norm(x): return re.sub(r'[^\wáéíóúñü]', '', x.lower())
 async def main(name):
