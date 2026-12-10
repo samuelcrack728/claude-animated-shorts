@@ -55,6 +55,9 @@ with word-synced subtitles, a synthesized music bed and SFX. Rendered headless w
 | El ladrón que devolvía las billeteras (guion del usuario, cartoon 3D, giro, 60 fps) | `web/billeteras.js` (vagón de metro, andén 7:15, tablero del detective, interrogatorio, flashback) | edge-tts narrador Jorge (`src/tts.py billeteras`) |
 | El cocinero que nadie respetaba (guion del usuario, cartoon 3D, giro, 60 fps) | `web/cocinero.js` (cocina de lujo, libretita, delantal que cae → traje) | edge-tts narrador Jorge (`src/tts.py cocinero`) |
 | Los dos platos (guion del usuario, cartoon 3D, giro, 60 fps) | `web/platos.js` (cocina cálida, pasillo, calle con lluvia, nota) | edge-tts narrador Jorge (`src/tts.py platos`) |
+| El ladrón que dejaba dinero (guion del usuario, cartoon 3D, giro, 60 fps) | `web/rosa.js` (casa de noche, cocina con billetes, vista CCTV de las 3:00, hueco tras el cuadro, carta) | edge-tts narrador Jorge (`src/tts.py rosa`) |
+| Prohibido cumplir 30 años (guion del usuario, cartoon 3D, giro, 60 fps) | `web/treinta.js` (pueblo gris con muro y puerta enorme, guardias con máscara de gas, bosque con linternas, prado y letrero «CUARENTENA») | edge-tts narrador Jorge (`src/tts.py treinta`) |
+| Le pagaban por perder (guion del usuario, cartoon 3D, giro, 60 fps) | `web/mateo.js` (mesa de ajedrez en el parque, marcador de derrotas, oficina del abogado, carta, jaque mate) | edge-tts narrador Jorge (`src/tts.py mateo`) |
 
 Audio files are not committed: put the voice MP3s in `audio/` before rebuilding.
 
