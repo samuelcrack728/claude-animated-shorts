@@ -1,5 +1,5 @@
 // Shared cartoon-3D building blocks for the story shorts (despertar, mensaje, isla, avion, mentira):
-// painted props, card-layer effects, a bedroom, a city street, the sea, an airliner and 2D phone screens.
+// painted props, card-layer effects, a bedroom, city streets of several kinds (CITY_KINDS), the sea, an airliner and 2D phone screens.
 import * as E from './engine.js';
 import * as L from './look.js';
 import { INK, CARD_LAYER } from './toon.js';
@@ -85,8 +85,13 @@ export function tower(w, h, d, col, o = {}) {
   const cap = L.rbox(w + .4, .5, d + .4, .15, E.shade(col, -.15), 'plaster'); cap.position.y = h + .25; g.add(cap);
   return g;
 }
-// a street running along X (road at z=0), towers behind (z<-7) and in front far away
+// a street running along X (road at z=0), towers behind (z<-7) and in front far away.
+// o.kind picks the kind of city (see CITY_KINDS); every kind keeps the same layout (road along X at z=0,
+// sidewalks at z=±5.8, back row from z≈-8, far front row from z≈26) so shots can swap kinds freely.
+// Returns { G, towers, lamps, blds, env } — env is a suggested sky/light preset for that kind.
 export function city(o = {}) {
+  const kind = o.kind ?? 'moderna';
+  if (kind !== 'moderna') { const f = CITY_BUILDERS[kind]; if (!f) throw new Error('city kind ' + kind + ' (use one of ' + CITY_KINDS.join(', ') + ')'); return f(o); }
   const G = new THREE.Group(); E.srand(o.seed ?? 4);
   const gnd = L.pmesh(new THREE.PlaneGeometry(600, 600), L.paint(o.ground ?? '#9aa39a', 'grain', { scale: .3 }), false); gnd.rotation.x = -Math.PI / 2; G.add(gnd);
   const road = L.pmesh(new THREE.PlaneGeometry(400, 8), L.paint('#4a4d55', 'gravel', { scale: .5, rough: .7 }), false); road.rotation.x = -Math.PI / 2; road.position.y = .02; G.add(road);
@@ -106,8 +111,231 @@ export function city(o = {}) {
     l.position.set(x, 0, -4.6); G.add(l); lamps.push(l);
     if (x % 18 === 0) { const t = tree(.8, x); t.position.set(x + 4, 0, -4.8); G.add(t); }
   }
-  return { G, towers, lamps };
+  return { G, towers, lamps, env: CITY_ENV.moderna(o) };
 }
+
+// ---------- other kinds of city (so the videos don't all happen in the same street) ----------
+export const CITY_KINDS = ['moderna', 'colonial', 'neon', 'nieve', 'playa', 'pueblo', 'rascacielos', 'europea'];
+// suggested light per kind (same fields as the ENV presets the videos use)
+export const CITY_ENV = {
+  moderna: (o) => o.lit ? CITY_NIGHT : CITY_DAY,
+  colonial: (o) => o.lit ? CITY_NIGHT_WARM : ({ ...CITY_DAY, skyTop: '#2f8fe8', skyBot: '#fff0d0', fog: ['#fff0d8', 60, 240], sunColor: '#fff0d0', tint: '#fff6e8' }),
+  neon: () => ({ ...CITY_NIGHT, skyTop: '#0a0820', skyBot: '#3a1a5a', fog: ['#2a1640', 30, 170], hemiSky: '#a080ff', hemiGround: '#200a30', tint: '#f6ecff' }),
+  nieve: (o) => o.lit ? { ...CITY_NIGHT, skyBot: '#2a3a5a', fog: ['#2a3450', 40, 200], hemiGround: '#8090a8' } : ({ ...CITY_DAY, skyTop: '#8fb4d8', skyBot: '#eef4fa', fog: ['#e8f0f8', 40, 200], hemiSky: '#eaf2ff', hemiGround: '#c8d4e0', sunI: 1.8, sunColor: '#fff6ee', tint: '#f4f8ff' }),
+  playa: (o) => o.lit ? { ...CITY_NIGHT_WARM, skyBot: '#ff8a5a', fog: ['#c06a5a', 60, 260] } : ({ ...CITY_DAY, skyTop: '#1f9be8', skyBot: '#c8f0ff', fog: ['#d0f0ff', 80, 320], sunI: 2.7, tint: '#fffaf0' }),
+  pueblo: (o) => o.lit ? CITY_NIGHT_WARM : ({ ...CITY_DAY, skyTop: '#3a86d8', skyBot: '#ffe2b0', fog: ['#f4d8b0', 60, 260], hemiGround: '#a0704a', sunColor: '#ffe6c0', tint: '#fff2e0' }),
+  rascacielos: (o) => o.lit ? { ...CITY_NIGHT, skyBot: '#1a3a6a' } : { ...CITY_DAY, skyTop: '#2a78d8', skyBot: '#e0f0ff', fog: ['#dceaf8', 70, 300] },
+  europea: (o) => o.lit ? CITY_NIGHT_WARM : ({ ...CITY_DAY, skyTop: '#5a96d0', skyBot: '#f2e8de', fog: ['#efe4da', 50, 220], sunColor: '#fff2e0', tint: '#fff8f0' }),
+};
+const CITY_DAY = { skyTop: '#3a8ae8', skyBot: '#d8eeff', fog: ['#d8eeff', 60, 260], hemiSky: '#d0e6ff', hemiGround: '#7a6a50', hemiI: 1.2, sunI: 2.4, sunDir: [-.5, 1, .7], exposure: 1.12, tint: '#ffffff' };
+const CITY_NIGHT_WARM = { skyTop: '#0c1028', skyBot: '#3a2a4a', fog: ['#2a2238', 40, 200], hemiSky: '#ffc890', hemiGround: '#2a1a20', hemiI: .8, sunI: .6, sunColor: '#a0b4ff', sunDir: [-.4, 1, .6], exposure: 1.2, tint: '#fff0e0' };
+const CITY_NIGHT = { skyTop: '#060a1c', skyBot: '#1a2448', fog: ['#141c38', 40, 200], hemiSky: '#6a80c0', hemiGround: '#1a1420', hemiI: .7, sunI: .5, sunColor: '#a0b4ff', sunDir: [-.4, 1, .6], exposure: 1.2, tint: '#e8eeff' };
+
+function streetBase(G, o, gnd, road, roadKind, walk, walkKind, dashes = '#f4efe0', roadW = 8) {
+  const g = L.pmesh(new THREE.PlaneGeometry(600, 600), L.paint(gnd, 'grain', { scale: .3 }), false); g.rotation.x = -Math.PI / 2; G.add(g);
+  const r = L.pmesh(new THREE.PlaneGeometry(400, roadW), L.paint(road, roadKind, { scale: .5, rough: o.wet ? .15 : .7, metal: o.wet ? .3 : 0 }), false); r.rotation.x = -Math.PI / 2; r.position.y = .02; G.add(r);
+  if (dashes) for (let x = -200; x < 200; x += 5) { const d = L.pbox(2.2, .03, .25, dashes, 'grain'); d.position.set(x, .04, 0); G.add(d); }
+  if (walk) for (const z of [-5.8, 5.8]) { const s = L.rbox(400, .25, 3.4, .08, walk, walkKind, { scale: .5 }); s.position.set(0, .12, z); G.add(s); }
+}
+// a row of buildings along X; make(x, side) returns { g, w } and is placed at the back (z<-7) or far front (z>26)
+function rowOf(G, make, gap = [.6, 2.5], span = 120, sides = [-1, 1]) {
+  const blds = [];
+  for (const side of sides) for (let x = -span; x < span;) {
+    const { g, w, d } = make(x, side); g.position.set(x + w / 2, 0, side < 0 ? -7.6 - d / 2 : 26 + d / 2); if (side > 0) g.rotation.y = Math.PI;
+    G.add(g); blds.push({ b: g, x: x + w / 2, side }); x += w + E.rr(gap[0], gap[1]);
+  }
+  return blds;
+}
+const pickC = (pal) => pal[Math.floor(E.rnd() * pal.length)];
+function glow(color, i = 2) { return new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: i, roughness: .5 }); }
+function windowGrid(g, w, h, d, rows, cols, col, o = {}) {
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const lit = o.lit && E.rnd() < .65; const ww = o.ww ?? .7, wh = o.wh ?? 1.0;
+    const m = L.pbox(ww, wh, .06, lit ? '#ffd98a' : col, 'grain', lit ? { emissive: 0xffb040, ei: 1.3 } : {});
+    m.position.set(-w / 2 + (c + .5) * w / cols, (o.y0 ?? 1.6) + r * (o.dy ?? 2.6), d / 2 + .03); g.add(m);
+  }
+}
+function lantern(lit) {
+  const l = new THREE.Group(); const arm = L.pbox(.06, .06, .5, '#1e1e24', 'metal'); arm.position.set(0, 3.2, .25); l.add(arm);
+  const box = L.rbox(.3, .42, .3, .05, '#1e1e24', 'metal'); box.position.set(0, 3.0, .5); l.add(box);
+  const bulb = new THREE.Mesh(new THREE.SphereGeometry(.12, 10, 8), new THREE.MeshBasicMaterial({ color: lit ? '#ffcf70' : '#f4ead0', toneMapped: false })); bulb.position.set(0, 3.0, .5); l.add(bulb);
+  return l;
+}
+function pine(s = 1, snow = false) {
+  const g = new THREE.Group(); const tr = L.pmesh(new THREE.CylinderGeometry(.12 * s, .16 * s, 1 * s, 8), L.paint('#5a3c26', 'wood')); tr.position.y = .5 * s; g.add(tr);
+  for (let i = 0; i < 3; i++) {
+    const c = L.pmesh(new THREE.ConeGeometry((1.3 - i * .32) * s, 1.5 * s, 12), L.paint(E.shade('#2f6a44', i * .03), 'grain')); c.position.y = (1.3 + i * .85) * s; g.add(c);
+    if (snow) { const sc = L.pmesh(new THREE.ConeGeometry((.75 - i * .18) * s, .7 * s, 12), L.paint('#f6faff', 'plaster')); sc.position.y = (1.3 + i * .85 + .45) * s; g.add(sc); }
+  }
+  return g;
+}
+function cactus(s = 1, seed = 1) {
+  const g = new THREE.Group(); E.srand(seed * 11 + 7); const m = L.paint('#4a9a5a', 'grain', { scale: 1.5 });
+  const b = L.pmesh(new THREE.CapsuleGeometry(.35 * s, 2.4 * s, 6, 12), m); b.position.y = 1.5 * s; g.add(b);
+  for (const sd of [-1, 1]) {
+    const h = E.rr(1.1, 1.8) * s; const a = L.pmesh(new THREE.CapsuleGeometry(.22 * s, .5 * s, 6, 10), m); a.rotation.z = Math.PI / 2; a.position.set(sd * .55 * s, h, 0); g.add(a);
+    const u = L.pmesh(new THREE.CapsuleGeometry(.22 * s, .8 * s, 6, 10), m); u.position.set(sd * .85 * s, h + .5 * s, 0); g.add(u);
+  }
+  return g;
+}
+function neonSign(text, col, wm = 2.4) {
+  const b = board(512, 160, wm, (g, w, h) => {
+    g.fillStyle = 'rgba(10,6,20,.92)'; g.beginPath(); g.roundRect(4, 4, w - 8, h - 8, 26); g.fill();
+    g.strokeStyle = col; g.lineWidth = 10; g.shadowColor = col; g.shadowBlur = 24; g.beginPath(); g.roundRect(14, 14, w - 28, h - 28, 20); g.stroke();
+    g.font = '900 92px Montserrat, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fff'; g.shadowBlur = 30; g.fillText(text, w / 2, h / 2 + 4);
+  }, { glow: true });
+  return b;
+}
+
+const CITY_BUILDERS = {
+  // Latin-American colonial old town: cobbles, two-storey bright houses wall to wall, balconies, bougainvillea, a church
+  colonial(o) {
+    const G = new THREE.Group(); E.srand(o.seed ?? 4);
+    streetBase(G, o, o.ground ?? '#c9a880', '#9a8a78', 'stone', '#d8c8b0', 'stone', null, 7);
+    const PAL = o.pal ?? ['#ffcf3f', '#3f9fe0', '#ff7a5a', '#5ac08a', '#ff9ad0', '#f4f0e4', '#ffa040', '#8a7ae0'];
+    const blds = rowOf(G, (x, side) => {
+      const w = E.rr(4.5, 7), d = 6, h = E.rr(6.2, 7.6), col = pickC(PAL); const g = new THREE.Group();
+      const b = L.rbox(w, h, d, .1, col, 'plaster', { scale: .5 }); b.position.y = h / 2; g.add(b);
+      const cor = L.pbox(w + .1, .35, d + .4, E.shade(col, .18), 'plaster'); cor.position.y = h; g.add(cor);
+      const tile = L.pbox(w + .1, .25, .9, '#b85a36', 'stone', { scale: .3 }); tile.position.set(0, h + .25, d / 2 + .1); tile.rotation.x = .35; g.add(tile);
+      const n = Math.max(1, Math.round(w / 2.4));
+      for (let i = 0; i < n; i++) {
+        const cx = -w / 2 + (i + .5) * w / n;
+        const dr = L.rbox(1.05, 2.3, .1, .3, i % 2 ? '#7a4a2a' : '#2f6a5a', 'wood'); dr.position.set(cx, 1.15, d / 2 + .04); g.add(dr);
+        const win = L.rbox(1.0, 1.6, .1, .3, o.lit ? '#ffd27a' : '#5a3a26', 'wood', o.lit ? { emissive: 0xffa030, ei: 1.2 } : {}); win.position.set(cx, h - 2.2, d / 2 + .04); g.add(win);
+        const bal = L.pbox(1.6, .15, .8, '#6a4228', 'wood'); bal.position.set(cx, h - 3.05, d / 2 + .4); g.add(bal);
+        for (let k = 0; k < 6; k++) { const rail = L.pbox(.06, .8, .06, '#4a2e1c', 'wood'); rail.position.set(cx - .7 + k * .28, h - 2.62, d / 2 + .76); g.add(rail); }
+        const top = L.pbox(1.6, .08, .08, '#4a2e1c', 'wood'); top.position.set(cx, h - 2.22, d / 2 + .78); g.add(top);
+        if (E.rnd() < .45) { for (let k = 0; k < 5; k++) { const fl = L.pmesh(new THREE.IcosahedronGeometry(E.rr(.25, .4), 1), L.paint(E.rnd() < .5 ? '#e83a9a' : '#ff5ab8', 'grain')); fl.position.set(cx + E.rr(-.8, .8), h - 3.2 - E.rr(0, .9), d / 2 + .7); g.add(fl); } }
+      }
+      return { g, w, d };
+    }, [0, .05]);
+    // church at the end of the street
+    const ch = new THREE.Group(); ch.position.set(o.churchX ?? 34, 0, -22); G.add(ch);
+    const nave = L.rbox(12, 11, 10, .2, '#f4ecd8', 'plaster'); nave.position.y = 5.5; ch.add(nave);
+    for (const sx of [-4.2, 4.2]) {
+      const t = L.rbox(3.2, 18, 3.2, .1, '#f4ecd8', 'plaster'); t.position.set(sx, 9, 3.6); ch.add(t);
+      const dome = L.pmesh(new THREE.SphereGeometry(1.7, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), L.paint('#d8603a', 'stone', { scale: .4 })); dome.position.set(sx, 18, 3.6); ch.add(dome);
+      const bell = L.rbox(1.4, 2, .2, .6, '#3a2a20', 'grain'); bell.position.set(sx, 15, 5.25); ch.add(bell);
+    }
+    const portal = L.rbox(3, 5, .2, 1.2, '#6a3e22', 'wood'); portal.position.set(0, 2.5, 5.05); ch.add(portal);
+    const lamps = []; for (let x = -110; x < 110; x += 8) { const l = lantern(o.lit); l.position.set(x, 0, -7.6); G.add(l); lamps.push(l); }
+    return { G, towers: blds.map(b => b.b), lamps, blds, church: ch, env: CITY_ENV.colonial(o) };
+  },
+  // night city with neon signs and a wet, shiny road (always lit)
+  neon(o) {
+    const G = new THREE.Group(); E.srand(o.seed ?? 4); o = { ...o, lit: true, wet: o.wet ?? true };
+    streetBase(G, o, '#1a1824', '#22222c', 'gravel', '#3a3646', 'tiles', '#ff3ab8');
+    const PAL = ['#2a2440', '#1e2a40', '#34283c', '#202034', '#2c1e2e'];
+    const SIGNS = o.signs ?? ['RAMEN', 'HOTEL', '24H', 'BAR', 'KARAOKE', 'CAFÉ', 'GAMES', 'SUSHI', 'TAXI', 'CLUB'];
+    const NEON = ['#ff2ad0', '#2af0ff', '#ffe23a', '#7a5aff', '#3aff8a', '#ff5a3a'];
+    let si = Math.floor(E.rnd() * SIGNS.length);
+    const blds = rowOf(G, (x, side) => {
+      const w = E.rr(6, 9), d = E.rr(6, 9), h = side < 0 ? E.rr(10, o.tall ?? 34) : E.rr(8, 20);
+      const t = tower(w, h, d, pickC(PAL), { lit: true, seed: Math.floor(E.rnd() * 99) });
+      for (let k = 0; k < 2; k++) {
+        const col = pickC(NEON); const vertical = E.rnd() < .4;
+        const s = neonSign(SIGNS[si++ % SIGNS.length], col, vertical ? 4.2 : E.rr(3.4, 4.6)); if (vertical) s.rotation.z = Math.PI / 2;
+        s.position.set(E.rr(-w / 2 + 2, w / 2 - 2), k ? E.rr(7, Math.min(h - 2.5, 12)) : E.rr(3.6, 5), d / 2 + .12); t.add(s);
+      }
+      const strip = new THREE.Mesh(new THREE.BoxGeometry(w, .12, .12), glow(pickC(NEON), 3)); strip.position.set(0, 2.9, d / 2 + .1); t.add(strip);
+      return { g: t, w, d };
+    });
+    const lamps = []; for (let x = -110; x < 110; x += 9) { const l = new THREE.Group(); const p = L.pmesh(new THREE.CylinderGeometry(.06, .08, 4, 8), L.paint('#14141c', 'metal')); p.position.y = 2; l.add(p); const b = new THREE.Mesh(new THREE.SphereGeometry(.22, 12, 8), new THREE.MeshBasicMaterial({ color: '#b8f4ff', toneMapped: false })); b.position.y = 4.05; l.add(b); l.position.set(x, 0, -4.6); G.add(l); lamps.push(l); }
+    for (let i = 0; i < 12; i++) { const c = new THREE.PointLight(pickC(NEON), 6, 14, 1.6); c.position.set(-60 + i * 11, 4, -7); G.add(c); }
+    return { G, towers: blds.map(b => b.b), lamps, blds, env: CITY_ENV.neon(o) };
+  },
+  // snowy mountain town: white ground, gabled houses with snowy roofs, pines
+  nieve(o) {
+    const G = new THREE.Group(); E.srand(o.seed ?? 4);
+    streetBase(G, o, '#f4f8fc', '#8a929e', 'gravel', '#e8eef6', 'plaster', null);
+    for (const z of [-4.2, 4.2]) { const bank = L.pmesh(new THREE.CapsuleGeometry(.45, 380, 4, 10).rotateZ(Math.PI / 2), L.paint('#ffffff', 'plaster', { rough: 1 })); bank.scale.z = .7; bank.position.set(0, .2, z); G.add(bank); }
+    const PAL = o.pal ?? ['#c8503a', '#3a6aa8', '#e8c890', '#5a8a5a', '#a8603a', '#f0e8d8'];
+    const blds = rowOf(G, (x, side) => {
+      const w = E.rr(5, 7.5), d = 5.5; const g = house(w, d, pickC(PAL), '#f6faff', 0, { h: E.rr(3.2, 4.4), lit: o.lit ?? true });
+      g.scale.setScalar(1.25); const ch = L.pbox(.6, 1.6, .6, '#6a4a3a', 'stone', { scale: .5 }); ch.position.set(w * .25, 4.6, -.6); g.add(ch);
+      return { g, w: w * 1.25, d: d * 1.25 };
+    }, [1.5, 4]);
+    for (let x = -110; x < 110; x += 6) { const p = pine(E.rr(.9, 1.4), true); p.position.set(x + E.rr(-1, 1), 0, -15 - E.rr(0, 4)); G.add(p); }
+    const mts = []; for (let i = 0; i < 7; i++) { const m = L.pmesh(new THREE.ConeGeometry(E.rr(25, 40), E.rr(35, 55), 7), L.paint('#dfe8f2', 'rockStrata', { scale: .2 })); m.position.set(-150 + i * 50, 15, -120 - E.rr(0, 30)); G.add(m); mts.push(m); }
+    const lamps = []; for (let x = -110; x < 110; x += 9) { const l = lantern(true); l.position.set(x, 0, -7.4); G.add(l); lamps.push(l); }
+    return { G, towers: blds.map(b => b.b), lamps, blds, env: CITY_ENV.nieve(o) };
+  },
+  // seaside promenade: the back side opens onto sand, palms and the sea; low white/pastel houses in front
+  playa(o) {
+    const G = new THREE.Group(); E.srand(o.seed ?? 4);
+    streetBase(G, o, '#f0dcaa', '#5a5e66', 'gravel', '#f4ece0', 'tiles', '#ffffff');
+    const sand = L.pmesh(new THREE.PlaneGeometry(400, 40), L.paint('#f2dca0', 'sand', { scale: .4 }), false); sand.rotation.x = -Math.PI / 2; sand.position.set(0, .03, -27); G.add(sand);
+    const water = sea(600, o.sea ?? '#1fa8d8'); water.position.set(0, -.15, -340); G.add(water);
+    const palms = []; for (let x = -110; x < 110; x += 7) { const p = palm(E.rr(.9, 1.3), x + 200); p.position.set(x + E.rr(-1, 1), 0, -8.5 - E.rr(0, 6)); G.add(p); palms.push(p); }
+    for (let x = -100; x < 100; x += 23) { const u = new THREE.Group(); const pole = L.pbox(.08, 2.4, .08, '#f4f4f4', 'wood'); pole.position.y = 1.2; u.add(pole); const top = L.pmesh(new THREE.ConeGeometry(1.6, .6, 10), L.paint(E.rnd() < .5 ? '#ff5a5a' : '#ffd23a', 'grain')); top.position.y = 2.5; u.add(top); u.position.set(x, 0, -20); G.add(u); }
+    const PAL = o.pal ?? ['#ffffff', '#f4f0e6', '#8fd8e8', '#ffd0a0', '#f8b0b0', '#c0e8c0'];
+    const blds = rowOf(G, (x, side) => {
+      const w = E.rr(6, 9), d = 6, h = E.rr(4, 9), col = pickC(PAL); const g = new THREE.Group();
+      const b = L.rbox(w, h, d, .2, col, 'plaster', { scale: .5 }); b.position.y = h / 2; g.add(b);
+      windowGrid(g, w, h, d, Math.floor((h - 1) / 2.6), Math.max(2, Math.round(w / 2.2)), '#2a7fc4', { lit: o.lit, ww: .9, wh: 1.1 });
+      const aw = L.pbox(w * .7, .1, 1.2, E.rnd() < .5 ? '#2a8ad8' : '#ff7a5a', 'grain'); aw.position.set(0, 2.7, d / 2 + .6); aw.rotation.x = .25; g.add(aw);
+      return { g, w, d };
+    }, [1, 3], 120, [1]);
+    const lamps = palms;
+    return { G, towers: blds.map(b => b.b), lamps, blds, sea: water, palms, env: CITY_ENV.playa(o) };
+  },
+  // desert town: dirt road, adobe houses with rounded edges, cacti, a water tower and red mesas
+  pueblo(o) {
+    const G = new THREE.Group(); E.srand(o.seed ?? 4);
+    streetBase(G, o, '#e0b882', '#c89a6a', 'sand', '#d8b088', 'sand', null);
+    const PAL = o.pal ?? ['#e8a878', '#d88a5a', '#f0cfa0', '#c8704a', '#f4e0c0', '#6ab0c0'];
+    const blds = rowOf(G, (x, side) => {
+      const w = E.rr(4.5, 7), d = 5.5, h = E.rr(3, 4.6), col = pickC(PAL); const g = new THREE.Group();
+      const b = L.rbox(w, h, d, .45, col, 'plaster', { scale: .4 }); b.position.y = h / 2; g.add(b);
+      for (let k = 0; k < Math.round(w / 1.2); k++) { const v = L.pmesh(new THREE.CylinderGeometry(.1, .1, .8, 8).rotateX(Math.PI / 2), L.paint('#7a5232', 'wood')); v.position.set(-w / 2 + .5 + k * 1.2, h - .5, d / 2 + .3); g.add(v); }
+      const dr = L.rbox(1.1, 2.1, .1, .45, E.rnd() < .5 ? '#3a7ab0' : '#7a4a2a', 'wood'); dr.position.set(-w * .2, 1.05, d / 2 + .04); g.add(dr);
+      const wi = L.rbox(.9, .9, .1, .3, o.lit ? '#ffd27a' : '#3a2a20', 'grain', o.lit ? { emissive: 0xffa030, ei: 1.2 } : {}); wi.position.set(w * .22, 1.9, d / 2 + .04); g.add(wi);
+      return { g, w, d };
+    }, [1.5, 4.5]);
+    for (let x = -110; x < 110; x += 9) { const c = cactus(E.rr(.8, 1.2), x); c.position.set(x + E.rr(-2, 2), 0, -18 - E.rr(0, 6)); G.add(c); }
+    const wt = new THREE.Group(); wt.position.set(o.towerX ?? -26, 0, -24); G.add(wt);
+    for (const sx of [-1.4, 1.4]) for (const sz of [-1.4, 1.4]) { const lg = L.pbox(.2, 9, .2, '#7a5a3a', 'wood'); lg.position.set(sx, 4.5, sz); wt.add(lg); }
+    const tank = L.pmesh(new THREE.CylinderGeometry(2.2, 2.2, 3, 16), L.paint('#b8b0a0', 'metal')); tank.position.y = 10.5; wt.add(tank);
+    for (let i = 0; i < 6; i++) { const m = L.rbox(E.rr(30, 60), E.rr(14, 26), 20, 3, '#c8603a', 'rockStrata', { scale: .15 }); m.position.set(-150 + i * 55, 6, -130 - E.rr(0, 30)); G.add(m); }
+    return { G, towers: blds.map(b => b.b), lamps: [], blds, waterTower: wt, env: CITY_ENV.pueblo(o) };
+  },
+  // financial district: very tall glass towers, wide avenue
+  rascacielos(o) {
+    const G = new THREE.Group(); E.srand(o.seed ?? 4);
+    streetBase(G, o, '#8a929a', '#3e4250', 'gravel', '#c8ccd4', 'tiles');
+    const PAL = o.pal ?? (o.lit ? ['#2a4a7a', '#2a5a7a', '#24406a', '#3a5a8a'] : ['#8ac4ee', '#a6d8ee', '#7cb0dc', '#bcdcf4', '#94bcd8', '#9ad4e0']);
+    const blds = rowOf(G, (x, side) => {
+      const w = E.rr(8, 13), d = E.rr(8, 12), h = side < 0 ? E.rr(30, o.tall ?? 90) : E.rr(20, 45), col = pickC(PAL);
+      const g = new THREE.Group();
+      const glass = L.pmesh(new THREE.BoxGeometry(w, h, d), L.paint(col, 'metal', { metal: .2, rough: .25, scale: .15, emissive: o.lit ? 0x203050 : 0, ei: .6 })); glass.position.y = h / 2; g.add(glass);
+      for (let y = 3.2; y < h; y += 3.2) { const band = L.pbox(w + .08, .22, d + .08, E.shade(col, -.25), 'metal'); band.position.y = y; g.add(band); }
+      for (let k = -1; k <= 1; k++) { const fin = L.pbox(.25, h, .25, E.shade(col, .2), 'metal'); fin.position.set(k * w / 3, h / 2, d / 2 + .1); g.add(fin); }
+      if (o.lit) windowGrid(g, w, h, d, Math.floor(h / 3.2) - 1, 4, '#203040', { lit: true, ww: 1.6, wh: 1.8, y0: 1.6, dy: 3.2 });
+      if (E.rnd() < .4) { const sp = L.pmesh(new THREE.ConeGeometry(.3, 8, 6), L.paint('#d8dce4', 'metal')); sp.position.y = h + 4; g.add(sp); }
+      return { g, w, d };
+    }, [.8, 2]);
+    const lamps = []; for (let x = -110; x < 110; x += 9) { const l = new THREE.Group(); const p = L.pmesh(new THREE.CylinderGeometry(.06, .08, 5, 8), L.paint('#5a606a', 'metal')); p.position.y = 2.5; l.add(p); const h2 = L.pbox(1.4, .12, .3, '#5a606a', 'metal'); h2.position.set(.6, 5, 0); l.add(h2); const b = new THREE.Mesh(new THREE.BoxGeometry(.8, .06, .2), new THREE.MeshBasicMaterial({ color: '#f4f8ff', toneMapped: false })); b.position.set(.9, 4.92, 0); l.add(b); l.position.set(x, 0, -4.6); G.add(l); lamps.push(l); }
+    return { G, towers: blds.map(b => b.b), lamps, blds, env: CITY_ENV.rascacielos(o) };
+  },
+  // old European quarter: narrow cobbled lane, tall stone and plaster houses with steep slate roofs, café awnings
+  europea(o) {
+    const G = new THREE.Group(); E.srand(o.seed ?? 4);
+    streetBase(G, o, '#a8a098', '#8a8478', 'stone', '#c8beb0', 'stone', null, 7);
+    const PAL = o.pal ?? ['#e8dcc4', '#d8b890', '#c8d0d8', '#e8c8b8', '#b8c8b0', '#f0e4d0'];
+    const blds = rowOf(G, (x, side) => {
+      const w = E.rr(5, 7.5), d = 7, h = E.rr(10, 15), col = pickC(PAL); const g = new THREE.Group();
+      const b = L.pbox(w, h, d, col, 'plaster', { scale: .4 }); b.position.y = h / 2; g.add(b);
+      const base = L.pbox(w + .05, 3, d + .05, '#8a8278', 'stone', { scale: .6 }); base.position.y = 1.5; g.add(base);
+      const rf = L.pmesh(new THREE.CylinderGeometry(d * .58, d * .58, w, 3, 1), L.paint('#4a5260', 'stone', { scale: .25 })); rf.rotation.z = Math.PI / 2; rf.rotation.x = Math.PI / 2; rf.scale.set(1, 1, .9); rf.position.y = h + d * .25; g.add(rf);
+      windowGrid(g, w, h, d, Math.floor((h - 4) / 2.8), Math.max(2, Math.round(w / 2)), '#3a4a5a', { lit: o.lit, ww: .8, wh: 1.5, y0: 4.6, dy: 2.8 });
+      if (E.rnd() < .5) { const aw = L.pbox(w * .8, .1, 1.6, E.rnd() < .5 ? '#a8302a' : '#2a5a3a', 'grain'); aw.position.set(0, 2.9, d / 2 + .8); aw.rotation.x = .3; g.add(aw); }
+      return { g, w, d };
+    }, [0, .05]);
+    const lamps = []; for (let x = -110; x < 110; x += 8) { const l = lantern(o.lit); l.position.set(x, 0, -7.6); G.add(l); lamps.push(l); }
+    return { G, towers: blds.map(b => b.b), lamps, blds, env: CITY_ENV.europea(o) };
+  },
+};
 
 // ---------- interior: a room (back wall z=-3, floor y=0, door on the right wall) ----------
 export function room(o = {}) {

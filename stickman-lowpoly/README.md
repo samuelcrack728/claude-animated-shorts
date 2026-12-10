@@ -16,6 +16,7 @@ with word-synced subtitles, a synthesized music bed and SFX. Rendered headless w
 | Registro de firmas (institucional, sobrio) | `web/firmas3.js` | edge-tts `es-CO-SalomeNeural` (`src/tts.py firmas_serio`), música `calm` |
 | Guía del formulario de recolección de apoyos (institucional, papel) | `web/formulario.js` (fuente a mano: `web/fonts/ArchitectsDaughter`, OFL) | edge-tts `es-ES-AlvaroNeural` (`src/tts.py formulario`), música `calm` |
 | Demo estilo cartoon 3D | `web/demo_estilo.js` | sin voz (tiempos de palabra sintéticos) |
+| Muestrario de ciudades (8 tipos de `TK.city`) | `web/ciudades.js` | sin voz |
 | El hombre que despertó después de 19 años (cartoon 3D) | `web/despertar.js` + `web/toonkit.js` | edge-tts `es-MX-JorgeNeural` (`src/tts.py despertar`) |
 | El mensaje que recibió toda la humanidad (cartoon 3D) | `web/mensaje.js` + `web/toonkit.js` | edge-tts `es-MX-JorgeNeural` (`src/tts.py mensaje`) |
 | La isla que rechaza al mundo (cartoon 3D) | `web/isla.js` + `web/toonkit.js` | edge-tts `es-MX-JorgeNeural` (`src/tts.py isla`) |
@@ -60,6 +61,27 @@ with word-synced subtitles, a synthesized music bed and SFX. Rendered headless w
 | ¿Qué pasaría si la gravedad desapareciera 5 segundos? (cartoon 3D, curiosidades, 60 fps) | `web/gravedad5.js` + `web/histkit.js` (cuenta de segundos, regla 40 cm) | narrador Jorge (`src/tts.py gravedad5`) |
 
 Audio files are not committed: put the voice MP3s in `audio/` before rebuilding.
+
+## Ciudades distintas en cada video (regla desde 2026-12-10)
+
+No todos los videos pasan en la misma ciudad. Hasta ahora 16 videos usaban la misma calle `TK.city()` (torres pastel,
+acera de damero). Desde ahora cada video nuevo elige un tipo con `TK.city({ kind, seed, lit })` según la historia, y
+**dos videos seguidos (o del mismo lote) nunca repiten el mismo tipo**. Muestrario sin voz: `web/ciudades.js`.
+
+| `kind` | Qué es | Bueno para |
+|---|---|---|
+| `moderna` | la calle de siempre (torres pastel); es el valor por defecto, para no cambiar los videos viejos | evitarla en videos nuevos salvo que haga falta |
+| `colonial` | centro histórico latino: casas de colores pared con pared, balcones de madera, buganvillas, iglesia, adoquín | historias de barrio, familia, pueblo latino |
+| `neon` | noche con letreros de neón y calle mojada (siempre de noche; `signs` cambia los letreros) | misterio, ciudad grande, giros nocturnos |
+| `nieve` | pueblo de montaña nevado: casas de techo a dos aguas, pinos, montañas | frío, Navidad, aislamiento |
+| `playa` | malecón: atrás arena, sombrillas, palmeras y mar (`sea.userData.wave(t)` lo anima); casas bajas al frente | vacaciones, costa, calor |
+| `pueblo` | pueblo del desierto: adobe, vigas, cactus, tanque de agua, mesetas rojas | historias de pueblo, viejo oeste, calor |
+| `rascacielos` | distrito financiero de vidrio, avenida ancha | oficina, dinero, poder |
+| `europea` | barrio viejo europeo: fachadas altas, tejados de pizarra, toldos de café | viajes, historia, Europa |
+
+Todas mantienen el mismo trazado (calle en z=0, aceras en z=±5.8, fila del fondo desde z≈-7.6), así que los planos
+existentes funcionan con cualquier tipo. `lit: true` da la versión de noche (ventanas encendidas). Cada una devuelve
+`env`, un preset de cielo/luz sugerido (mismos campos que los `ENV` de los videos), p. ej. `ENV.calle = CT.env`.
 
 ## Estilo por defecto desde 2026-11-29: cartoon 3D
 Todos los videos nuevos usan este estilo (los anteriores siguen en low poly). Demo: `web/demo_estilo.js`.
