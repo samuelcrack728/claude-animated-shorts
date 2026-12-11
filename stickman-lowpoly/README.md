@@ -66,6 +66,11 @@ with word-synced subtitles, a synthesized music bed and SFX. Rendered headless w
 | ¿Qué pasaría si existiera otro tú en el universo? (guion del usuario, cartoon 3D, curiosidades, 60 fps) | `web/otro.js` + `web/cosmos.js` (cuarto con galaxia en la ventana, pizarra que se escribe sola, bolitas, pasillo de planetas, fila de ceros, fila infinita de versiones, dos islas en el vacío) | narrador Jorge (`src/tts.py otro`) |
 | ¿Qué pasaría si viajaras hasta el borde del universo? (guion del usuario, cartoon 3D, curiosidades, 60 fps) | `web/borde.js` + `web/cosmos.js` (cabina con ventana redonda, nave, Luna, Sol, Andrómeda, camino que se estira, galaxias que huyen, burbuja de luz, universos-burbuja) | narrador Jorge (`src/tts.py borde`) |
 
+| **Historias del usuario (2026-12-11)** | | |
+| Cantaba cada mañana para alguien que ya no existía (cartoon 3D, bosque, 60 fps) | `web/pajaro.js` + `web/natkit.js` (pájaro cantor 2D, rama, bosque, cabaña de troncos, barra de dúo él/ella, grabadora del abuelo) | narrador Jorge (`src/tts.py pajaro`) |
+| Encontró dos «gomitas» en el campo… y casi se las come (cartoon 3D, finca, 60 fps) | `web/gomitas.js` + `web/natkit.js` (finca, cerca, granero, charco → laguna, huevos de rana, frasco 2D, renacuajos, ranitas) | narrador Jorge (`src/tts.py gomitas`) |
+| Ganó la carrera yendo más lento que todos (cartoon 3D, ciudad colonial + pista, 60 fps) | `web/carrito.js` + `web/natkit.js` (carritos de balineras, pista con curva, arena de obra, atajo de hierba, pancartas SALIDA/META) | narrador Jorge (`src/tts.py carrito`) |
+
 Audio files are not committed: put the voice MP3s in `audio/` before rebuilding.
 
 ## Ciudades distintas en cada video (regla desde 2026-12-10)

@@ -94,7 +94,29 @@ def shatter():
     for k in range(9):
         f = rng.uniform(2500, 6000); tt = t_(.3); s = np.sin(2 * np.pi * f * tt) * np.exp(-tt * 18) * .18; i = int(rng.uniform(0, .35) * SR); out[i:i + len(s)] += s
     return out
-SFX = dict(tock=tock, ticks=ticks, shatter=shatter, rain=rain, thunder=thunder, crickets=crickets, ring=ring, cart=cartroll, crunch=crunch, cash=cash, whoosh=whoosh, whoosh_dn=lambda: whoosh(.6, False), boom=boom, thud=thud, screech=screech, rumble=rumble, ding=ding, glitch=glitch, riser=riser, pop=pop, siren=siren, chime=chime, wave=wave_sfx, tick=tick, hum=hum, click=camera_click)
+def birdsong(d=1.6, hi=1.0):  # a little songbird phrase: fast chirp sweeps
+    out = np.zeros(int(d * SR)); k = 0; t0 = 0.0
+    while t0 < d - .15:
+        n = .07 + .05 * (k % 3); tt = t_(n); f0 = (2600 + 900 * ((k * 7) % 5) / 4) * hi; f1 = f0 * (1.35 if k % 2 else .7)
+        ph = 2 * np.pi * np.cumsum(np.linspace(f0, f1, len(tt))) / SR; s = np.sin(ph) * np.sin(np.pi * tt / n) ** 2 * .35
+        i = int(t0 * SR); out[i:i + len(s)] += s[:len(out) - i]; t0 += n + (.03 if k % 4 else .12); k += 1
+    return out
+def birdsong_her(): return birdsong(1.6, 1.18)
+def whistle(d=1.6):  # human whistle melody: pure tone with vibrato
+    notes = [1568, 1760, 1976, 1760, 2093, 1976]; out = np.zeros(int(d * SR)); n = d / len(notes)
+    for k, f in enumerate(notes):
+        tt = t_(n); s = np.sin(2 * np.pi * f * tt + 3 * np.sin(2 * np.pi * 6 * tt)) * np.sin(np.pi * tt / n) ** .5 * .3
+        i = int(k * n * SR); out[i:i + len(s)] += s[:len(out) - i]
+    return out + lp_fast(noise(d), 4000) * .015
+def croak(d=.45):
+    tt = t_(d); return (np.sign(np.sin(2 * np.pi * 95 * tt)) * .5 + np.sin(2 * np.pi * 190 * tt) * .3) * (np.sin(2 * np.pi * 28 * tt) > 0) * env(len(tt), .02, .15) * .35
+def boing(d=.5):
+    tt = t_(d); f = 220 + 500 * np.exp(-tt * 6) * (1 + .3 * np.sin(2 * np.pi * 14 * tt)); return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt * 5) * .5
+def splash(d=.8):
+    tt = t_(d); return hp_fast(noise(d), 900) * np.exp(-tt * 7) * .7
+def skid(d=1.1):
+    tt = t_(d); return (lp_fast(noise(d), 2500) * .6 + np.sin(2 * np.pi * (900 + 120 * np.sin(2 * np.pi * 7 * tt)) * tt) * .25) * env(len(tt), .02, .3)
+SFX = dict(tock=tock, ticks=ticks, shatter=shatter, rain=rain, thunder=thunder, crickets=crickets, ring=ring, cart=cartroll, crunch=crunch, cash=cash, whoosh=whoosh, whoosh_dn=lambda: whoosh(.6, False), boom=boom, thud=thud, screech=screech, rumble=rumble, ding=ding, glitch=glitch, riser=riser, pop=pop, siren=siren, chime=chime, wave=wave_sfx, tick=tick, hum=hum, click=camera_click, bird=birdsong, birdher=birdsong_her, whistle=whistle, croak=croak, boing=boing, splash=splash, skid=skid)
 
 # ---------- MUSIC ----------
 NOTE = lambda m: 440 * 2 ** ((m - 69) / 12)
@@ -570,6 +592,25 @@ WORD_SFX['borde'] = dict(bpm=108, mood='tense', chords=[(50, 'm'), (46, 'M'), (5
    (5, 'Andrómeda', 0, 'chime', .9), (5, 'te', 0, 'tick', .8), (5, 'años', 0, 'boom', .7), (6, 'problema', 0, 'thud', 1), (7, 'estirando', 0, 'whoosh', .8),
    (8, 'lejanas', 0, 'whoosh', .8), (8, 'rápido', 0, 'pop', .7), (9, 'pared', 0, 'thud', .9), (10, 'luz', 0, 'chime', .8), (11, 'más', 0, 'chime', .9), (11, 'más', 0, 'whoosh', .6),
    (12, None, 0, 'boom', .6), (13, None, 0, 'pop', .8), (14, 'otros', 0, 'chime', .8), (14, 'pregunta', 0, 'glitch', .5), (15, 'afuera', 0, 'whoosh_dn', .8), (16, None, 0, 'pop', .8), (17, 'comentarios', 0, 'ding', .8)], off=[])
+WORD_SFX['pajaro'] = dict(bpm=80, mood='calm', chords=[(55, 'M'), (52, 'm'), (48, 'M'), (50, 'M')], intro=[(0.0, 'bird', .9), (0.02, 'whoosh', .3)], ev=[
+   (0, 'mañana', 0, 'bird', .8), (1, 'contestó', 0, 'birdher', .9), (1, 'contestó', 0, 'hum', .4), (2, 'dúo', 0, 'chime', .6),
+   (3, 'empezaba', 0, 'bird', .9), (3, 'ella', 0, 'birdher', .9), (4, 'último', 0, 'boom', .5), (5, 'cantaba', 0, 'bird', .9), (6, 'silencio', 0, 'hum', .4),
+   (7, 'nunca', 0, 'thud', .5), (8, 'Ernesto', 0, 'pop', .6), (8, 'escuchaba', 0, 'bird', .45), (9, 'decisión', 0, 'thud', .7), (9, 'noche', 0, 'crickets', .5),
+   (10, 'meses', 0, 'whoosh', .5), (10, 'escondidas', 0, 'whistle', .55), (11, 'grabación', 0, 'click', .8), (11, 'hembra', 0, 'birdher', .6),
+   (12, 'amanecer', 0, 'chime', .6), (12, 'cantó', 0, 'bird', 1), (13, 'llegó', 0, 'whistle', .9), (13, 'respuesta', 0, 'chime', .9),
+   (14, 'voló', 0, 'whoosh', .8), (15, 'pareja', 0, 'hum', .4), (16, 'silbando', 0, 'whistle', .8), (17, 'nadie', 0, 'bird', .8), (17, 'nadie', .3, 'whistle', .6), (17, 'contestara', 0, 'chime', .8)], off=[(4, 5, .5), (7, 8, .5), (15, 16, .55)])
+WORD_SFX['gomitas'] = dict(bpm=96, mood='fun', chords=[(55, 'M'), (60, 'M'), (57, 'm'), (53, 'M')], intro=[(0.0, 'pop', .6), (0.02, 'whoosh', .5)], ev=[
+   (0, 'gomitas', 0, 'pop', .8), (0, 'segundo', 0, 'riser', .5), (1, 'NO', 0, 'screech', .5), (1, 'NO', 0, 'thud', .9), (2, 'cerca', 0, 'whoosh', .5),
+   (3, 'puntito', 0, 'tick', .8), (3, 'movía', 0, 'glitch', .5), (4, 'frasco', 0, 'click', .7), (4, 'charco', 0, 'splash', .7), (5, 'días', 0, 'whoosh', .5),
+   (6, 'colitas', 0, 'pop', .9), (7, 'patitas', 0, 'pop', .9), (8, 'saltaron', 0, 'boing', 1), (8, 'frasco', 0, 'boing', .8), (9, 'charco', 0, 'splash', .8), (9, 'año', 0, 'ding', .6),
+   (10, 'más', 0, 'croak', .9), (10, 'más', .3, 'croak', .7), (11, 'Veinte', 0, 'whoosh', .7), (11, 'Veinte', 0, 'boom', .5), (12, 'laguna', 0, 'chime', .7), (12, 'ranas', 0, 'croak', 1), (12, 'ranas', .35, 'croak', .8),
+   (13, 'bióloga', 0, 'ding', .8), (14, 'gomitas', 0, 'pop', .8), (14, 'come', 0, 'croak', .8), (14, 'come', .2, 'chime', .7)], off=[])
+WORD_SFX['carrito'] = dict(bpm=118, mood='fun', chords=[(57, 'm'), (53, 'M'), (55, 'M'), (52, 'm')], intro=[(0.0, 'cart', .6), (0.02, 'whoosh', .5)], ev=[
+   (0, 'rieron', 0, 'pop', .7), (0, 'pista', 0, 'thud', .6), (1, 'curva', 0, 'boom', .6), (1, 'curva', 0, 'skid', .6), (2, 'Mateo', 0, 'pop', .6), (2, 'tablas', 0, 'tock', .9),
+   (3, 'nuevos', 0, 'ding', .7), (3, 'rapidísimos', 0, 'whoosh', .8), (4, 'regla', 0, 'thud', .7), (5, 'meta', 0, 'ding', .7), (6, None, 0, 'boom', .8), (6, None, 0, 'cart', .8), (6, None, .02, 'whoosh', .9),
+   (7, 'último', 0, 'thud', .7), (8, 'giró', 0, 'whoosh', .7), (9, 'hierba', 0, 'cart', .5), (10, 'carcajadas', 0, 'pop', .7), (11, 'nadie', 0, 'chime', .6),
+   (12, 'obra', 0, 'thud', .8), (12, 'arena', 0, 'ding', .6), (13, 'velocidad', 0, 'whoosh', 1), (13, 'velocidad', 0, 'cart', .8), (14, 'patinaron', 0, 'skid', 1), (14, 'uno', 0, 'crunch', .9), (14, 'tras', 0, 'skid', .8), (14, 'otro', 0, 'crunch', .9),
+   (15, 'lento', 0, 'cart', .4), (15, 'cruzó', 0, 'chime', 1), (15, 'cruzó', 0, 'boom', .6), (15, 'solo', 0, 'ding', .9)], off=[])
 def word_cfg(name):
     d = json.load(open(f'src/{name}_words.json')); Wd = d['words']; c = WORD_SFX[name]
     import re
@@ -609,7 +650,7 @@ for name, cfg in VIDEOS.items():
         s = SFX[kind](); i = int(t0 * SR); pan = 0.0 if kind in ('boom', 'thud', 'rumble', 'riser', 'hum') else (-.45 if k % 2 else .45)
         sfxL[i:i + len(s)] += s * lv * np.sqrt((1 - pan) / 2) * 1.414; sfxR[i:i + len(s)] += s * lv * np.sqrt((1 + pan) / 2) * 1.414
     sfxL, sfxR = sfxL[:N], sfxR[:N]
-    DRY = name in ('saturno', 'agua', 'cubo', 'dolor', 'ladron', 'genio', 'sofia', 'propina', 'examen', 'piloto', 'planetas', 'encendedor', 'carro', 'ventana', 'altura', 'abuelo', 'mente', 'bostezo', 'grito', 'billeteras', 'cocinero', 'platos', 'arepas', 'azteca', 'gravedad5', 'congelar', 'acelerar', 'crecer', 'sol8', 'otro', 'borde')  # the user asked for no echo: no delay-based widening, SFX centred
+    DRY = name in ('saturno', 'agua', 'cubo', 'dolor', 'ladron', 'genio', 'sofia', 'propina', 'examen', 'piloto', 'planetas', 'encendedor', 'carro', 'ventana', 'altura', 'abuelo', 'mente', 'bostezo', 'grito', 'billeteras', 'cocinero', 'platos', 'arepas', 'azteca', 'gravedad5', 'congelar', 'acelerar', 'crecer', 'sol8', 'otro', 'borde', 'pajaro', 'gomitas', 'carrito')  # the user asked for no echo: no delay-based widening, SFX centred
     if DRY:
         musL2 = musR2 = mus; sfxL = sfxR = (sfxL + sfxR) * .5
     else:
