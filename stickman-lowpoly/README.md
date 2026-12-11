@@ -65,6 +65,7 @@ with word-synced subtitles, a synthesized music bed and SFX. Rendered headless w
 | Si crecieras un metro cada día (guion del usuario, cartoon 3D, curiosidades, 60 fps) | `web/crecer.js` + `web/ifkit.js` (aro, jirafa, corazón, camión de comida, 70 t, huesos, Torre Eiffel, Everest) | narrador Jorge (`src/tts.py crecer`) |
 | ¿Qué pasaría si existiera otro tú en el universo? (guion del usuario, cartoon 3D, curiosidades, 60 fps) | `web/otro.js` + `web/cosmos.js` (cuarto con galaxia en la ventana, pizarra que se escribe sola, bolitas, pasillo de planetas, fila de ceros, fila infinita de versiones, dos islas en el vacío) | narrador Jorge (`src/tts.py otro`) |
 | ¿Qué pasaría si viajaras hasta el borde del universo? (guion del usuario, cartoon 3D, curiosidades, 60 fps) | `web/borde.js` + `web/cosmos.js` (cabina con ventana redonda, nave, Luna, Sol, Andrómeda, camino que se estira, galaxias que huyen, burbuja de luz, universos-burbuja) | narrador Jorge (`src/tts.py borde`) |
+| ¿Qué pasaría si un cable de luz cae a tu lado? (guion del usuario, cartoon 3D, curiosidades, 60 fps) | `web/cable.js` (pueblo del desierto con viento, poste y cable que cae chispeando, anillos de voltaje en el suelo, corriente por las piernas, pies juntos hasta 10 m, carro con el cable encima) | narrador Jorge (`src/tts.py cable`) |
 
 Audio files are not committed: put the voice MP3s in `audio/` before rebuilding.
 
