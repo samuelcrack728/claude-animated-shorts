@@ -69,6 +69,18 @@ with word-synced subtitles, a synthesized music bed and SFX. Rendered headless w
 
 Audio files are not committed: put the voice MP3s in `audio/` before rebuilding.
 
+## Cámara, cortes y luz de RicksClips medidos (regla desde 2026-12-12, para TODOS los videos)
+
+Medición cuadro a cuadro a 30 fps en `../references/MEDICION_CAMARA_RICKS_vs_NUESTRO_2026-12-12.md` (herramientas en `../references/tools/`).
+Todo video nuevo se hace así:
+
+- `E.run({ ..., drift: { roll: .3, ricks: true }, xfade: 3 / 30 })` — cámara `ricksMove` en engine.js: nunca quieta, lomas de
+  velocidad que entran y salen suave (~0,2 s acelerar / ~0,2 s frenar), sin salto de zoom en el corte, ~46 % paneo/desplazamiento,
+  mediana ~20 % del ancho por segundo. Calibrada en `web/camcal.js` (escena limpia): mediana 23,8 %/s vs 22 de Ricks.
+- `L.cine(L.RICKS)` — grado: negros ~14, medios ~49, sombra ~26 %, sombras cálidas (a +14, b −3), saturación ~45 %.
+- Planos de ~1,4 s (~30 cortes/min): un plano por frase corta o por palabra clave.
+- Verificar el render: `python3 -I ../references/tools/camstats.py <mp4> ours stats/ours.json` y luego report/ease/bumps.
+
 ## Ciudades distintas en cada video (regla desde 2026-12-10)
 
 No todos los videos pasan en la misma ciudad. Hasta ahora 16 videos usaban la misma calle `TK.city()` (torres pastel,

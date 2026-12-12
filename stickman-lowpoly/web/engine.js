@@ -96,7 +96,7 @@ export function setEnv(e) {
   const d = e.sunDir ?? [30, 50, 20];
   sun.userData.dir = new THREE.Vector3(...d).normalize();
   sky.visible = e.sky !== false; stars.visible = !!e.stars;
-  renderer.toneMappingExposure = e.exposure ?? 1.05;
+  renderer.toneMappingExposure = (e.exposure ?? 1.05) * (DRIFT && DRIFT.ricks ? (DRIFT.ricks.exposure ?? 1) : 1);
   scene.background = e.bg ? new THREE.Color(e.bg) : null;
 }
 // keep the shadow frustum centred on what the camera looks at
@@ -429,9 +429,12 @@ export function cam(pos, look, fov = 40, roll = 0) {
     const t = NOW; pos = pos.clone();
     pos.x += Math.sin(t * .9) * .035 + Math.sin(t * 2.3 + 1) * .008; pos.y += Math.sin(t * .7 + 1) * .025 + Math.sin(t * 1.9) * .006;
     roll += Math.sin(t * .37) * (DRIFT.roll ?? 1.2) + Math.sin(t * 1.3 + 2) * .15;
-    fov *= 1 - Math.min(LT * (DRIFT.push ?? .03), .12);
-    // cut kick: every new shot lands slightly wide and snaps in (energetic, fast-edit feel)
-    if (DRIFT.kick) fov *= 1 + DRIFT.kick * Math.exp(-LT * 11);
+    if (DRIFT.ricks) { const o = ricksMove(pos, look, fov); pos = o.pos; look = o.look; fov = o.fov; }
+    else {
+      fov *= 1 - Math.min(LT * (DRIFT.push ?? .03), .12);
+      // cut kick: every new shot lands slightly wide and snaps in (energetic, fast-edit feel)
+      if (DRIFT.kick) fov *= 1 + DRIFT.kick * Math.exp(-LT * 11);
+    }
   }
   camera.position.copy(pos); camera.up.set(0, 1, 0); camera.lookAt(look);
   if (roll) camera.rotateZ(roll * DEG);
@@ -439,6 +442,37 @@ export function cam(pos, look, fov = 40, roll = 0) {
 }
 
 // ---------- 2D overlays ----------
+
+// ---------- RicksClips-measured camera (2026-12-12, references/MEDICION_CAMARA_RICKS_vs_NUESTRO_2026-12-12.md) ----------
+// Never still, never constant: each shot chains ease-in/ease-out "bumps" (~0.8-1.4 s, accelerate/brake ~.2-.3 s),
+// overlapping 25 % so speed never reaches zero; the shot starts inside the first bump (~0.6-0.7x typical speed,
+// no zoom snap on cuts). Bump types: orbit around the look point (background slides, subject stays framed),
+// push-in (fov), short pan of the look point, crane. Amplitude ≈ 20 % of the frame width per move.
+let SHOT_SEED = 1;
+export function setShotSeed(a) { SHOT_SEED = Math.floor(a * 977 + 13) % 100000 + 1; }
+const bumpD = (u) => { u = clamp(u); return u * u * u * (u * (u * 6 - 15) + 10); }; // smootherstep: bell-shaped velocity
+function ricksMove(pos, look, fov) {
+  const R = DRIFT.ricks === true ? {} : DRIFT.ricks, amp = R.amp ?? 1.4, per = R.period ?? 1.0; // calibrated on web/camcal.js 2026-12-12: median speed ~20 %w/s, bumps ~0.75 s, ramps ~0.2 s
+  let h = SHOT_SEED; const rnd = () => (h = (h * 16807) % 2147483647) / 2147483647;
+  const types = R.types ?? ['truck', 'push', 'pan', 'truck', 'orbit', 'push', 'pan', 'crane']; // Ricks: ~46 % slides/pans, ~54 % zoom-like
+  let t0 = -.05 * per, th = 0, push = 0, pan = 0, crane = 0, truck = 0, sgn = rnd() < .5 ? -1 : 1, sgP = 1, pushF = 0;
+  const t = LT;
+  for (let i = 0; i < 12 && t0 < t; i++) {
+    const p = per * (.75 + .5 * rnd()), ty = types[Math.floor(rnd() * types.length)], A = amp * (.4 + 1.2 * rnd()), k = bumpD((t - t0) / p) * A;
+    if (ty === 'orbit') { th += sgn * 6.5 * k; sgn = -sgn; }
+    else if (ty === 'push') { push += sgP * .13 * k; pushF += sgP * .13 * A; if (Math.abs(pushF) > .22) sgP = -Math.sign(pushF); } // in/out decided on full amplitude (no jumps)
+    else if (ty === 'pan') pan += (rnd() < .5 ? -1 : 1) * 3.2 * k;
+    else if (ty === 'truck') truck += (rnd() < .5 ? -1 : 1) * .09 * k;
+    else crane += (rnd() < .5 ? -1 : 1) * .06 * k;
+    t0 += p * .75;
+  }
+  const d = pos.clone().sub(look), dist = d.length(), a = th * DEG;
+  const np = look.clone().add(new THREE.Vector3(d.x * Math.cos(a) - d.z * Math.sin(a), d.y, d.x * Math.sin(a) + d.z * Math.cos(a)));
+  const side = new THREE.Vector3(-d.z, 0, d.x).normalize(), nl = look.clone().addScaledVector(side, Math.tan(pan * DEG) * dist);
+  np.y += crane * dist; nl.y += crane * dist * .6;
+  np.addScaledVector(side, truck * dist); nl.addScaledVector(side, truck * dist);
+  return { pos: np, look: nl, fov: fov * (1 - Math.max(-.3, Math.min(push, .4))) };
+}
 export function vignette(a = 0.45) {
   const gr = ctx.createRadialGradient(W / 2, H / 2, H * 0.3, W / 2, H / 2, H * 0.75);
   gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, `rgba(0,0,0,${a})`); ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H);
@@ -527,11 +561,12 @@ export function run(video) {
   let lastSet = null;
   window.__video = { duration: video.duration, frames: Math.ceil(video.duration * FPS) };
   DRIFT = video.drift || null;
+  if (DRIFT && DRIFT.ricks && DRIFT.ricks.neutral) renderer.toneMapping = THREE.NeutralToneMapping; // opt-in; ACES measured closer to RicksClips
   const xf = video.xfade || 0; let tmp = null;
   const drawShot = (shot, t) => {
     if (shot.set !== lastSet) { for (const k in video.sets) video.sets[k].visible = k === shot.set; lastSet = shot.set; }
     if (shot.env) setEnv(shot.env);
-    NOW = t; LT = t - shot.a;
+    NOW = t; LT = t - shot.a; setShotSeed(shot.a);
     shot.update(t, t - shot.a, clamp((t - shot.a) / (shot.b - shot.a)));
     if (video.render) video.render(t, shot); else renderer.render(scene, camera);
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;

@@ -19,7 +19,7 @@ await page.route('http://shorts.local/**', async (route) => {
   route.fulfill({ status: 200, body: fs.readFileSync(p), contentType: types[path.extname(p)] || 'application/octet-stream' });
 });
 if (process.env.INKDBG) await page.addInitScript((v) => { window.__inkDbg = +v; }, process.env.INKDBG);
-await page.goto(`http://shorts.local/web/index.html?v=${vid}&fps=${FPS}`);
+await page.goto(`http://shorts.local/web/index.html?v=${vid}&fps=${FPS}${process.env.GRADE ? `&grade=${encodeURIComponent(process.env.GRADE)}` : ""}`);
 await page.waitForFunction(() => window.__ready, null, { timeout: 120000 });
 const { frames } = await page.evaluate(() => window.__video);
 const b64 = (s) => Buffer.from(s.slice(s.indexOf(',') + 1), 'base64');
