@@ -57,7 +57,7 @@ const ENV = {
   city: { ...CT.env, exposure: 1.02 },
   gold: { ...CT.env, skyTop: '#5a6ac8', skyBot: '#ffc890', fog: ['#f8c898', 50, 240], hemiSky: '#ffd8b0', hemiGround: '#8a6040', hemiI: 1.05, sunI: 2.6, sunColor: '#ffc080', sunDir: [.8, .45, .7], exposure: 1.05, tint: '#ffe8d0' },
 };
-const shots = []; const S = (a, b, set, env, update, o = {}) => shots.push({ a, b, set, env: ENV[env], update, hard: !!o.hard });
+const shots = []; const S = (a, b, set, env, update, o = {}) => shots.push({ a, b, set, env: ENV[env], update: (t, lt) => { fx = () => {}; update(t, lt); }, hard: !!o.hard });
 let lens = {}, fx = () => {};
 // framing rule: faces sit above the caption (y≈1200) — aim a bit below the subject so it rides ~15 % higher in frame
 const cam = (p, l, fov = 40, roll = 0) => { const d = p.distanceTo(l); return E.cam(p, v3(l.x, l.y - d * .11, l.z), fov, roll); };

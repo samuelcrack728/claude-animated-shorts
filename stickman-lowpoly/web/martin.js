@@ -44,7 +44,7 @@ const ENV = {
   neon: { ...CN.env, exposure: 1.12 },
   ghost: { ...CN.env, hemiSky: '#c0d8ff', hemiI: 1.0, exposure: 1.18, tint: '#e8f0ff' },
 };
-const shots = []; const S = (a, b, set, env, update, o = {}) => shots.push({ a, b, set, env: ENV[env], update, hard: !!o.hard });
+const shots = []; const S = (a, b, set, env, update, o = {}) => shots.push({ a, b, set, env: ENV[env], update: (t, lt) => { fx = () => {}; update(t, lt); }, hard: !!o.hard });
 let lens = {}, fx = () => {};
 // framing rule: faces ride above the caption (y≈1200)
 const cam = (p, l, fov = 40, roll = 0) => { const d = p.distanceTo(l); return E.cam(p, v3(l.x, l.y - d * .11, l.z), fov, roll); };
@@ -77,7 +77,7 @@ const tSal = T(0, 'salvó'), tTre = T(0, 'TRES');
 S(0, tTre - .15, 'AV', 'day', (t, lt) => {
   only(AV, martin, abuelo); const k = easeOut(0, tTre, t); martin.set(-.2, 0, lerp(4.0, 1.4, k)); martin.draw(Object.assign(E.walkPose(t, 1.2, 1 - k * .5), { face: t > tSal ? 'scream' : 'neutral', facing: 1, look: [.5, -.4], t, extra: phone, back: false }));
   carA.position.set(lerp(-26, -3.2, easeIn(0, tTre, t)), 0, 1.2);
-  abuelo.set(4, 0, 6.6); abuelo.draw({ face: 'neutral', facing: -1, t, blink: bl(t, 3) });
+  abuelo.set(5, 0, -5.4); abuelo.draw({ face: 'neutral', facing: -1, t, blink: bl(t, 3) });
   cam(v3(3.4, 1.5, 7.5), v3(-.6, 1.4, 1.4), 44); lens = { focus: 6.6, blur: 4 };
   fx = (t) => { TK.title(t, ['SE SALVÓ', '3 VECES'], tTre - .2, ['#ffffff', '#ffd23f'], 300, 124); };
 });
@@ -91,14 +91,14 @@ S(tTre - .15, CUT(1), 'AV', 'day', (t, lt) => {
 // 1a — "y siempre había un anciano de sombrero" across the avenue, the old man in a fedora, watching
 const tAnc = T(1, 'anciano'), tMir = T(1, 'mirándolo.');
 S(CUT(1), tAnc + .2, 'AV', 'day', (t, lt) => {
-  only(AV, martin, abuelo); carA.position.set(60, 0, 1); martin.set(-.2, 0, 3.2); martin.draw({ face: 'shock', facing: 1, look: [1, 0], t, back: true });
-  abuelo.set(4, 0, 6.6); abuelo.draw({ face: 'neutral', facing: -1, look: [-1, 0], t, blink: bl(t, 3) });
-  cam(v3(-.6, 1.6, 1.2), v3(3.6, 1.55, 6.6), 30); lens = { focus: 6.6, blur: 6 };
+  only(AV, abuelo); carA.position.set(-30 + (t - CUT(1)) * 22, 0, -1.2);
+  abuelo.set(5, 0, -5.4); abuelo.draw({ face: 'neutral', facing: -1, look: [-1, 0], t, blink: bl(t, 3) });
+  cam(v3(-.9, 1.6, 4.8), v3(4.6, 1.55, -5.4), 30); lens = { focus: 6.6, blur: 6 };
 });
 // 1b — "mirándolo." close on the old man: still, under the brim
 S(tAnc + .2, CUT(2), 'AV', 'day', (t, lt) => {
-  only(AV, abuelo); abuelo.set(4, 0, 6.6); abuelo.draw({ face: 'suspicious', facing: -1, look: [-1, 0], t });
-  cam(v3(2.6, 1.5, 4.6), v3(4, 1.55, 6.6), 30); lens = { focus: 2.4, blur: 11 };
+  only(AV, abuelo); abuelo.set(5, 0, -5.4); abuelo.draw({ face: 'suspicious', facing: -1, look: [-1, 0], t });
+  cam(v3(3.7, 1.5, -2.9), v3(5, 1.55, -5.4), 32); lens = { focus: 2.4, blur: 11 };
   fx = (t) => { F.pill('UN ANCIANO DE SOMBRERO', W / 2, 330, 60, '#4a4038', tAnc + .2, t); };
 }, { hard: true });
 // 2a — "La segunda vez," the lobby: the elevator doors open, Martín steps out
@@ -126,7 +126,7 @@ S(tSal2 - .1, CUT(3), 'LOB', 'lobby', (t, lt) => {
 }, { hard: true });
 // 3a — "La tercera," his car on the bridge over the river
 const tPue = T(3, 'puente'), tCay = T(3, 'cayó');
-const carX = (t) => -40 + Math.min(t - CUT(3), tCay - CUT(3)) * 9.5 + easeOut(tCay, tCay + .9, t) * 4.4;
+const carX = (t) => lerp(-40, -13.4, clamp((t - CUT(3)) / (tCay - CUT(3)))) + easeOut(tCay, tCay + .9, t) * 4.4;
 S(CUT(3), tPue + .2, 'PU', 'river', (t, lt) => {
   only(PU, martin); BR.userData.crack(0); const x = carX(t); carM.position.set(x, 0, -1.8); martin.set(x + .2, .2, -1.4); martin.draw({ face: 'content', facing: 1, t, legL: [80, -80], legR: [80, -80], armR: [70, 20], extra: steer, blink: bl(t, 2) });
   cam(v3(x - 9, 3.2, 9), v3(x + 2, 1, -1.8), 44); lens = { focus: 12, blur: 2 };
@@ -137,7 +137,7 @@ S(tPue + .2, CUT(4), 'PU', 'river', (t, lt) => {
   only(PU, martin, abuelo); const c = easeIn(tCay - .2, tCay + .9, t); BR.userData.crack(c); const x = carX(t); carM.position.set(x, 0, -1.8); martin.set(x + .2, .2, -1.4);
   martin.draw({ face: c > .1 ? 'terror' : 'content', facing: 1, t, legL: [80, -80], legR: [80, -80], armR: [70, 20], extra: steer });
   abuelo.set(-33, 0, 6.2); abuelo.draw({ face: 'neutral', facing: 1, t });
-  cam(v3(-2, 4.5, 14), v3(-6, 0, -1), 46, shake(t, tCay, .6, 1.2)); lens = { focus: 15, blur: 2 };
+  cam(v3(-4, 4.2, 13), v3(-9, .6, -1.5), 46, shake(t, tCay, .6, 1.2)); lens = { focus: 15, blur: 2 };
   fx = (t) => { if (t > tCay) TK.sticker('¡CRACK!', W / 2, 380, 130, '#ffd23f', tCay, t, .08); };
 }, { hard: true });
 // 4 — "Martín estaba seguro:" night, neon street; he looks over his shoulder, sweating
@@ -155,64 +155,64 @@ S(CUT(5), tMue + .55, 'NE', 'neon', (t, lt) => {
 // 5b — "y lo estaba persiguiendo." Martín runs down the neon street; the old man walks calmly behind
 S(tMue + .55, CUT(6), 'NE', 'neon', (t, lt) => {
   only(NE, martin, abuelo); const x = -2 + (t - tMue) * 3.6; martin.set(x, 0, 1.8); martin.draw(Object.assign(E.runPose(t, 2), { face: 'terror', facing: 1, t, sticker: 'sweat', stickerK: 1 }));
-  abuelo.set(x - 6.5, 0, 2.2); abuelo.draw(Object.assign(E.walkPose(t, .7), { face: 'neutral', facing: 1, t }));
-  cam(v3(x + 4.5, 1.6, 8.0), v3(x - 2, 1.4, 2), 44); lens = { focus: 7, blur: 4 };
+  abuelo.set(x - 3.5, 0, 2.2); abuelo.draw(Object.assign(E.walkPose(t, .7), { face: 'neutral', facing: 1, t }));
+  cam(v3(x - 1.75, 1.8, 13), v3(x - 1.75, 1.3, 2), 46); lens = { focus: 7, blur: 4 };
 }, { hard: true });
 // 6 — "Una noche lo enfrentó:" he stops, turns around, fists closed
 S(CUT(6), CUT(7), 'NE', 'neon', (t, lt) => {
-  only(NE, martin, abuelo); martin.set(.8, 0, 2); martin.draw({ face: 'determined', facing: -1, t, armL: [30, 60], armR: [-30, -60] });
-  abuelo.set(-1.0, 0, 2.2); abuelo.draw({ face: 'neutral', facing: 1, t });
-  cam(v3(-.1, 1.0, 6.4), v3(-.1, 1.6, 2.1), 38); lens = { focus: 4.3, blur: 5 };
+  only(NE, martin, abuelo); martin.set(.5, 0, 2); martin.draw({ face: 'determined', facing: -1, t, armL: [30, 60], armR: [-30, -60] });
+  abuelo.set(-.6, 0, 2.2); abuelo.draw({ face: 'neutral', facing: 1, t });
+  cam(v3(-.05, 1.2, 7.0), v3(-.05, 1.6, 2.1), 38); lens = { focus: 4.3, blur: 5 };
   fx = (t) => { F.pill('UNA NOCHE', W / 2, 300, 84, '#7a2a9a', SEG(6), t); };
 }, { hard: true });
 // 7 — «¿Por qué me sigues?» close: shouting, pointing
 S(CUT(7), CUT(8), 'NE', 'neon', (t, lt) => {
-  only(NE, martin, abuelo); martin.set(.8, 0, 2); martin.draw({ face: 'furious', facing: -1, t, armL: [95, 10], armR: [-30, -60], talk: talk(t, SEG(7), CUT(8)), sticker: 'vein', stickerK: 1 });
-  abuelo.set(-1.0, 0, 2.2); abuelo.draw({ face: 'neutral', facing: 1, t });
-  cam(v3(-.7, 1.5, 4.2), v3(.8, 1.55, 2), 32); lens = { focus: 2.7, blur: 10 };
+  only(NE, martin, abuelo); martin.set(.5, 0, 2); martin.draw({ face: 'furious', facing: -1, t, armL: [95, 10], armR: [-30, -60], talk: talk(t, SEG(7), CUT(8)), sticker: 'vein', stickerK: 1 });
+  abuelo.set(-.6, 0, 2.2); abuelo.draw({ face: 'neutral', facing: 1, t });
+  cam(v3(-.4, 1.5, 4.4), v3(.5, 1.55, 2), 32); lens = { focus: 2.7, blur: 10 };
   fx = (t) => { X.speech('¿POR QUÉ\nME SIGUES?', W / 2 + 60, 330, 70, SEG(7), t, { tail: 1 }); };
 }, { hard: true });
 // 8 — «¡Déjame en paz!» screaming, camera shake
 const tPaz = T(8, 'paz!».');
 S(CUT(8), CUT(9), 'NE', 'neon', (t, lt) => {
-  only(NE, martin); martin.set(.8, 0, 2); martin.draw({ face: 'scream', facing: -1, t, armL: [150, 20], armR: [-150, -20], talk: 1, sticker: 'vein', stickerK: 1.3 });
-  cam(v3(-.1, 1.45, 3.5), v3(.8, 1.6, 2), 30, shake(t, SEG(8), .8, 1.2)); lens = { focus: 1.8, blur: 12 };
+  only(NE, martin); martin.set(.5, 0, 2); martin.draw({ face: 'scream', facing: -1, t, armL: [150, 20], armR: [-150, -20], talk: 1, sticker: 'vein', stickerK: 1.3 });
+  cam(v3(.35, 1.45, 3.7), v3(.5, 1.6, 2), 30, shake(t, SEG(8), .8, 1.2)); lens = { focus: 1.8, blur: 12 };
   fx = (t) => { X.speech('¡DÉJAME\nEN PAZ!', W / 2, 320, 92, SEG(8), t, { tail: 1 }); };
 }, { hard: true });
 // 9 — "El anciano sonrió:" the old man's warm smile
 S(CUT(9), CUT(10), 'NE', 'neon', (t, lt) => {
-  only(NE, abuelo); abuelo.set(-1.0, 0, 2.2); abuelo.draw({ face: t > T(9, 'sonrió:') ? 'smile' : 'neutral', facing: 1, look: [1, 0], t, blink: bl(t, 2) });
-  cam(v3(.5, 1.45, 4.6), v3(-1, 1.5, 2.2), 30); lens = { focus: 2.8, blur: 10 };
+  only(NE, abuelo); abuelo.set(-.6, 0, 2.2); abuelo.draw({ face: t > T(9, 'sonrió:') ? 'smile' : 'neutral', facing: 1, look: [1, 0], t, blink: bl(t, 2) });
+  cam(v3(.3, 1.45, 4.8), v3(-.6, 1.5, 2.2), 30); lens = { focus: 2.8, blur: 10 };
 }, { hard: true });
 // 10 — «No soy la Muerte, Martín.» he takes off the hat
 const tMar = T(10, 'Martín.');
 S(CUT(10), CUT(11), 'NE', 'neon', (t, lt) => {
-  only(NE, martin, abueloSin); abueloSin.set(-1.0, 0, 2.2); abueloSin.draw({ face: 'smile', facing: 1, t, armR: [40, 30], extra: hatHand, talk: talk(t, SEG(10), CUT(11) - .1) * .6 });
-  martin.set(.8, 0, 2); martin.draw({ face: 'shock', facing: -1, t });
-  cam(v3(-.1, 1.4, 5.6), v3(-.1, 1.5, 2.1), 36); lens = { focus: 3.6, blur: 6 };
+  only(NE, martin, abueloSin); abueloSin.set(-.6, 0, 2.2); abueloSin.draw({ face: 'smile', facing: 1, t, armR: [40, 30], extra: hatHand, talk: talk(t, SEG(10), CUT(11) - .1) * .6 });
+  martin.set(.5, 0, 2); martin.draw({ face: 'shock', facing: -1, t });
+  cam(v3(-.05, 1.4, 6.8), v3(-.05, 1.5, 2.1), 36); lens = { focus: 3.6, blur: 6 };
   fx = (t) => { X.speech('NO SOY\nLA MUERTE', W / 2 - 160, 330, 64, SEG(10), t, { tail: -1 }); };
 }, { hard: true });
 // 11 — "Soy tu abuelo." the old photo flies in; Martín in shock
 S(CUT(11), CUT(12), 'NE', 'neon', (t, lt) => {
-  only(NE, martin); martin.set(.8, 0, 2); martin.draw({ face: 'awe', facing: -1, t, sticker: 'tear', stickerK: .6 });
-  cam(v3(.2, 1.4, 4.4), v3(.8, 1.4, 2), 32); lens = { focus: 2.4, blur: 11 };
-  fx = (t) => { photo(W / 2, 560, backOut(SEG(11), SEG(11) + .4, t), t); F.pill('TU ABUELO', W / 2, 980, 84, '#e8843a', T(11, 'abuelo.'), t); };
+  only(NE, martin); martin.set(.5, 0, 2); martin.draw({ face: 'awe', facing: -1, t, sticker: 'tear', stickerK: .6 });
+  cam(v3(.5, 1.5, 4.8), v3(.5, 1.4, 2), 34); lens = { focus: 2.4, blur: 11 };
+  fx = (t) => { photo(W / 2, 1560, .7 * backOut(SEG(11), SEG(11) + .4, t), t); F.pill('TU ABUELO', W / 2, 260, 84, '#e8843a', T(11, 'abuelo.'), t); };
 }, { hard: true });
 // 12 — «Y yo sí morí… hace diez años.» he turns translucent, a cold glow; Martín crying
 const tMor = T(12, 'morí…'), tDie = T(12, 'diez');
 S(CUT(12), CUT(13), 'NE', 'ghost', (t, lt) => {
   only(NE, martin, abueloSin); const g = ss(tMor - .2, tMor + .8, t);
-  abueloSin.set(-1.0, 0, 2.2); abueloSin.draw({ face: 'smile', facing: 1, t, extra: hatHand, talk: talk(t, SEG(12), CUT(13) - .2) * .5 }); ghost(abueloSin, 1 - g * .55);
-  martin.set(.8, 0, 2); martin.draw({ face: 'crying', facing: -1, t, sticker: 'tear', stickerK: 1 });
-  cam(v3(-.2, 1.5, 5.4 - lt * .1), v3(-.2, 1.5, 2.1), 38); lens = { focus: 3.3, blur: 6 };
+  abueloSin.set(-.6, 0, 2.2); abueloSin.draw({ face: 'smile', facing: 1, t, extra: hatHand, talk: talk(t, SEG(12), CUT(13) - .2) * .5 }); ghost(abueloSin, 1 - g * .55);
+  martin.set(.5, 0, 2); martin.draw({ face: 'crying', facing: -1, t, sticker: 'tear', stickerK: 1 });
+  cam(v3(-.05, 1.5, 6.6 - lt * .2), v3(-.05, 1.5, 2.1), 38); lens = { focus: 3.3, blur: 6 };
   fx = (t) => { const [x, y] = headXY(abueloSin); G3.ghostGlow(x, y + 160, 520, g); G3.motes(t, g * .8, '200,230,255'); F.pill('HACE 10 AÑOS', W / 2, 300, 84, '#4a6aa8', tDie - .05, t); };
 }, { hard: true });
 // 13a — «Desde entonces,» the hand on his shoulder, all three escapes flash past (sepia)
 const tTe = T(13, 'te'), tCui = T(13, 'cuido».');
 S(CUT(13), tTe - .05, 'NE', 'ghost', (t, lt) => {
-  only(NE, martin, abueloSin); abueloSin.set(.35, 0, 2.05); abueloSin.draw({ face: 'content', facing: 1, t, armR: [110, 20], extra: hatHand }); ghost(abueloSin, .45);
-  martin.set(.8, 0, 2); martin.draw({ face: 'crying', facing: -1, t, sticker: 'tear', stickerK: 1 });
-  cam(v3(.7, 1.45, 4.4), v3(.55, 1.5, 2), 32); lens = { focus: 2.4, blur: 10 };
+  only(NE, martin, abueloSin); abueloSin.set(-.25, 0, 2.05); abueloSin.draw({ face: 'content', facing: 1, t, armR: [110, 20], extra: hatHand }); ghost(abueloSin, .45);
+  martin.set(.5, 0, 2); martin.draw({ face: 'crying', facing: -1, t, sticker: 'tear', stickerK: 1 });
+  cam(v3(.15, 1.45, 5.4), v3(.15, 1.5, 2), 34); lens = { focus: 2.4, blur: 10 };
   fx = (t) => { const [x, y] = headXY(abueloSin); G3.ghostGlow(x, y + 160, 500, 1); G3.motes(t, .8, '200,230,255');
     ['EL CARRO', 'EL ASCENSOR', 'EL PUENTE'].forEach((s, i) => { const t0 = CUT(13) + .1 + i * .22; if (t > t0) F.pill(s, W / 2 + (i - 1) * 40, 260 + i * 110, 58, '#4a4038', t0, t, '#ffffff', (i - 1) * .05); }); };
 });
