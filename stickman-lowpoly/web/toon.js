@@ -231,6 +231,10 @@ export class Toon {
     } else if (o.hat === 'tophat') {
       g.beginPath(); g.rect(x - a * 0.62, y - b * 1.9, a * 1.24, b * 1.25); fillStroke(c);
       g.beginPath(); g.ellipse(x, y - b * 0.68, a * 1.12, 6 * U, 0, 0, 7); fillStroke(mix(c, INK, .2));
+    } else if (o.hat === 'fedora') { // classic old-man fedora: pinched crown with a dent, ribbon band, narrow brim curled at the edges
+      g.beginPath(); g.moveTo(x - a * 0.72, y - b * 0.62); g.quadraticCurveTo(x - a * 0.8, y - b * 1.45, x - a * 0.25, y - b * 1.5); g.quadraticCurveTo(x, y - b * 1.32, x + a * 0.25, y - b * 1.5); g.quadraticCurveTo(x + a * 0.8, y - b * 1.45, x + a * 0.72, y - b * 0.62); g.closePath(); fillStroke(c);
+      g.beginPath(); g.moveTo(x - a * 0.74, y - b * 0.66); g.lineTo(x + a * 0.74, y - b * 0.66); g.lineTo(x + a * 0.75, y - b * 0.84); g.lineTo(x - a * 0.75, y - b * 0.84); g.closePath(); fillStroke(o.hatBand ?? mix(c, INK, .6));
+      g.beginPath(); g.moveTo(x - a * 1.32, y - b * 0.72); g.quadraticCurveTo(x - a * 1.2, y - b * 0.52, x, y - b * 0.5); g.quadraticCurveTo(x + a * 1.2, y - b * 0.52, x + a * 1.32, y - b * 0.72); g.quadraticCurveTo(x + a * 1.1, y - b * 0.62, x, y - b * 0.64); g.quadraticCurveTo(x - a * 1.1, y - b * 0.62, x - a * 1.32, y - b * 0.72); g.closePath(); fillStroke(mix(c, INK, .15));
     } else if (o.hat === 'cowboy') {
       g.beginPath(); g.moveTo(x - a * 0.65, y - b * 0.6); g.quadraticCurveTo(x - a * 0.7, y - b * 1.6, x, y - b * 1.35); g.quadraticCurveTo(x + a * 0.7, y - b * 1.6, x + a * 0.65, y - b * 0.6); g.closePath(); fillStroke(c);
       g.beginPath(); g.ellipse(x, y - b * 0.62, a * 1.5, 9 * U, 0, 0, 7); fillStroke(mix(c, INK, .15));

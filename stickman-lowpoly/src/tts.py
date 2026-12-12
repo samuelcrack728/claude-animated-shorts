@@ -727,6 +727,22 @@ SCRIPTS['carrito'] = ['Todos se rieron cuando su carrito se salió de la pista�
 GAPS['pajaro'] = {0: .2, 1: .4, 3: .3, 4: .35, 5: .5, 6: .45, 7: .45, 9: .35, 11: .3, 12: .45, 13: .3, 14: .35, 15: .35}
 GAPS['gomitas'] = {0: .3, 1: .3, 2: .15, 3: .3, 5: .3, 7: .25, 8: .3, 10: .4, 12: .15, 13: .4}
 GAPS['carrito'] = {0: .2, 1: .4, 3: .3, 4: .15, 5: .3, 6: .25, 7: .3, 8: .2, 9: .3, 10: .4, 12: .3, 13: .1, 14: .35}
+# 2026-12-12: 3 historias con giro del usuario (paloma, martin, herencia), cartoon 3D, cámara/grado RicksClips, 60 fps, NARRADOR voice
+SCRIPTS['paloma'] = ['Durante veinte años, este preso alimentó a la misma paloma…', 'y los guardias se burlaban de él.', '«Está loco», decían.', '«Habla con un pájaro».',
+  'El día que salió libre, nadie lo vino a buscar.', 'Ni una sola persona.', 'Bueno… casi nadie.', 'La paloma voló sobre él y lo guió calle por calle.',
+  'Hasta llegar a una casa.', 'Una anciana abrió la puerta, con una caja llena de papelitos enrollados.', '«Hijo… llevo veinte años leyendo tus cartas».',
+  'Nunca estuvo loco.', 'Esa paloma era su única forma de decirle a su madre que seguía vivo.']
+SCRIPTS['martin'] = ['Martín se salvó de morir TRES veces…', 'y siempre había un anciano de sombrero mirándolo.',
+  'La segunda vez, un ascensor se desplomó un segundo después de que él saliera.', 'La tercera, un puente se cayó frente a su auto.',
+  'Martín estaba seguro:', 'era la Muerte… y lo estaba persiguiendo.', 'Una noche lo enfrentó:', '«¿Por qué me sigues?', '¡Déjame en paz!».',
+  'El anciano sonrió:', '«No soy la Muerte, Martín.', 'Soy tu abuelo.', 'Y yo sí morí… hace diez años.', 'Desde entonces, te cuido».']
+SCRIPTS['herencia'] = ['Lo cuidó durante cinco años… y el abuelo le dejó toda la herencia a su hermano.',
+  'Su hermano, el que nunca lo visitó, se quedó con la casa, los autos y las cuentas.', '¿Y a él?', 'Una caja… con un reloj viejo.', 'Todos se burlaron.',
+  'Esa noche, el reloj se abrió por detrás.', 'Adentro había una llave… y una nota.', '«La herencia era una prueba.',
+  'Todo lo que le dejé a tu hermano… son mis deudas.', 'Lo verdadero lo guardé para quien estuvo conmigo».', 'Su hermano heredó la casa…', 'y también todo lo que debía.']
+GAPS['paloma'] = {0: .15, 1: .3, 3: .35, 5: .3, 6: .3, 8: .25, 9: .3, 10: .4, 11: .25}
+GAPS['martin'] = {0: .15, 1: .35, 3: .35, 4: .1, 5: .35, 6: .15, 8: .4, 9: .2, 11: .3, 12: .25}
+GAPS['herencia'] = {0: .3, 1: .3, 2: .15, 3: .3, 4: .4, 6: .35, 7: .2, 9: .4, 10: .15}
 def norm(x): return re.sub(r'[^\wáéíóúñü]', '', x.lower())
 async def main(name):
     sents = SCRIPTS[name]
