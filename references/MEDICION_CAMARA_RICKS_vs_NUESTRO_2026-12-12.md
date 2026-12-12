@@ -244,3 +244,20 @@ Todo se analizó a **30 fps**, recortando la interfaz de YouTube y tapando la fr
 | 31.33 | 3.50 | zoom/push | 2.5 | +8.4 | -0.36 | 3.1 | suave |
 | 35.00 | 2.97 | zoom/push | 5.6 | +11.3 | +1.43 | 20.3 | fuerte |
 | 38.00 | 2.07 | zoom/push | 5.0 | +11.6 | -0.98 | 5.7 | suave |
+
+## Entrada y salida de cada movimiento (ease in / ease out)
+
+Gráfica: `curvas_velocidad_camara_2026-12-12.png` (velocidad de cámara cuadro a cuadro, plano tras plano). Herramientas: `tools/ease.py`, `tools/bumps.py`, `tools/curves.py`.
+
+| | RicksClips | Nuestra prueba |
+|---|---|---|
+| Forma de cada movimiento | «loma»: acelera, llega al máximo, frena | pico de golpe al empezar el plano (kick) y luego deriva casi plana |
+| Velocidad al primer cuadro del plano / velocidad típica | 0,7 | 2,1 (arranca de golpe) |
+| Movimientos que arrancan suave (subida 20→80 % ≥ 0,15 s) | 70 % | 20 % |
+| Movimientos que frenan suave | 68 % | 40 % |
+| Subida / bajada típica de cada loma | ~0,2 s / ~0,2 s | ~0,1 s / ~0,1 s |
+| Duración típica de una loma medida | ~0,75 s (las grandes, de 1–2 s, se salen del detector) | ~0,4 s |
+| Tiempo en deriva constante (velocidad casi fija) | 24 % | 57 % |
+| Planos con cámara quieta | 0 % | 0 % |
+
+Conclusión: en RicksClips la cámara nunca se detiene, pero tampoco va a velocidad fija. Encadena movimientos que entran y salen suave (ease in-out) sobre una deriva lenta. Nosotros arrancamos cada plano con un golpe de zoom y luego vamos casi a velocidad constante.
