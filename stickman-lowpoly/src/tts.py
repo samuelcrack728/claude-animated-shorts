@@ -703,6 +703,30 @@ GAPS['cable'] = {0: .35, 3: .35, 5: .25, 7: .3, 9: .3, 10: .3}
 # 2026-12-12: Alejandro Magno en Gaugamela (guion propio, al estilo de los shorts de referencia del usuario, ~62 s); cartoon 3D, 60 fps, NARRADOR voice
 SCRIPTS['alejandro'] = ['Alejandro Magno tenía veinticinco años y estaba a punto de pelear contra el ejército más grande del mundo.', 'Año trescientos treinta y uno antes de Cristo, en Gaugamela.', 'Del otro lado, el rey persa Darío.', 'Dicen que tenía hasta cinco veces más soldados.', 'Darío hasta mandó aplanar el suelo para sus carros de guerra con cuchillas en las ruedas.', 'La noche antes, su general le dijo: ataquemos en la oscuridad.', 'Alejandro respondió: yo no robo victorias.', 'Y se fue a dormir.', 'Al amanecer hizo algo rarísimo.', 'En vez de atacar de frente, movió su ejército hacia la derecha.', 'Los persas lo siguieron para no quedar rodeados.', 'Darío soltó los carros con cuchillas.', 'Pero los macedonios les abrieron paso y tumbaron a los conductores con jabalinas.', 'Y entonces pasó lo que Alejandro estaba esperando:', 'de tanto estirarse, la línea persa se rompió en el centro.', 'Un hueco.', 'Alejandro agarró a su caballería, formó una cuña y entró por ahí, directo hacia Darío.', 'Darío lo vio venir y dio media vuelta.', 'El rey huyó.', 'Y sin su rey, el ejército más grande del mundo se vino abajo.', 'Con un solo movimiento, Alejandro se quedó con el Imperio persa.']
 GAPS['alejandro'] = {0: .3, 1: .3, 7: .35, 14: .25, 15: .3, 18: .3}
+# 2026-12-11: 3 historias del usuario (pájaro y guardabosques, gomitas = huevos de rana, carrito de balineras), cartoon 3D, 60 fps, NARRADOR voice
+SCRIPTS['pajaro'] = ['Este pájaro cantaba cada mañana para una pareja que ya no existía…', 'hasta que un día, alguien le contestó.',
+  'En su especie, las parejas cantaban a dúo:', 'él empezaba la canción y ella la terminaba.',
+  'Pero él era el último.', 'Cada mañana cantaba su mitad…', 'y dejaba un silencio, esperando la otra parte.', 'Nunca llegaba.',
+  'Don Ernesto, el viejo guardabosques, lo escuchaba todos los días desde su cabaña.', 'Y una noche tomó una decisión.',
+  'Durante meses practicó a escondidas,', 'con una grabación que había hecho su abuelo, la mitad de la canción que cantaba la hembra.',
+  'Un amanecer, el pájaro cantó su parte…', 'y del bosque, por primera vez en años, llegó la respuesta.', 'El pájaro voló hacia el sonido.',
+  'No encontró una pareja.', 'Encontró a un viejo silbando con lágrimas en los ojos,', 'para que el último de su especie no se fuera sin que nadie le contestara.']
+SCRIPTS['gomitas'] = ['Encontró dos gomitas en el campo… y estuvo a un segundo de comérselas.', '«¡Sofi, NO!», gritó el abuelo desde la cerca.',
+  'Las miraron de cerca:', 'dentro de cada gomita había un puntito negro que se movía.',
+  'Sofi las puso en un frasco con agua del charco.', 'Todos los días, antes de ir a la escuela, las revisaba.',
+  'Un día salieron colitas.', 'Después, patitas.', 'Y una mañana, dos ranitas saltaron del frasco.',
+  'Las devolvió al charco, y cada año volvía a ver si seguían ahí.', 'Siempre había más.',
+  'Veinte años después, Sofi volvió a la finca.', 'El charco ahora era una laguna llena de ranas…', 'y ella, la bióloga que la protege.',
+  'Todo empezó por dos gomitas que casi se come.']
+SCRIPTS['carrito'] = ['Todos se rieron cuando su carrito se salió de la pista…', 'hasta que vieron la curva.',
+  'Mateo tenía once años y un carrito de balineras hecho con tablas viejas.', 'Los demás llegaron con carritos nuevos, pintados y rapidísimos.',
+  'La regla era una sola:', 'gana el primero que cruce la meta.', '¡Arrancaron!', 'Mateo quedó de último desde el primer metro.',
+  'Antes de la curva, giró…', 'y se metió a la hierba.', 'Las carcajadas se oían desde la meta.',
+  'Lo que nadie sabía es que Mateo pasaba por ahí todos los días.', 'Y esa mañana, una obra había dejado la curva llena de arena.',
+  'Los carritos nuevos llegaron a la curva a toda velocidad', 'y patinaron uno tras otro.', 'Mateo, lento por la hierba, cruzó la meta solo.']
+GAPS['pajaro'] = {0: .2, 1: .4, 3: .3, 4: .35, 5: .5, 6: .45, 7: .45, 9: .35, 11: .3, 12: .45, 13: .3, 14: .35, 15: .35}
+GAPS['gomitas'] = {0: .3, 1: .3, 2: .15, 3: .3, 5: .3, 7: .25, 8: .3, 10: .4, 12: .15, 13: .4}
+GAPS['carrito'] = {0: .2, 1: .4, 3: .3, 4: .15, 5: .3, 6: .25, 7: .3, 8: .2, 9: .3, 10: .4, 12: .3, 13: .1, 14: .35}
 def norm(x): return re.sub(r'[^\wáéíóúñü]', '', x.lower())
 async def main(name):
     sents = SCRIPTS[name]
