@@ -6,7 +6,7 @@ import * as TK from './toonkit.js';
 import { Toon } from './toon.js';
 const { v3 } = E;
 await L.loadFont();
-L.cine(L.RICKS);
+L.cine(L.RICKS_DAY);
 const CT = TK.city({ kind: 'pueblo', seed: 12 }); const ST = CT.G;
 const ENV = { clear: { ...CT.env, skyTop: '#3a86d8', skyBot: '#ffe2b0', fog: ['#f4d8b0', 60, 260], hemiSky: '#d8e8ff', hemiGround: '#a0704a', hemiI: 1.2, sunI: 2.5, sunColor: '#ffe6c0', sunDir: [-.5, 1, .7], exposure: 1.12, tint: '#fff2e0' } };
 const a = new Toon({ shirt: '#ffc23a', pants: '#2a3a6a', hair: { color: '#2a1a12', style: 'spiky' }, seed: 8 });

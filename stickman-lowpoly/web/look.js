@@ -161,7 +161,9 @@ const quadScene2 = new THREE.Scene(); quadScene2.add(dofQuad);
 // video-wide cinematic grade, merged under each lens: {contrast, split, grain, ca}
 // RicksClips grade, measured 2026-12-12 (references/MEDICION_CAMARA_RICKS_vs_NUESTRO_2026-12-12.md):
 // targets L5 14 / L50 49 / L95 86, shadow area ~26%, warm shadows (a +14, b -3), sat ~45%.
-export const RICKS = { sat: 1.25, contrast: .3, grain: .02, ca: 1.0, blk: .02, gain: 1.28, shTint: [.04, 0, -.02] };
+export const RICKS = { sat: 1.25, contrast: .3, grain: .02, ca: 1.0, blk: .02, gain: 1.28, shTint: [.025, 0, -.02] };
+// daylight scenes: the same grade over a bright world measured L50 70 / shadow 11 % (Gaugamela) — use this one outdoors at midday
+export const RICKS_DAY = { ...RICKS, gain: 1.0, contrast: .38, blk: .01, shTint: [.035, 0, -.015] };
 let CINE = {}; export function cine(o) { CINE = o || {}; }
 // lens: {focus: metres (distance to subject), blur: max px at 1080 wide, ink: 0..1, sat, lift: '#hex' added, vig}
 export function render(lens = {}) {

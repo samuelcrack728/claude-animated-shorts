@@ -452,15 +452,15 @@ let SHOT_SEED = 1;
 export function setShotSeed(a) { SHOT_SEED = Math.floor(a * 977 + 13) % 100000 + 1; }
 const bumpD = (u) => { u = clamp(u); return u * u * u * (u * (u * 6 - 15) + 10); }; // smootherstep: bell-shaped velocity
 function ricksMove(pos, look, fov) {
-  const R = DRIFT.ricks === true ? {} : DRIFT.ricks, amp = R.amp ?? 1.4, per = R.period ?? 1.0; // calibrated on web/camcal.js 2026-12-12: median speed ~20 %w/s, bumps ~0.75 s, ramps ~0.2 s
+  const R = DRIFT.ricks === true ? {} : DRIFT.ricks, amp = R.amp ?? 1.6, per = R.period ?? 1.3; // calibrated on web/camcal.js 2026-12-12 (v2): median ~22-25 %w/s, ramp-in ~0.2 s, shot start ~0.55x, 60 % smooth starts
   let h = SHOT_SEED; const rnd = () => (h = (h * 16807) % 2147483647) / 2147483647;
-  const types = R.types ?? ['truck', 'push', 'pan', 'truck', 'orbit', 'push', 'pan', 'crane']; // Ricks: ~46 % slides/pans, ~54 % zoom-like
+  const types = R.types ?? ['push', 'truck', 'push', 'pan', 'push', 'orbit', 'push', 'crane']; // Ricks: ~46 % slides/pans, ~54 % zoom-like (push is under-measured, so weighted up)
   let t0 = -.05 * per, th = 0, push = 0, pan = 0, crane = 0, truck = 0, sgn = rnd() < .5 ? -1 : 1, sgP = 1, pushF = 0;
   const t = LT;
   for (let i = 0; i < 12 && t0 < t; i++) {
     const p = per * (.75 + .5 * rnd()), ty = types[Math.floor(rnd() * types.length)], A = amp * (.4 + 1.2 * rnd()), k = bumpD((t - t0) / p) * A;
     if (ty === 'orbit') { th += sgn * 6.5 * k; sgn = -sgn; }
-    else if (ty === 'push') { push += sgP * .13 * k; pushF += sgP * .13 * A; if (Math.abs(pushF) > .22) sgP = -Math.sign(pushF); } // in/out decided on full amplitude (no jumps)
+    else if (ty === 'push') { push += sgP * .2 * k; pushF += sgP * .2 * A; if (Math.abs(pushF) > .22) sgP = -Math.sign(pushF); } // in/out decided on full amplitude (no jumps)
     else if (ty === 'pan') pan += (rnd() < .5 ? -1 : 1) * 3.2 * k;
     else if (ty === 'truck') truck += (rnd() < .5 ? -1 : 1) * .09 * k;
     else crane += (rnd() < .5 ? -1 : 1) * .06 * k;
