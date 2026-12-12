@@ -71,6 +71,9 @@ with word-synced subtitles, a synthesized music bed and SFX. Rendered headless w
 | Cantaba cada mañana para alguien que ya no existía (cartoon 3D, bosque, 60 fps) | `web/pajaro.js` + `web/natkit.js` (pájaro cantor 2D, rama, bosque, cabaña de troncos, barra de dúo él/ella, grabadora del abuelo) | narrador Jorge (`src/tts.py pajaro`) |
 | Encontró dos «gomitas» en el campo… y casi se las come (cartoon 3D, finca, 60 fps) | `web/gomitas.js` + `web/natkit.js` (finca, cerca, granero, charco → laguna, huevos de rana, frasco 2D, renacuajos, ranitas) | narrador Jorge (`src/tts.py gomitas`) |
 | Ganó la carrera yendo más lento que todos (cartoon 3D, ciudad colonial + pista, 60 fps) | `web/carrito.js` + `web/natkit.js` (carritos de balineras, pista con curva, arena de obra, atajo de hierba, pancartas SALIDA/META) | narrador Jorge (`src/tts.py carrito`) |
+| Alimentó a una paloma durante 20 años… y los guardias se burlaban (historia con giro, cartoon 3D, cámara Ricks, 60 fps) | `web/paloma.js` + `web/giro3.js` (celda con barrotes, muro de la cárcel, ciudad colonial con la casa azul, paloma 2D, caja de papelitos) | narrador Jorge (`src/tts.py paloma`) |
+| Se salvó de morir tres veces… y siempre estaba el mismo anciano (historia con giro, cartoon 3D, cámara Ricks, 60 fps) | `web/martin.js` + `web/giro3.js` (avenida de rascacielos, ascensor que cae, puente que se quiebra, ciudad neón, sombrero fedora) | narrador Jorge (`src/tts.py martin`) |
+| La herencia del abuelo: un reloj viejo… y las deudas para el hermano (historia con giro, cartoon 3D, cámara Ricks, 60 fps) | `web/herencia.js` + `web/giro3.js` (cuarto del abuelo, notaría, barrio europeo con mansión embargada, reloj de bolsillo 2D con llave y nota, bóveda con cofre) | narrador Jorge (`src/tts.py herencia`) |
 
 Audio files are not committed: put the voice MP3s in `audio/` before rebuilding.
 

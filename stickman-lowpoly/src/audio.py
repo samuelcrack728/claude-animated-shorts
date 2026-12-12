@@ -629,6 +629,21 @@ WORD_SFX['carrito'] = dict(bpm=118, mood='fun', chords=[(57, 'm'), (53, 'M'), (5
    (7, 'último', 0, 'thud', .7), (8, 'giró', 0, 'whoosh', .7), (9, 'hierba', 0, 'cart', .5), (10, 'carcajadas', 0, 'pop', .7), (11, 'nadie', 0, 'chime', .6),
    (12, 'obra', 0, 'thud', .8), (12, 'arena', 0, 'ding', .6), (13, 'velocidad', 0, 'whoosh', 1), (13, 'velocidad', 0, 'cart', .8), (14, 'patinaron', 0, 'skid', 1), (14, 'uno', 0, 'crunch', .9), (14, 'tras', 0, 'skid', .8), (14, 'otro', 0, 'crunch', .9),
    (15, 'lento', 0, 'cart', .4), (15, 'cruzó', 0, 'chime', 1), (15, 'cruzó', 0, 'boom', .6), (15, 'solo', 0, 'ding', .9)], off=[])
+WORD_SFX['paloma'] = dict(bpm=86, mood='calm', chords=[(52, 'm'), (48, 'M'), (55, 'M'), (50, 'M')], intro=[(0.0, 'bird', .6), (0.02, 'whoosh', .5)], ev=[
+   (0, 'veinte', 0, 'thud', .7), (0, 'paloma', 0, 'bird', .7), (1, 'burlaban', 0, 'pop', .7), (2, 'loco', 0, 'pop', .8), (3, 'pájaro', 0, 'pop', .8),
+   (4, 'libre', 0, 'click', .9), (4, 'nadie', 0, 'thud', .9), (5, 'persona', 0, 'whoosh_dn', .5), (6, 'casi', 0, 'ding', .8), (7, 'voló', 0, 'bird', .9), (7, 'voló', 0, 'whoosh', .7),
+   (7, 'calle', 0, 'whoosh', .5), (8, 'casa', 0, 'ding', .8), (9, 'abrió', 0, 'tock', .8), (9, 'papelitos', 0, 'pop', .8), (10, 'Hijo', 0, 'chime', .9),
+   (11, 'loco', 0, 'thud', .9), (12, 'madre', 0, 'chime', 1), (12, 'vivo', 0, 'bird', .6)], off=[(10, 11, .5)])
+WORD_SFX['martin'] = dict(bpm=100, mood='tense', chords=[(50, 'm'), (46, 'M'), (53, 'M'), (48, 'M')], intro=[(0.0, 'riser', .5), (0.02, 'whoosh', .7)], ev=[
+   (0, 'Martín', 0, 'skid', .9), (0, 'TRES', 0, 'boom', .7), (1, 'anciano', 0, 'hum', .5), (1, 'sombrero', 0, 'pop', .7), (2, 'segunda', 0, 'whoosh', .6), (2, 'desplomó', 0, 'shatter', .9), (2, 'desplomó', 0, 'boom', .8),
+   (2, 'segundo', 0, 'tick', .8), (3, 'tercera', 0, 'whoosh', .6), (3, 'cayó', 0, 'crunch', 1), (3, 'cayó', 0, 'rumble', .7), (4, 'seguro', 0, 'thud', .7), (5, 'Muerte', 0, 'glitch', .7), (5, 'persiguiendo', 0, 'riser', .5),
+   (6, 'noche', 0, 'thunder', .5), (7, 'sigues', 0, 'thud', .8), (8, 'paz', 0, 'boom', .8), (9, 'sonrió', 0, 'chime', .5), (10, 'Muerte', 0, 'whoosh_dn', .6),
+   (11, 'abuelo', 0, 'ding', 1), (12, 'morí', 0, 'hum', .7), (13, 'cuido', 0, 'chime', 1.1)], off=[(11, 14, .45)])
+WORD_SFX['herencia'] = dict(bpm=92, mood='tense', chords=[(52, 'm'), (48, 'M'), (50, 'm'), (47, 'M')], intro=[(0.0, 'ticks', .6), (0.02, 'whoosh', .5)], ev=[
+   (0, 'años', 0, 'tock', .8), (0, 'herencia', 0, 'cash', .8), (0, 'hermano', 0, 'thud', .8), (1, 'nunca', 0, 'thud', .7), (1, 'casa', 0, 'pop', .8), (1, 'autos', 0, 'pop', .8), (1, 'cuentas', 0, 'cash', .9),
+   (2, None, 0, 'hum', .5), (3, 'caja', 0, 'tock', .8), (3, 'reloj', 0, 'ticks', .7), (4, 'burlaron', 0, 'pop', .7), (5, 'noche', 0, 'crickets', .6), (5, 'abrió', 0, 'click', 1),
+   (6, 'llave', 0, 'ding', .9), (6, 'nota', 0, 'whoosh', .5), (7, 'prueba', 0, 'chime', .7), (8, 'deudas', 0, 'boom', .8), (8, 'deudas', 0, 'whoosh_dn', .6),
+   (9, 'verdadero', 0, 'chime', 1), (9, 'verdadero', .1, 'cash', .8), (10, 'casa', 0, 'thud', .8), (11, 'debía', 0, 'boom', .9)], off=[(7, 10, .5)])
 def word_cfg(name):
     d = json.load(open(f'src/{name}_words.json')); Wd = d['words']; c = WORD_SFX[name]
     import re
