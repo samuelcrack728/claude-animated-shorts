@@ -36,6 +36,9 @@ with word-synced subtitles, a synthesized music bed and SFX. Rendered headless w
 | Todos los volcanes despiertan | `web/volcanes.js` | edge-tts, same settings |
 | Tsutomu Yamaguchi | `web/yamaguchi.js` | edge-tts, same settings |
 | La puerta bajo la casa | `web/sotano.js` | edge-tts, same settings |
+| ¿Y si NADIE pudiera mentir 24 horas? (cartoon 3D, Ricks) | `web/mentir.js` (pueblo colonial de noche y plaza de día, cocina, restaurante, oficina, Tierra) | edge-tts NARRADOR `es-MX-JorgeNeural` +14 % / +2 Hz (`src/tts.py mentir`) |
+| Adiós mosquitos (cartoon 3D, Ricks) | `web/mosquitos.js` (malecón `playa`, cuarto, hospital, bajo el agua, Ártico, laboratorio) | igual (`src/tts.py mosquitos`) |
+| Año 1500 con mi celular (cartoon 3D, Ricks) | `web/celular.js` (aldea medieval de barro, salón del castillo; sombrero `crown` en toon.js) | igual (`src/tts.py celular`) |
 
 | **Canal «historias con giro inesperado» (2026-12-07)** | | |
 | El ladrón que entró a la casa equivocada (cartoon 3D, grado cine) | `web/ladron.js` (fachada de noche, sala, cocina) | edge-tts narrador Jorge (`src/tts.py ladron`) |

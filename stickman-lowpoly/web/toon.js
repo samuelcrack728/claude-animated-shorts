@@ -271,6 +271,14 @@ export class Toon {
       g.save(); g.lineWidth = 1.8 * U; g.strokeStyle = mix(cc, INK, .45); for (let i = -2; i <= 2; i++) { g.beginPath(); g.moveTo(x + i * a * .3, y - b * .75); g.lineTo(x + i * a * .34, y - b * 1.88); g.stroke(); } g.restore();
       g.beginPath(); g.moveTo(x - a * .84, y - b * .95); g.quadraticCurveTo(x, y - b * 1.12, x + a * .84, y - b * .95); g.lineTo(x + a * .82, y - b * .78); g.quadraticCurveTo(x, y - b * .95, x - a * .82, y - b * .78); g.closePath(); fillStroke(o.crest ?? '#5a2a8a');
       for (let i = -2; i <= 2; i++) { g.beginPath(); g.arc(x + i * a * .32, y - b * (.88 + .05 * (1 - Math.abs(i) / 2)), 3.6 * U, 0, 7); fillStroke(i % 2 ? '#1fa8c8' : '#e8263a'); }
+    } else if (o.hat === 'crown') { // European king's crown: gold band with five points, ball tips, red velvet and jewels
+      const cc = c ?? '#f2c230';
+      g.beginPath(); g.moveTo(x - a * .82, y - b * .95); g.quadraticCurveTo(x, y - b * 1.9, x + a * .82, y - b * .95); g.closePath(); fillStroke(o.crest ?? '#c8262c');
+      g.beginPath(); g.moveTo(x - a * .86, y - b * .6); g.lineTo(x - a * .9, y - b * 1.55);
+      for (let i = 1; i <= 8; i++) { const px = x - a * .9 + i * a * .225; g.lineTo(px - a * .112, y - b * (i % 2 ? 1.05 : 1.0)); g.lineTo(px, y - b * (i % 2 ? 1.0 : 1.55 + (i === 4 ? .15 : 0))); }
+      g.lineTo(x + a * .86, y - b * .6); g.quadraticCurveTo(x, y - b * .8, x - a * .86, y - b * .6); g.closePath(); fillStroke(cc);
+      for (let i = 0; i <= 4; i++) { g.beginPath(); g.arc(x - a * .9 + i * a * .45, y - b * (1.6 + (i === 2 ? .15 : 0)), 5 * U, 0, 7); fillStroke(cc); }
+      for (let i = -2; i <= 2; i++) { g.beginPath(); g.arc(x + i * a * .34, y - b * (.82 + .04 * (1 - Math.abs(i) / 2)), 4 * U, 0, 7); fillStroke(i % 2 ? '#1fa8c8' : '#e8263a'); }
     } else if (o.hat === 'beanie') {
       g.beginPath(); g.moveTo(x - a * 1.02, y - b * 0.35); g.bezierCurveTo(x - a * 1.0, y - b * 1.45, x + a * 1.0, y - b * 1.45, x + a * 1.02, y - b * 0.35); g.closePath(); fillStroke(c);
       g.beginPath(); g.rect(x - a * 1.05, y - b * 0.5, a * 2.1, 9 * U); fillStroke(mix(c, INK, .2));
