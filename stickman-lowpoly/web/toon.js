@@ -326,6 +326,12 @@ export class Toon {
         g.fillStyle = '#fff'; g.fillRect(mx - 7 * u, my + 8 * u - (h * .5 + 3) * u, 14 * u, 3.5 * u); g.fillStyle = INK;
         for (const sx of [-1, 1]) for (let i = 0; i < 3; i++) ln(2.4, [hx + sx * (58 + i * 5) * u, hy - (20 - i * 14) * u], [hx + sx * (68 + i * 5) * u, hy - (24 - i * 14) * u]);
         break; }
+      case 'creepy': { // too-wide grin with teeth, wide unblinking eyes with pin pupils (the double in celular)
+        for (const x of [eL - 2 * u, eR + 2 * u]) { g.beginPath(); g.ellipse(x, ly - 2 * u, 10 * u, 11 * u, 0, 0, 7); g.fillStyle = '#fff'; g.fill(); g.lineWidth = 3.2 * u; g.strokeStyle = INK; g.stroke(); g.fillStyle = INK; dot(x + 1 * u, ly - 1 * u, 2.2 * u, 2.2 * u); }
+        brows(3, -6); const w = 46 * u, h = 15 * u;
+        g.beginPath(); g.moveTo(mx - w / 2, my - 6 * u); g.quadraticCurveTo(mx, my + h * 2, mx + w / 2, my - 8 * u); g.quadraticCurveTo(mx, my + h * .6, mx - w / 2, my - 6 * u); g.fillStyle = '#ffffff'; g.fill(); g.lineWidth = 3.2 * u; g.stroke();
+        g.lineWidth = 1.8 * u; for (let i = 1; i < 8; i++) { const x = mx - w / 2 + i * w / 8; g.beginPath(); g.moveTo(x, my - 4 * u + Math.abs(i - 4) * -.4 * u); g.lineTo(x, my + (12 - Math.abs(i - 4) * 2.2) * u); g.stroke(); }
+        g.beginPath(); g.moveTo(mx - w / 2 + 2 * u, my - 1 * u); g.quadraticCurveTo(mx, my + h * 1.15, mx + w / 2 - 2 * u, my - 3 * u); g.stroke(); g.fillStyle = INK; break; }
       case 'dizzy': for (const x of [eL, eR]) { g.lineWidth = 3 * u; g.beginPath(); for (let i = 0; i < 40; i++) { const a = i * .45 + (p.t ?? E.now()) * 8, r = i * .26 * u; g.lineTo(x + Math.cos(a) * r, ly + Math.sin(a) * r); } g.stroke(); }
         brows(-2, 2); g.lineWidth = 3.4 * u; g.beginPath(); for (let i = 0; i <= 6; i++) g.lineTo(mx - 11 * u + i * 3.7 * u, my + 2 * u + Math.sin(i * 1.6) * 3 * u); g.stroke(); break;
       case 'stars': case 'love': for (const x of [eL, eR]) { g.save(); g.translate(x, ly - 2 * u); const s = 1 + .12 * Math.sin((p.t ?? E.now()) * 12); g.scale(s, s); g.beginPath();

@@ -750,6 +750,20 @@ SCRIPTS['sinhumanos'] = ['¿Qué pasaría si todos los humanos desaparecieran ma
 GAPS['colegio'] = {0: .35, 1: .15, 2: .3, 3: .2, 4: .3, 6: .35, 7: .2, 8: .3, 9: .3, 10: .2, 11: .4, 12: .2, 13: .4}
 GAPS['crush'] = {0: .35, 1: .12, 3: .3, 5: .2, 6: .15, 7: .3, 8: .2, 9: .3, 11: .2, 12: .35, 13: .45, 14: .45}
 GAPS['sinhumanos'] = {0: .35, 2: .3, 3: .3, 5: .3, 6: .3, 7: .3, 8: .2, 9: .35, 10: .15, 11: .35}
+# 2026-12-13: 3 historias con giro del usuario (porche: luz del porche 20 años; mapache: galletas en la ventana; celular: video grabado mientras dormía), cartoon 3D Ricks, 60 fps, NARRADOR voice
+SCRIPTS['porche'] = ['Mi abuelo deja la luz del porche ENCENDIDA todas las noches.', 'Desde hace VEINTE AÑOS.', 'Nadie sabe por qué.', 'Mis tíos le dicen que gasta mucha plata.', 'Él ni contesta.',
+  'Cuando era niño, lo veía mirar hacia la calle CADA NOCHE…', 'como esperando a alguien.', 'Este año me dio una llave y me dijo:', '«Si un día llega… ÁBRELE».',
+  'Anoche, alguien tocó la puerta.', 'Un hombre con los mismos OJOS de mi abuelo.', 'Mi abuelo susurró:', '«HIJO… sabía que verías la luz».', 'Era el tío del que NADIE me había hablado.']
+SCRIPTS['mapache'] = ['Hace una semana empecé a encontrar GALLETAS en mi ventana.', 'Cada mañana.', 'No las como.', 'Obvio.', '¿Quién deja galletas a un desconocido?',
+  'Sospecho del vecino de la capucha.', 'Me mira RARO todos los días.', 'Así que instalo una cámara.', 'Tres de la mañana.', 'ALGO se acerca.',
+  'Una sombra pequeña.', 'Unos ojos BRILLANTES.', 'Unas manos diminutas…', '¡Un MAPACHE!', 'Y las galletas… son las que ME ROBA DE LA COCINA cada noche.', 'Me las estaba DEVOLVIENDO.']
+SCRIPTS['celular'] = ['Esta mañana encontré un video en mi celular.', 'Grabado a las TRES Y DIECISIETE de la madrugada.', 'Soy yo… DURMIENDO.', 'Pero el celular estaba en mi mesa de noche.',
+  'Al minuto dos, la puerta del ARMARIO se abre sola.', 'Una mano sale…', 'toma el celular…', 'y lo voltea hacia SU CARA.', 'Y soy YO.', 'La misma cara.',
+  'Pero yo NUNCA sonrío así.', 'Me susurra:', '«NO ABRAS EL ARMARIO HOY».', 'Revisé la fecha del video…', 'y es de MAÑANA.']
+VOICES.update({n: ('es-MX-JorgeNeural', '+6%', '+2Hz') for n in ('porche', 'mapache', 'celular')})  # a bit slower: the user's scripts are timed for ~43 s
+GAPS['porche'] = {0: .2, 1: .35, 2: .2, 4: .35, 5: .1, 6: .35, 7: .15, 8: .4, 9: .3, 10: .35, 11: .15, 12: .45}
+GAPS['mapache'] = {0: .15, 1: .3, 2: .12, 3: .2, 4: .35, 6: .3, 7: .25, 8: .2, 9: .35, 10: .2, 11: .2, 12: .3, 13: .3, 14: .3}
+GAPS['celular'] = {0: .15, 1: .3, 2: .2, 3: .35, 4: .3, 5: .15, 6: .15, 7: .4, 8: .2, 9: .25, 10: .35, 11: .2, 12: .5, 13: .25}
 def norm(x): return re.sub(r'[^\wáéíóúñü]', '', x.lower())
 async def main(name):
     sents = SCRIPTS[name]
