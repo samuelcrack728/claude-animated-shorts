@@ -132,6 +132,19 @@ const ana = new Toon({ shirt: '#ff5fa2', ...LK[1] });
   (gorro con pompón); `beanie` admite `hatStripes`. Colores extra: `hatTrim`, `hatStripes`, `hair.tie`.
 - Muestrario: `node render.mjs peinados --stills 330,405,480,555`.
 
+## Cuerpo v2 y ropa (desde 2026-12-14)
+
+`Toon` usa por defecto el cuerpo **v2** (como los shorts de RicksClips que mandó el usuario): cabeza más grande
+y redonda, torso más delgado, brazos de tinta negra y pelo dibujado como un casco con mechones que sobresale
+del contorno de la cabeza (`hairShell`). `body: 'v1'` vuelve al cuerpo anterior para re-renderizar videos viejos.
+Peinados extra: `quiff` (el de la referencia), `messy`, `curtain`, `undercut`.
+
+Ropa (`outfit`): `jumpsuit` (mono con parche y etiqueta `tag: 'NEW GUY'`), `hoodie`, `suit` (`outfitColor`,
+`tieCol`), `overalls`, `tee` (`print`: star, heart, bolt, smile, stripe o un texto; `printCol`), `jersey` (`number`),
+`labcoat`, `apron`, `sweater`, `police`, `puffer`, `polo`, `dress`. Accesorios: `scarf`, `backpack`, `bowtie`,
+`necklace` (cada uno es un color). `castLooks()` también reparte ropa y accesorios distintos a cada personaje
+(`outfit: false` o `outfit: 'labcoat'` en el spec para controlarlo).
+
 ## Estilo por defecto desde 2026-11-29: cartoon 3D
 Todos los videos nuevos usan este estilo (los anteriores siguen en low poly). Demo: `web/demo_estilo.js`.
 Referencia estudiada: `../references/STYLE_BIBLE.md` y `../references/reports/` (solo estudio, nunca copiar guiones, personajes ni tomas).

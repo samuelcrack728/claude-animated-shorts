@@ -25,7 +25,11 @@ SEEDS.forEach((seed, i) => {
 const PAGES = SEEDS.map((seed, i) => { const LK = castLooks(seed, [...SPECS, 'm', 'f', { g: 'm', hat: 1 }, { g: 'f', hat: 1 }]);
   return LK.map((lk, k) => new Toon({ shirt: SHIRTS[(k + i * 3) % 8], pants: '#2a3a6a', build: (SPECS[k]?.age === 'kid') ? 'kid' : 'adult', seed: k + 2, ...lk })); });
 const CAT = 4 * D;
-const END = SEEDS.length * D + CAT;
-E.run({ duration: END, sets, shots, words: [], render: (t, shot) => { E.aimSun(v3(0, 0, 0), 30); L.tint(shot.env.tint); L.render({ focus: 6, blur: 1 }); }, overlay: (t) => { if (t < SEEDS.length * D) return; const pg = PAGES[Math.min(3, Math.floor((t - SEEDS.length * D) / D))], ctx = E.ctx;
+// referencia (RicksClips): astronauta "NEW GUY", pelo con mechones, mono amarillo, mano en la cintura
+const ref = new Toon({ shirt: '#f2c230', pants: '#2a2f3a', hair: { color: '#9a6a3a', style: 'quiff' }, outfit: 'jumpsuit', tag: 'NEW GUY', seed: 4 });
+const REF = SEEDS.length * D + CAT; { const c = TK.city({ kind: 'europea', seed: 9 }); sets.R = c.G; c.G.add(ref.group);
+  shots.push({ a: REF, b: REF + D, set: 'R', env: c.env, hard: true, update: (t) => { ref.set(0, .25, -5.4); ref.draw({ face: 'smug', facing: 1, armL: [60, -110], armR: [-10, -8], t }); E.cam(v3(.6, 1.6, -2.3), v3(.15, 1.45, -5.4), 55, 0); } }); }
+const END = REF + D;
+E.run({ duration: END, sets, shots, words: [], render: (t, shot) => { E.aimSun(v3(0, 0, 0), 30); L.tint(shot.env.tint); L.render({ focus: 6, blur: 1 }); }, overlay: (t) => { if (t < SEEDS.length * D || t >= REF) return; const pg = PAGES[Math.min(3, Math.floor((t - SEEDS.length * D) / D))], ctx = E.ctx;
   ctx.fillStyle = '#20232e'; ctx.fillRect(0, 0, 1080, 1920);
-  pg.forEach((tn, k) => { tn.draw({ face: ['happy', 'cheeky', 'smug', 'neutral'][k % 4], facing: 1, t }); const x = 20 + (k % 3) * 350, y = 40 + Math.floor(k / 3) * 470; ctx.fillStyle = '#e9e2d4'; ctx.fillRect(x, y, 340, 450); ctx.drawImage(tn.c, 40, tn.top - 120, 520, 690, x, y, 340, 450); }); }, caption: () => {}, drift: { roll: 0, push: 0 } });
+  pg.forEach((tn, k) => { tn.draw({ face: ['happy', 'cheeky', 'smug', 'neutral'][k % 4], facing: 1, t }); const x = 20 + (k % 3) * 350, y = 40 + Math.floor(k / 3) * 470; ctx.fillStyle = '#e9e2d4'; ctx.fillRect(x, y, 340, 450); ctx.drawImage(tn.c, 20, tn.top - 70, 560, 740, x, y, 340, 450); }); }, caption: () => {}, drift: { roll: 0, push: 0 } });
