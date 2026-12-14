@@ -764,6 +764,22 @@ VOICES.update({n: ('es-MX-JorgeNeural', '+6%', '+2Hz') for n in ('porche', 'mapa
 GAPS['porche'] = {0: .2, 1: .35, 2: .2, 4: .35, 5: .1, 6: .35, 7: .15, 8: .4, 9: .3, 10: .35, 11: .15, 12: .45}
 GAPS['mapache'] = {0: .15, 1: .3, 2: .12, 3: .2, 4: .35, 6: .3, 7: .25, 8: .2, 9: .35, 10: .2, 11: .2, 12: .3, 13: .3, 14: .3}
 GAPS['celular'] = {0: .15, 1: .3, 2: .2, 3: .35, 4: .3, 5: .15, 6: .15, 7: .4, 8: .2, 9: .25, 10: .35, 11: .2, 12: .5, 13: .25}
+# 2026-12-14: 3 "¿Qué pasaría si…?" del usuario (copia: otro tú en el universo; friccion: la fricción desaparece 5 s; anillos: la Tierra con anillos), cartoon 3D Ricks, cuerpo v2, 60 fps, NARRADOR voice
+SCRIPTS['copia'] = ['¿Y si te dijera que ahora mismo, en algún lugar del universo, hay otra persona exactamente igual a ti…', 'leyendo esto?', 'Escucha bien.',
+  'Si el universo es infinito, las combinaciones de átomos tarde o temprano se repiten.', 'Y eso significa que existe otro planeta Tierra,', 'otra casa igual a la tuya…',
+  'y otro tú, con tu misma cara, tus mismos recuerdos y tu mismo celular en la mano.', 'Pero aquí viene lo inquietante:', 'está tan lejos que el número no cabría escrito ni usando todo el universo.',
+  'Y en algún punto, una de esas copias tomó una decisión distinta a la tuya…', 'y su vida cambió por completo.', 'Ahora piénsalo:', '¿cuál de los dos es el original?']
+SCRIPTS['friccion'] = ['¿Qué pasaría si la fricción desapareciera solo cinco segundos?', 'Segundo uno: das un paso…', 'y tus pies resbalan como si el planeta entero fuera hielo.',
+  'Te caes, pero no te detienes.', 'Sigues deslizándote sin control.', 'Segundo dos: los nudos de tus zapatos se deshacen solos.', 'Los tornillos empiezan a girar y los clavos se salen de la madera.',
+  'Segundo tres: los autos en movimiento no pueden frenar.', 'Las llantas giran, pero no agarran nada.', 'Segundo cuatro: los muebles, los platos, las personas…', 'todo resbala hacia el punto más bajo.',
+  'Y segundo cinco: la fricción vuelve de golpe.', 'Todo lo que estaba en movimiento se detiene en seco…', 'al mismo tiempo.', 'Cinco segundos.', 'Eso es todo lo que necesitaríamos para que el mundo quedara irreconocible.']
+SCRIPTS['anillos'] = ['¿Qué pasaría si la Tierra tuviera anillos como Saturno?', 'Imagínalo: sales de tu casa, miras al cielo…', 'y ves un arco gigante y brillante cruzándolo de lado a lado.',
+  'Desde Colombia o México lo verías como un puente de luz enorme sobre tu cabeza.', 'Las noches ya no serían oscuras,', 'porque los anillos reflejarían la luz del Sol y todo se vería plateado.',
+  'Pero no todo sería hermoso.', 'La sombra de los anillos taparía el Sol en algunas regiones durante meses,', 'creando inviernos más fríos.', 'Y de vez en cuando, pedazos de roca y hielo caerían como meteoritos.',
+  'El cielo más espectacular de la historia…', 'con un precio que tal vez no querríamos pagar.']
+GAPS['copia'] = {0: .1, 1: .3, 2: .3, 3: .3, 4: .12, 5: .15, 6: .3, 7: .15, 8: .35, 9: .15, 10: .35, 11: .15}
+GAPS['friccion'] = {0: .35, 1: .1, 2: .3, 3: .15, 4: .3, 5: .25, 6: .3, 7: .25, 8: .3, 9: .1, 10: .3, 11: .2, 12: .1, 13: .35, 14: .2}
+GAPS['anillos'] = {0: .35, 1: .1, 2: .3, 3: .3, 4: .1, 5: .3, 6: .25, 7: .1, 8: .3, 9: .35, 10: .15}
 def norm(x): return re.sub(r'[^\wáéíóúñü]', '', x.lower())
 async def main(name):
     sents = SCRIPTS[name]
