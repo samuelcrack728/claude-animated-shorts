@@ -455,14 +455,17 @@ function ricksMove(pos, look, fov) {
   const R = DRIFT.ricks === true ? {} : DRIFT.ricks, amp = R.amp ?? 1.4, per = R.period ?? 1.0; // calibrated on web/camcal.js 2026-12-12: median speed ~20 %w/s, bumps ~0.75 s, ramps ~0.2 s
   let h = SHOT_SEED; const rnd = () => (h = (h * 16807) % 2147483647) / 2147483647;
   const types = R.types ?? ['truck', 'push', 'pan', 'truck', 'orbit', 'push', 'pan', 'crane']; // Ricks: ~46 % slides/pans, ~54 % zoom-like
-  let t0 = -.05 * per, th = 0, push = 0, pan = 0, crane = 0, truck = 0, sgn = rnd() < .5 ? -1 : 1, sgP = 1, pushF = 0;
+  let t0 = -.05 * per, th = 0, push = 0, pan = 0, crane = 0, truck = 0, sgn = rnd() < .5 ? -1 : 1, sgP = 1, pushF = 0, panF = 0, truckF = 0;
+  // keep (opt-in, 2026-12-14): pans/trucks still move as much, but once the full planned offset passes a limit the next one
+  // heads back, so the subject never random-walks out of a tight portrait frame
+  const side0 = (f, lim) => R.keep && Math.abs(f) > lim ? -Math.sign(f) : (rnd() < .5 ? -1 : 1);
   const t = LT;
   for (let i = 0; i < 12 && t0 < t; i++) {
-    const p = per * (.75 + .5 * rnd()), ty = types[Math.floor(rnd() * types.length)], A = amp * (.4 + 1.2 * rnd()), k = bumpD((t - t0) / p) * A;
+    const p = per * (.75 + .5 * rnd()), ty0 = types[Math.floor(rnd() * types.length)], ty = R.keep && ty0 === 'truck' ? 'orbit' : ty0, A = amp * (.4 + 1.2 * rnd()), k = bumpD((t - t0) / p) * A;
     if (ty === 'orbit') { th += sgn * 6.5 * k; sgn = -sgn; }
     else if (ty === 'push') { push += sgP * .13 * k; pushF += sgP * .13 * A; if (Math.abs(pushF) > .22) sgP = -Math.sign(pushF); } // in/out decided on full amplitude (no jumps)
-    else if (ty === 'pan') pan += (rnd() < .5 ? -1 : 1) * 3.2 * k;
-    else if (ty === 'truck') truck += (rnd() < .5 ? -1 : 1) * .09 * k;
+    else if (ty === 'pan') { const sd = side0(panF, 2.5), pa = R.keep ? 1.4 : 3.2; pan += sd * pa * k; panF += sd * pa * A; }
+    else if (ty === 'truck') { const sd = side0(truckF, .07); truck += sd * .09 * k; truckF += sd * .09 * A; }
     else crane += (rnd() < .5 ? -1 : 1) * .06 * k;
     t0 += p * .75;
   }
