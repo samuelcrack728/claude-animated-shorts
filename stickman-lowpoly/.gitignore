@@ -6,3 +6,5 @@ audio/*.wav
 audio/out/
 real/img/
 logs/
+logs_*.txt
+*.ready
