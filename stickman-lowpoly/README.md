@@ -88,7 +88,7 @@ Todo video nuevo se hace así:
 - `E.run({ ..., drift: { roll: .3, ricks: true }, xfade: 3 / 30 })` — cámara `ricksMove` en engine.js: nunca quieta, lomas de
   velocidad que entran y salen suave (~0,2 s acelerar / ~0,2 s frenar), sin salto de zoom en el corte, ~46 % paneo/desplazamiento,
   mediana ~20 % del ancho por segundo. Calibrada en `web/camcal.js` (escena limpia): mediana 23,8 %/s vs 22 de Ricks.
-- `L.cine(L.RICKS)` — grado: negros ~14, medios ~49, sombra ~26 %, sombras cálidas (a +14, b −3), saturación ~45 %.
+- `L.cine(L.RICKS)` (o `L.RICKS_DAY` en exteriores a pleno sol, que con RICKS salen muy claros) — grado: negros ~14, medios ~49, sombra ~26 %, sombras cálidas (a +14, b −3), saturación ~45 %.
 - Planos de ~1,4 s (~30 cortes/min): un plano por frase corta o por palabra clave.
 - Verificar el render: `python3 -I ../references/tools/camstats.py <mp4> ours stats/ours.json` y luego report/ease/bumps.
 
