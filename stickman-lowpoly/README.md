@@ -113,6 +113,25 @@ Todas mantienen el mismo trazado (calle en z=0, aceras en z=±5.8, fila del fond
 existentes funcionan con cualquier tipo. `lit: true` da la versión de noche (ventanas encendidas). Cada una devuelve
 `env`, un preset de cielo/luz sugerido (mismos campos que los `ENV` de los videos), p. ej. `ENV.calle = CT.env`.
 
+## Peinados y gorras variados (desde 2026-12-14)
+
+No repetir el mismo cabello en todos los videos. Cada elenco sale de `castLooks(semilla, specs)` en `web/toon.js`:
+
+```js
+import { Toon, castLooks } from './toon.js';
+const LK = castLooks('mapache', ['m', 'f', { g: 'm', age: 'old' }, { g: 'f', age: 'kid', hat: 1 }]);
+const ana = new Toon({ shirt: '#ff5fa2', ...LK[1] });
+```
+
+- La semilla es el nombre del video: cada video sale distinto y un re-render da lo mismo.
+- Dentro de un elenco no se repite peinado, color de pelo ni gorra.
+- `hat` es la probabilidad de gorra (por defecto .5); `style`, `color` o `hatKind` fijan uno a mano.
+- Peinados nuevos: `short`, `buzz`, `curly`, `afro`, `long`, `wavy`, `wavy-long`, `ponytail`, `pigtails`,
+  `mohawk`, `slick`, `parted`, `topknot`, `bald` (además de `side`, `bowl`, `spiky`, `bun`).
+- Gorras nuevas: `backcap` (gorra al revés), `snapback`, `bucket`, `visor`, `bandana`, `pompom`
+  (gorro con pompón); `beanie` admite `hatStripes`. Colores extra: `hatTrim`, `hatStripes`, `hair.tie`.
+- Muestrario: `node render.mjs peinados --stills 330,405,480,555`.
+
 ## Estilo por defecto desde 2026-11-29: cartoon 3D
 Todos los videos nuevos usan este estilo (los anteriores siguen en low poly). Demo: `web/demo_estilo.js`.
 Referencia estudiada: `../references/STYLE_BIBLE.md` y `../references/reports/` (solo estudio, nunca copiar guiones, personajes ni tomas).

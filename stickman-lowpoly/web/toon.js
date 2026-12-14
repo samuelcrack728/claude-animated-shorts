@@ -142,7 +142,7 @@ export class Toon {
     const hc = [cx + 4 * U, chin - B.b + 6];
     g.save(); g.translate(...hc); g.rotate(ht + ((o.seed % 5) - 2) * DEG); g.translate(-hc[0], -hc[1]);
     const head = () => blob(g, hc[0], hc[1], B.a, B.b * 0.98, { egg: -0.1, asym: 0.06, seed: o.seed, wob: 0.01 });
-    if (o.hair?.style === 'bun') { this.bun(g, hc, B); }
+    this.hairBack(g, hc, B);
     inked(g, head, o.head, SH_HEAD, 4.4 * U, { blur: 16, shift: 30, inside: (g) => this.hair(g, hc, B) });
     if (p.shine !== false) { // specular highlight + rim light (studied style)
       g.save(); head(); g.clip(); g.filter = 'blur(3px)';
@@ -176,24 +176,77 @@ export class Toon {
     if (o.belt) { g.fillStyle = o.belt; g.fillRect(cx - Ta * 1.3, tTop + (tBot - tTop) * 0.62, Ta * 2.6, 6 * U); g.strokeStyle = INK; g.lineWidth = 1.5 * U; g.strokeRect(cx - Ta * 1.3, tTop + (tBot - tTop) * 0.62, Ta * 2.6, 6 * U); }
     if (o.badge) { g.fillStyle = o.badge; g.fillRect(cx - Ta * 0.62, tTop + (tBot - tTop) * 0.22, 15 * U, 8 * U); g.strokeStyle = INK; g.lineWidth = 1.2 * U; g.strokeRect(cx - Ta * 0.62, tTop + (tBot - tTop) * 0.22, 15 * U, 8 * U); }
   }
+  // hair volume that sits OUTSIDE / behind the head silhouette (drawn before the head)
+  hairBack(g, [x, y], B) {
+    const h = this.o.hair; if (!h || !h.style) return; const st = h.style, a = B.a, b = B.b, c = h.color;
+    if (st === 'bun') return this.bun(g, [x, y], B);
+    g.save(); g.fillStyle = c; g.strokeStyle = INK; g.lineWidth = 3.5 * U; g.lineJoin = 'round';
+    const puff = (px, py, r) => { g.beginPath(); g.arc(px, py, r, 0, 7); g.fill(); g.stroke(); };
+    const hat = this.o.hat, low = hat && hat !== 'band' && hat !== 'laurel'; // under a hat only the lower volume shows
+    if (st === 'afro') { const R = a * 1.38; for (let i = 0; i < 14; i++) { const t = i / 14 * Math.PI * 2, rr = R * (i % 2 ? .93 : 1); const py = y - b * .3 + Math.sin(t) * rr * .92; if (low && py < y - b * .4) continue; puff(x + Math.cos(t) * rr, py, a * .36); } g.beginPath(); g.ellipse(x, y - b * .3, R, R * .92, 0, 0, 7); g.fill(); }
+    else if (st === 'curly') { for (let i = 0; i <= 10; i++) { const t = Math.PI * (.95 + i / 10 * 1.1); const py = y - b * .12 + Math.sin(t) * b * 1.02; if (low && py < y - b * .45) continue; puff(x + Math.cos(t) * a * 1.02, py, a * .24); } }
+    else if (st === 'long' || st === 'wavy-long') { // curtain of hair falling behind the head to the shoulders
+      g.beginPath(); g.moveTo(x - a * 1.08, y - b * .5); g.lineTo(x - a * 1.22, y + b * 1.05);
+      if (st === 'wavy-long') for (let i = 0; i <= 6; i++) g.quadraticCurveTo(x - a * 1.22 + (i + .5) * a * .41, y + b * (1.3 + (i % 2) * .12), x - a * 1.22 + (i + 1) * a * .41, y + b * 1.12);
+      else g.quadraticCurveTo(x, y + b * 1.42, x + a * 1.22, y + b * 1.0);
+      g.lineTo(x + a * 1.08, y - b * .5); g.closePath(); g.fill(); g.stroke();
+      g.lineWidth = 1.6 * U; g.strokeStyle = mix(c, INK, .5); for (const sx of [-1, 1]) for (let i = 0; i < 2; i++) { g.beginPath(); g.moveTo(x + sx * a * (1.05 + i * .06), y + b * .1); g.lineTo(x + sx * a * (1.1 + i * .05), y + b * .95); g.stroke(); } }
+    else if (st === 'ponytail') { // tail swinging out behind (away from the face, which looks to +x)
+      g.beginPath(); g.moveTo(x - a * .8, y - b * .95); g.bezierCurveTo(x - a * 1.75, y - b * 1.05, x - a * 1.85, y + b * .2, x - a * 1.45, y + b * .85); g.quadraticCurveTo(x - a * 1.42, y + b * .2, x - a * 1.02, y - b * .5); g.closePath(); g.fill(); g.stroke();
+      g.beginPath(); g.ellipse(x - a * .98, y - b * .82, 7 * U, 10 * U, .5, 0, 7); g.fillStyle = h.tie ?? '#e8453c'; g.fill(); g.stroke(); }
+    else if (st === 'pigtails') { for (const sx of [-1, 1]) { g.beginPath(); g.moveTo(x + sx * a * .95, y - b * .55); g.bezierCurveTo(x + sx * a * 1.65, y - b * .6, x + sx * a * 1.75, y + b * .3, x + sx * a * 1.4, y + b * .75); g.quadraticCurveTo(x + sx * a * 1.3, y + b * .1, x + sx * a * .98, y - b * .2); g.closePath(); g.fill(); g.stroke();
+      g.beginPath(); g.ellipse(x + sx * a * 1.06, y - b * .42, 6 * U, 8 * U, 0, 0, 7); g.fillStyle = h.tie ?? '#ff5fa2'; g.fill(); g.stroke(); g.fillStyle = c; } }
+    else if (st === 'mohawk' && !hat) { // crest of spikes standing on the crown
+      g.beginPath(); g.moveTo(x - a * .55, y - b * .95); for (let i = 0; i <= 5; i++) { const px = x - a * .55 + i * a * .22; g.lineTo(px + a * .02, y - b * (1.48 + (i === 2 || i === 3 ? .12 : 0))); g.lineTo(px + a * .13, y - b * .98); } g.closePath(); g.fill(); g.stroke(); }
+    else if (st === 'topknot' && !hat) { puff(x - a * .1, y - b * 1.12, a * .26); }
+    g.restore();
+  }
   hair(g, [x, y], B) {
-    const h = this.o.hair; if (!h || !h.style || h.style === 'none' || this.o.hat === 'beanie') return;
-    const a = B.a, b = B.b; g.fillStyle = h.color; g.strokeStyle = INK; g.lineWidth = 2.2 * U;
+    const h = this.o.hair; if (!h || !h.style || h.style === 'none' || h.style === 'bald' || this.o.hat === 'beanie' || this.o.hat === 'pompom') return;
+    const a = B.a, b = B.b, st = h.style; g.fillStyle = h.color; g.strokeStyle = INK; g.lineWidth = 2.2 * U;
+    let strands = true;
     g.beginPath();
-    if (h.style === 'side' || h.style === 'bun') { // cap of hair with a fringe swooping to the front
+    if (st === 'side' || st === 'bun') { // cap of hair with a fringe swooping to the front
       g.moveTo(x - a * 1.2, y + b * 0.05); g.lineTo(x - a * 1.1, y - b * 1.3); g.lineTo(x + a * 1.2, y - b * 1.3); g.lineTo(x + a * 1.1, y - b * 0.42);
       g.quadraticCurveTo(x + a * 0.5, y - b * 0.62, x + a * 0.05, y - b * 0.48);
       g.quadraticCurveTo(x - a * 0.35, y - b * 0.3, x - a * 0.62, y - b * 0.08);
       g.quadraticCurveTo(x - a * 0.8, y - b * 0.1, x - a * 0.86, y + b * 0.08);
-    } else if (h.style === 'bowl') {
+    } else if (st === 'bowl') {
       g.moveTo(x - a * 1.2, y - b * 0.1); g.lineTo(x - a * 1.1, y - b * 1.3); g.lineTo(x + a * 1.2, y - b * 1.3); g.lineTo(x + a * 1.2, y - b * 0.25);
       for (let i = 0; i <= 6; i++) g.lineTo(x + a * (1 - i / 3) * 0.98, y - b * (0.38 + (i % 2) * 0.09));
-    } else if (h.style === 'spiky') {
+    } else if (st === 'spiky') {
       g.moveTo(x - a * 1.2, y - b * 0.2);
       for (let i = 0; i <= 8; i++) g.lineTo(x - a + i * a / 4, y - b * (i % 2 ? 0.75 : 0.42));
       g.lineTo(x + a * 1.2, y - b * 1.3); g.lineTo(x - a * 1.2, y - b * 1.3);
+    } else if (st === 'short' || st === 'buzz' || st === 'mohawk') { // close crop with a clean hairline (buzz: stubble, mohawk: shaved sides)
+      g.moveTo(x - a * 1.2, y - b * .05); g.lineTo(x - a * .92, y - b * .32); g.quadraticCurveTo(x - a * .6, y - b * .62, x - a * .1, y - b * .62); g.quadraticCurveTo(x + a * .55, y - b * .66, x + a * 1.2, y - b * .5); g.lineTo(x + a * 1.2, y - b * 1.3); g.lineTo(x - a * 1.2, y - b * 1.3);
+      if (st !== 'short') { g.closePath(); g.save(); g.globalAlpha = st === 'mohawk' ? .3 : .5; g.fill(); g.restore(); strands = false;
+        if (st === 'mohawk') { g.beginPath(); g.moveTo(x - a * .58, y - b * 1.3); g.lineTo(x - a * .5, y - b * .9); g.quadraticCurveTo(x, y - b * .66, x + a * .5, y - b * .9); g.lineTo(x + a * .58, y - b * 1.3); g.closePath(); g.fill(); g.stroke(); }
+        else { g.fillStyle = mix(h.color, INK, .4); for (let i = 0; i < 40; i++) { const px = x - a * .95 + ((i * 37) % 19) / 19 * a * 1.9, py = y - b * (.7 + ((i * 53) % 11) / 11 * .45); g.beginPath(); g.arc(px, py, 1.1 * U, 0, 7); g.fill(); } }
+        return; }
+    } else if (st === 'slick') { // slicked back: high hairline, glossy streak
+      g.moveTo(x - a * 1.2, y - b * .1); g.lineTo(x - a * .95, y - b * .55); g.quadraticCurveTo(x - a * .2, y - b * .9, x + a * .85, y - b * .78); g.lineTo(x + a * 1.2, y - b * .7); g.lineTo(x + a * 1.2, y - b * 1.3); g.lineTo(x - a * 1.2, y - b * 1.3); strands = false;
+    } else if (st === 'wavy' || st === 'long' || st === 'wavy-long' || st === 'ponytail' || st === 'pigtails') { // centre-ish part, fringe framing the face and sides down to the cheeks
+      const sides = st !== 'ponytail';
+      g.moveTo(x - a * 1.2, y + b * (sides ? .6 : .1)); g.lineTo(x - a * 1.2, y - b * 1.3); g.lineTo(x + a * 1.2, y - b * 1.3); g.lineTo(x + a * 1.2, y + b * (sides ? .5 : -.2));
+      if (sides) g.quadraticCurveTo(x + a * .95, y - b * .2, x + a * .7, y - b * .35);
+      if (st === 'wavy' || st === 'wavy-long') for (let i = 0; i < 4; i++) g.quadraticCurveTo(x + a * (.55 - i * .38), y - b * (.25 + (i % 2) * .25), x + a * (.38 - i * .38), y - b * .45);
+      else { g.quadraticCurveTo(x + a * .3, y - b * .62, x - a * .05, y - b * .5); g.quadraticCurveTo(x - a * .45, y - b * .62, x - a * .8, y - b * .3); }
+      if (sides) g.quadraticCurveTo(x - a * .98, y - b * .05, x - a * 1.0, y + b * .6);
+    } else if (st === 'curly' || st === 'afro') { // bumpy hairline of little curls
+      g.moveTo(x - a * 1.2, y + b * .1); g.lineTo(x - a * 1.2, y - b * 1.3); g.lineTo(x + a * 1.2, y - b * 1.3); g.lineTo(x + a * 1.2, y - b * .35);
+      for (let i = 0; i <= 6; i++) { const px = x + a * (1.0 - i * .33); g.quadraticCurveTo(px + a * .06, y - b * (st === 'afro' ? .3 : .42), px - a * .16, y - b * (st === 'afro' ? .48 : .58)); }
+      g.lineTo(x - a * 1.2, y - b * .1);
+    } else if (st === 'topknot') {
+      g.moveTo(x - a * 1.2, y - b * .2); g.quadraticCurveTo(x - a * .4, y - b * .75, x + a * .4, y - b * .7); g.quadraticCurveTo(x + a * .9, y - b * .62, x + a * 1.2, y - b * .45); g.lineTo(x + a * 1.2, y - b * 1.3); g.lineTo(x - a * 1.2, y - b * 1.3); strands = false;
+    } else if (st === 'parted') { // neat side part (office look): straight line part on the left
+      g.moveTo(x - a * 1.2, y - b * .05); g.lineTo(x - a * .9, y - b * .5); g.quadraticCurveTo(x - a * .3, y - b * .78, x + a * .5, y - b * .62); g.quadraticCurveTo(x + a * .95, y - b * .52, x + a * 1.2, y - b * .3); g.lineTo(x + a * 1.2, y - b * 1.3); g.lineTo(x - a * 1.2, y - b * 1.3);
     }
     g.closePath(); g.fill(); g.stroke();
+    if (st === 'slick' || st === 'topknot') { g.lineWidth = 3 * U; g.strokeStyle = mix(h.color, '#ffffff', .45); g.beginPath(); g.moveTo(x - a * .6, y - b * .78); g.quadraticCurveTo(x, y - b * 1.0, x + a * .55, y - b * .9); g.stroke(); return; }
+    if (st === 'parted') { g.lineWidth = 2 * U; g.strokeStyle = mix(h.color, INK, .6); g.beginPath(); g.moveTo(x - a * .45, y - b * .62); g.lineTo(x - a * .4, y - b * 1.2); g.stroke(); }
+    if (st === 'curly' || st === 'afro') { g.lineWidth = 1.5 * U; g.strokeStyle = mix(h.color, INK, .5); for (let i = 0; i < 9; i++) { g.beginPath(); g.arc(x - a * .8 + (i % 5) * a * .4, y - b * (.8 + Math.floor(i / 5) * .25), 6 * U, .3, 3.6); g.stroke(); } return; }
+    if (!strands) return;
     // a few strands
     g.lineWidth = 1.3 * U; g.strokeStyle = mix(h.color, INK, 0.5);
     for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(x - a * 0.6 + i * a * 0.35, y - b * 0.95); g.quadraticCurveTo(x - a * 0.4 + i * a * 0.35, y - b * 0.75, x - a * 0.25 + i * a * 0.38, y - b * 0.6); g.stroke(); }
@@ -275,9 +328,33 @@ export class Toon {
       g.save(); g.lineWidth = 1.8 * U; g.strokeStyle = mix(cc, INK, .45); for (let i = -2; i <= 2; i++) { g.beginPath(); g.moveTo(x + i * a * .3, y - b * .75); g.lineTo(x + i * a * .34, y - b * 1.88); g.stroke(); } g.restore();
       g.beginPath(); g.moveTo(x - a * .84, y - b * .95); g.quadraticCurveTo(x, y - b * 1.12, x + a * .84, y - b * .95); g.lineTo(x + a * .82, y - b * .78); g.quadraticCurveTo(x, y - b * .95, x - a * .82, y - b * .78); g.closePath(); fillStroke(o.crest ?? '#5a2a8a');
       for (let i = -2; i <= 2; i++) { g.beginPath(); g.arc(x + i * a * .32, y - b * (.88 + .05 * (1 - Math.abs(i) / 2)), 3.6 * U, 0, 7); fillStroke(i % 2 ? '#1fa8c8' : '#e8263a'); }
-    } else if (o.hat === 'beanie') {
+    } else if (o.hat === 'beanie' || o.hat === 'pompom') {
+      if (o.hat === 'pompom') { g.save(); g.fillStyle = o.hatTrim ?? '#ffffff'; for (let i = 0; i < 9; i++) { const t = i / 9 * 7; g.beginPath(); g.arc(x + Math.cos(t) * 9 * U, y - b * 1.42 + Math.sin(t) * 8 * U, 8 * U, 0, 7); g.fill(); g.stroke(); } g.beginPath(); g.arc(x, y - b * 1.42, 10 * U, 0, 7); g.fill(); g.restore(); }
       g.beginPath(); g.moveTo(x - a * 1.02, y - b * 0.35); g.bezierCurveTo(x - a * 1.0, y - b * 1.45, x + a * 1.0, y - b * 1.45, x + a * 1.02, y - b * 0.35); g.closePath(); fillStroke(c);
+      if (o.hatStripes) { g.save(); g.clip(); g.fillStyle = o.hatStripes; for (const k of [.72, 1.0]) g.fillRect(x - a * 1.1, y - b * k, a * 2.2, 7 * U); g.restore(); }
+      g.save(); g.lineWidth = 1.4 * U; g.strokeStyle = mix(c, INK, .35); for (let i = -4; i <= 4; i++) { g.beginPath(); g.moveTo(x + i * a * .22, y - b * .5); g.lineTo(x + i * a * .2, y - b * (1.2 - Math.abs(i) * .06)); g.stroke(); } g.restore();
       g.beginPath(); g.rect(x - a * 1.05, y - b * 0.5, a * 2.1, 9 * U); fillStroke(mix(c, INK, .2));
+    } else if (o.hat === 'backcap') { // baseball cap worn backwards: brim sticks out behind, little strap window at the front
+      g.beginPath(); g.moveTo(x - a * .6, y - b * 0.42); g.quadraticCurveTo(x - a * 1.35, y - b * 0.5, x - a * 1.5, y - b * 0.3); g.lineTo(x - a * .55, y - b * 0.28); g.closePath(); fillStroke(mix(c, INK, .3));
+      g.beginPath(); g.arc(x, y - b * 0.35, a * 0.98, Math.PI * 1.03, Math.PI * 1.97); g.closePath(); fillStroke(c);
+      g.beginPath(); g.ellipse(x + a * .3, y - b * .48, 12 * U, 6 * U, 0, Math.PI, 0); g.closePath(); fillStroke(o.hair?.color ?? INK);
+      g.beginPath(); g.arc(x, y - b * 1.3, 3 * U, 0, 7); fillStroke(mix(c, INK, .3));
+    } else if (o.hat === 'snapback') { // flat-brim cap with a contrasting front panel / logo
+      g.beginPath(); g.moveTo(x - a * 1.0, y - b * .35); g.bezierCurveTo(x - a * 1.05, y - b * 1.42, x + a * 1.05, y - b * 1.42, x + a * 1.0, y - b * .35); g.closePath(); fillStroke(c);
+      g.beginPath(); g.moveTo(x - a * .2, y - b * .4); g.bezierCurveTo(x - a * .25, y - b * 1.15, x + a * .75, y - b * 1.2, x + a * .8, y - b * .4); g.closePath(); fillStroke(o.hatTrim ?? '#ffffff');
+      g.beginPath(); g.arc(x + a * .3, y - b * .78, 9 * U, 0, 7); fillStroke(o.hatStripes ?? '#ff3a4a');
+      g.beginPath(); g.moveTo(x - a * .2, y - b * .4); g.lineTo(x + a * 1.55, y - b * .42); g.lineTo(x + a * 1.5, y - b * .28); g.lineTo(x - a * .15, y - b * .27); g.closePath(); fillStroke(mix(c, INK, .35));
+    } else if (o.hat === 'bucket') { // soft bucket hat with a sloped brim all round
+      g.beginPath(); g.moveTo(x - a * .82, y - b * .55); g.bezierCurveTo(x - a * .9, y - b * 1.5, x + a * .9, y - b * 1.5, x + a * .82, y - b * .55); g.closePath(); fillStroke(c);
+      g.beginPath(); g.moveTo(x - a * .86, y - b * .62); g.quadraticCurveTo(x, y - b * .74, x + a * .86, y - b * .62); g.lineTo(x + a * .85, y - b * .5); g.quadraticCurveTo(x, y - b * .62, x - a * .85, y - b * .5); g.closePath(); fillStroke(o.hatTrim ?? mix(c, INK, .45));
+      g.beginPath(); g.moveTo(x - a * .9, y - b * .55); g.quadraticCurveTo(x - a * 1.35, y - b * .4, x - a * 1.42, y - b * .18); g.quadraticCurveTo(x, y - b * .38, x + a * 1.42, y - b * .18); g.quadraticCurveTo(x + a * 1.35, y - b * .4, x + a * .9, y - b * .55); g.quadraticCurveTo(x, y - b * .6, x - a * .9, y - b * .55); g.closePath(); fillStroke(mix(c, INK, .15));
+    } else if (o.hat === 'visor') { // sun visor: band + long brim, hair shows on top
+      g.beginPath(); g.moveTo(x - a * 1.0, y - b * 0.55); g.quadraticCurveTo(x, y - b * 0.82, x + a * 1.0, y - b * 0.55); g.lineTo(x + a * 0.98, y - b * 0.38); g.quadraticCurveTo(x, y - b * 0.64, x - a * 0.98, y - b * 0.38); g.closePath(); fillStroke(c);
+      g.beginPath(); g.moveTo(x + a * .3, y - b * .55); g.quadraticCurveTo(x + a * 1.3, y - b * .6, x + a * 1.55, y - b * .35); g.lineTo(x + a * .35, y - b * .4); g.closePath(); fillStroke(o.hatTrim ?? mix(c, INK, .25));
+    } else if (o.hat === 'bandana') { // tied bandana over the scalp, knot + tails at the back
+      g.beginPath(); g.moveTo(x - a * 1.04, y - b * .32); g.bezierCurveTo(x - a * 1.05, y - b * 1.38, x + a * 1.05, y - b * 1.38, x + a * 1.04, y - b * .32); g.quadraticCurveTo(x, y - b * .52, x - a * 1.04, y - b * .32); g.closePath(); fillStroke(c);
+      g.save(); g.clip(); g.fillStyle = o.hatTrim ?? '#ffffff'; for (let i = 0; i < 14; i++) { g.beginPath(); g.arc(x - a + (i % 5) * a * .5 + (Math.floor(i / 5) % 2) * a * .25, y - b * (.55 + Math.floor(i / 5) * .28), 3 * U, 0, 7); g.fill(); } g.restore();
+      for (const r of [-.5, .3]) { g.save(); g.translate(x - a * 1.05, y - b * .45); g.rotate(r - Math.PI / 2); g.beginPath(); g.moveTo(0, 0); g.lineTo(-7 * U, 26 * U); g.lineTo(7 * U, 24 * U); g.closePath(); fillStroke(c); g.restore(); }
     }
   }
   face(g, kind, p, [hx, hy], B) {
@@ -371,4 +448,38 @@ export class Toon {
     if (this.o.glasses || p.glasses) { g.lineWidth = 3 * u; g.strokeStyle = INK; for (const x of [eL, eR]) { g.beginPath(); g.arc(x, ly, 12 * u, 0, 7); g.stroke(); } ln(3, [eL + 12 * u, ly], [eR - 12 * u, ly]); }
     if (this.o.beard) { g.fillStyle = this.o.beard; g.beginPath(); g.moveTo(mx - 20 * u, my - 10 * u); g.quadraticCurveTo(mx, my - 16 * u, mx + 20 * u, my - 10 * u); g.quadraticCurveTo(mx + 6 * u, my - 4 * u, mx, my - 6 * u); g.quadraticCurveTo(mx - 6 * u, my - 4 * u, mx - 20 * u, my - 10 * u); g.fill(); g.lineWidth = 1.5 * u; g.stroke(); }
   }
+}
+
+// ---- cast variety: every character (and every video) gets a different haircut / hat ----
+// castLooks(seed, specs) → one look per spec, all with distinct hair styles, hair colours and hats.
+//   seed: the video name (string) or a number, so each video differs but re-renders stay identical.
+//   spec: 'm' | 'f' | { g: 'm'|'f', age: 'kid'|'adult'|'old', hat: true|false|0..1 (chance, default .5), style, hatKind }
+// Usage: const LK = castLooks('mapache', ['m', 'f', { g: 'm', age: 'old' }]); new Toon({ shirt: '#f80', ...LK[0] })
+const HAIR_COLS = { adult: ['#1c120d', '#2e1c12', '#4a2c1a', '#6b4630', '#8a5a32', '#b5793f', '#d9a55a', '#e8c97a', '#a8442a', '#c8642e'], old: ['#a9a7ab', '#d8d4cc', '#efece6', '#8d8a90'] };
+const HAIR_STYLES = {
+  m: { adult: ['short', 'spiky', 'curly', 'afro', 'buzz', 'slick', 'parted', 'side', 'wavy', 'mohawk', 'topknot'], kid: ['spiky', 'bowl', 'curly', 'short', 'side', 'afro', 'mohawk', 'wavy'], old: ['bald', 'slick', 'parted', 'short', 'buzz'] },
+  f: { adult: ['long', 'wavy-long', 'ponytail', 'bun', 'curly', 'afro', 'wavy', 'topknot'], kid: ['pigtails', 'ponytail', 'long', 'curly', 'bun', 'wavy-long'], old: ['bun', 'curly', 'short', 'wavy'] },
+};
+const HATS = { adult: ['cap', 'backcap', 'snapback', 'beanie', 'pompom', 'bucket', 'visor', 'bandana', 'flatcap', 'band'], kid: ['cap', 'backcap', 'pompom', 'bucket', 'snapback', 'band'], old: ['flatcap', 'fedora', 'bucket', 'beanie'] };
+const HAT_COLS = ['#e8453c', '#1f7fd8', '#2a2f3a', '#f2c230', '#1fa86a', '#ff8a2a', '#7a3fd8', '#ff5fa2', '#3aa8c8', '#f4efe6', '#8a5a2a'];
+const TRIMS = ['#ffffff', '#ffd23f', '#1c1519', '#ff3a4a', '#3ad1ff'];
+function rng(seed) { let h = typeof seed === 'string' ? [...seed].reduce((s, ch) => Math.imul(s ^ ch.charCodeAt(0), 2654435761) >>> 0, 2166136261) : (seed >>> 0) || 1; return () => { h ^= h << 13; h >>>= 0; h ^= h >> 17; h ^= h << 5; h >>>= 0; return h / 4294967296; }; }
+export function castLooks(seed, specs) {
+  const R = rng(seed), shuf = (arr) => { const x = [...arr]; for (let i = x.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [x[i], x[j]] = [x[j], x[i]]; } return x; };
+  const used = { style: new Set(), col: new Set(), hat: new Set(), hcol: new Set() };
+  const pick = (arr, set) => { const s = shuf(arr); const v = s.find(q => !set.has(q)) ?? s[0]; set.add(v); return v; };
+  return specs.map((sp) => {
+    sp = typeof sp === 'string' ? { g: sp } : sp; const g = sp.g ?? 'm', age = sp.age ?? 'adult';
+    const style = sp.style ?? pick(HAIR_STYLES[g][age], used.style);
+    const color = sp.color ?? pick(HAIR_COLS[age === 'old' ? 'old' : 'adult'], used.col);
+    const p = sp.hat === true ? 1 : sp.hat === false ? 0 : (sp.hat ?? .5);
+    const look = { hair: { color, style } };
+    if (sp.hatKind || R() < p) {
+      let hat = sp.hatKind ?? pick(HATS[age], used.hat);
+      if (g === 'f' && (style === 'bun' || style === 'topknot') && ['cap', 'snapback', 'beanie', 'pompom', 'bucket'].includes(hat)) hat = 'visor'; // keep the bun visible
+      Object.assign(look, { hat, hatColor: pick(HAT_COLS, used.hcol), hatTrim: TRIMS[Math.floor(R() * TRIMS.length)], hatStripes: R() < .35 ? TRIMS[Math.floor(R() * TRIMS.length)] : null });
+    }
+    if (g === 'f' && R() < .5) look.hair.tie = HAT_COLS[Math.floor(R() * HAT_COLS.length)];
+    return look;
+  });
 }
