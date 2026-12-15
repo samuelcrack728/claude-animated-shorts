@@ -80,6 +80,7 @@ with word-synced subtitles, a synthesized music bed and SFX. Rendered headless w
 | La lámpara de don Ernesto: 30 años encendida en la montaña… y no esperaba a nadie (historia con giro, cartoon 3D, cámara Ricks, 60 fps) | `web/lampara.js` + `web/giro5.js` (montaña con curva cerrada, cabaña con lámpara, camiones, pueblo colonial de noche, cuarto de madera) | narrador Jorge (`src/tts.py lampara`) |
 | Las tres mentiras: todos nacen con un número en la muñeca; mamá tenía cero… o eso creía (historia con giro, cartoon 3D, cámara Ricks con encuadre `keep`, 60 fps) | `web/mentiras.js` + `web/giro5.js` (barrio europeo, cocina humilde en sepia, cuarto con el certificado, cafetería de noche) | narrador Jorge (`src/tts.py mentiras`) |
 | La «inútil»: la cajera que hacía esperar a una señora… para salvarla de un estafador (historia con giro, cartoon 3D, cámara Ricks con encuadre `keep`, 60 fps) | `web/cajera.js` + `web/giro5.js` (distrito financiero con patrulla, banco con fila y reloj, guarida del estafador con sirenas) | narrador Jorge (`src/tts.py cajera`) |
+| Si la gravedad se apagara cinco segundos (v2: flotas pero no sales disparado, el aire se escapa, gotas de mar del tamaño de casas, la Tierra se expande, terremotos y tsunamis; cartoon 3D, cámara Ricks `keep`, 60 fps) | `web/gravedad5b.js` (paseo de playa, piscina, Tierra con corte de capas, ola de tsunami) | narrador Jorge (`src/tts.py gravedad5b`) |
 
 Audio files are not committed: put the voice MP3s in `audio/` before rebuilding.
 

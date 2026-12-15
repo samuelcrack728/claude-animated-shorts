@@ -797,6 +797,16 @@ GAPS['lampara'] = {0: .08, 1: .3, 2: .3, 3: .15, 4: .3, 5: .06, 6: .1, 7: .4, 8:
 GAPS['mentiras'] = {0: .25, 1: .3, 2: .2, 3: .35, 4: .15, 5: .15, 6: .3, 7: .3, 8: .15, 9: .3, 10: .35, 11: .3, 12: .1, 13: .3, 14: .1, 15: .3, 16: .1, 17: .4, 18: .2}
 GAPS['cajera'] = {0: .15, 1: .3, 2: .1, 3: .25, 4: .2, 5: .12, 6: .2, 7: .3, 8: .12, 9: .2, 10: .35, 11: .06, 12: .4, 13: .2, 14: .2, 15: .2, 16: .25, 17: .35, 18: .1, 19: .4}
 def norm(x): return re.sub(r'[^\wáéíóúñü]', '', x.lower())
+# 2026-12-15: "¿Qué pasaría si la gravedad se apagara 5 segundos?" (guion del usuario, versión 2: flotas pero no sales disparado, el aire escapa, gotas de mar del tamaño de casas, la Tierra se expande, terremotos y tsunamis), cartoon 3D Ricks, cuerpo v2, playa, 60 fps, NARRADOR voice
+SCRIPTS['gravedad5b'] = ['Si la gravedad se apagara cinco segundos,', 'no saldrías volando…', 'pasaría algo MUCHO peor.',
+  'Segundo uno: todo flota.', 'Tú, tu perro, tu café.', 'Pero tranquilo: no sales disparado,', 'porque giras junto con la Tierra.',
+  'Segundo dos: el aire, que estaba aplastado contra el suelo,', 'empieza a escaparse hacia el espacio.', 'Tus oídos truenan.',
+  'Segundo tres: ríos, piscinas y mares se despegan del suelo', 'en gotas del tamaño de casas.',
+  'Segundo cuatro: lo más aterrador.', 'El centro de la Tierra está aplastado por su propio peso.', 'Sin gravedad…', 'el planeta empieza a EXPANDIRSE.',
+  'Segundo cinco: la gravedad vuelve.', 'Todo cae al mismo tiempo.', 'Terremotos en todo el mundo', 'y tsunamis en cada costa.',
+  'Cinco segundos.', 'Eso bastaría.', '¿Qué harías tú en esos cinco segundos?']
+GAPS['gravedad5b'] = {0: .06, 1: .15, 2: .4, 3: .15, 4: .3, 5: .06, 6: .4, 7: .06, 8: .2, 9: .4, 10: .06, 11: .4, 12: .25, 13: .3, 14: .1, 15: .45, 16: .2, 17: .25, 18: .06, 19: .45, 20: .2, 21: .35}
+
 async def main(name):
     sents = SCRIPTS[name]
     vo, rate, pitch = VOICES.get(name, NARRADOR)

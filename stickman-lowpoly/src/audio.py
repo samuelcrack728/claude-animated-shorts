@@ -704,6 +704,15 @@ WORD_SFX['anillos'] = dict(bpm=96, mood='tense', chords=[(52, 'm'), (48, 'M'), (
    (6, 'Pero', 0, 'whoosh_dn', .8), (7, 'sombra', 0, 'hum', .7), (7, 'meses', 0, 'ticks', .7), (8, 'fríos', 0, 'wave', .6),
    (9, 'roca', 0, 'whoosh', .8), (9, 'hielo', 0, 'shatter', .6), (9, 'meteoritos', 0, 'boom', 1), (9, 'meteoritos', .1, 'rumble', .8),
    (10, 'espectacular', 0, 'chime', .8), (11, 'pagar', 0, 'boom', .8)], off=[(6, 7, .45), (10, 12, .5)])
+WORD_SFX['gravedad5b'] = dict(bpm=100, mood='tense', chords=[(50, 'm'), (46, 'M'), (53, 'M'), (48, 'M')], intro=[(0.0, 'riser', .5), (0.02, 'whoosh', .6)], ev=[
+   (0, 'gravedad', 0, 'glitch', .8), (0, 'cinco', 0, 'tock', .9), (1, 'volando', 0, 'whoosh', .7), (2, 'MUCHO', 0, 'boom', .9), (3, 'uno', 0, 'ding', .9), (3, 'flota', 0, 'whoosh', .7),
+   (4, 'Tú', 0, 'pop', .9), (4, 'perro', 0, 'boing', .8), (4, 'café', 0, 'splash', .6), (5, 'tranquilo', 0, 'chime', .7), (5, 'disparado', 0, 'whoosh', .6), (6, 'giras', 0, 'whoosh', .6), (6, 'Tierra', 0, 'chime', .7),
+   (7, 'dos', 0, 'ding', .9), (7, 'aire', 0, 'wave', .6), (7, 'aplastado', 0, 'thud', .8), (8, 'escaparse', 0, 'whoosh', .9), (8, 'espacio', 0, 'whoosh_dn', .6), (9, 'truenan', 0, 'crunch', .9), (9, 'truenan', .15, 'pop', 1),
+   (10, 'tres', 0, 'ding', .9), (10, 'piscinas', 0, 'splash', .8), (10, 'mares', 0, 'wave', .8), (10, 'despegan', 0, 'whoosh', .7), (11, 'casas', 0, 'boom', .8),
+   (12, 'cuatro', 0, 'ding', .9), (12, 'aterrador', 0, 'whoosh_dn', .8), (13, 'centro', 0, 'hum', .7), (13, 'peso', 0, 'thud', .9), (14, 'gravedad', 0, 'glitch', .6),
+   (15, 'EXPANDIRSE', 0, 'rumble', 1), (15, 'EXPANDIRSE', .1, 'boom', .8), (16, 'cinco', 0, 'ding', .9), (16, 'vuelve', 0, 'riser', .6), (17, 'cae', 0, 'boom', 1), (17, 'cae', .05, 'crunch', 1),
+   (18, 'Terremotos', 0, 'rumble', 1), (18, 'mundo', 0, 'shatter', .6), (19, 'tsunamis', 0, 'wave', 1), (19, 'costa', 0, 'splash', .9),
+   (20, 'segundos', 0, 'tock', .9), (21, 'bastaría', 0, 'boom', .7), (22, 'harías', 0, 'chime', .8)], off=[(12, 13, .45), (20, 22, .5)])
 WORD_SFX['lampara'] = dict(bpm=76, mood='calm', chords=[(50, 'm'), (46, 'M'), (41, 'M'), (48, 'M')], intro=[(0.0, 'hum', .5), (0.02, 'whoosh', .5)], ev=[
    (0, 'TREINTA', 0, 'tock', .7), (0, 'lámpara', 0, 'chime', .8), (1, 'montaña', 0, 'whoosh', .6), (2, 'noches', 0, 'crickets', .6), (3, 'LOCO', 0, 'thud', .8),
    (4, 'esposa', 0, 'chime', .6), (5, 'vecinos', 0, 'pop', .7), (6, 'apagara', 0, 'pop', .7), (7, 'sonreía', 0, 'ding', .6), (8, 'murió', 0, 'boom', .7),

@@ -7,7 +7,5 @@ audio/out/
 real/img/
 logs/
 logs_*.txt
-<<<<<<< HEAD
-=======
 *.ready
->>>>>>> origin/claude/zealous-maxwell-fwrec1
+__pycache__/
