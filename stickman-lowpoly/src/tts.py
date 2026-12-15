@@ -786,6 +786,17 @@ SCRIPTS['notas'] = ['Durante años, mi papá me dejó una nota en el almuerzo.',
   'El día de mi graduación encontré la última.', 'Decía:', '«Si lees esto, ya terminaste el colegio.', 'Supe que estaba enfermo y escribí MIL notas antes de irme.', 'Esta es la última.', 'Estoy orgulloso de ti».',
   'Él nunca se perdió un solo día.']
 GAPS['notas'] = {0: .2, 1: .06, 2: .3, 3: .15, 4: .06, 5: .4, 6: .45, 7: .1, 8: .3, 9: .1, 10: .25, 11: .1, 12: .4, 13: .2, 14: .15, 15: .2, 16: .3, 17: .3, 18: .5}
+# 2026-12-15 (later): 3 "¿Qué pasaría si…?" shorts from the user's scripts (sinpeso: gravity off 5 s, the planet expands; ano3026: waking in 3026; cucharada: a teaspoon of neutron star), cartoon 3D Ricks, body v2, 60 fps, NARRADOR voice
+SCRIPTS['sinpeso'] = ['Si la gravedad se apagara cinco segundos, no saldrías volando…', 'pasaría algo MUCHO peor.', 'Segundo uno: todo flota.', 'Tú, tu perro, tu café.', 'Pero tranquilo: no sales disparado, porque giras junto con la Tierra.',
+  'Segundo dos: el aire, que estaba aplastado contra el suelo, empieza a escaparse hacia el espacio.', 'Tus oídos truenan.', 'Segundo tres: ríos, piscinas y mares se despegan del suelo en gotas del tamaño de casas.',
+  'Segundo cuatro: lo más aterrador.', 'El centro de la Tierra está aplastado por su propio peso.', 'Sin gravedad…', 'el planeta empieza a EXPANDIRSE.', 'Segundo cinco: la gravedad vuelve.', 'Todo cae al mismo tiempo.',
+  'Terremotos en todo el mundo y tsunamis en cada costa.', 'Cinco segundos.', 'Eso bastaría.', '¿Qué harías tú en esos cinco segundos?']
+SCRIPTS['ano3026'] = ['Despiertas en el año tres mil veintiséis…', 'y lo primero que descubres es que nadie te entiende.', 'El idioma cambia muchísimo en mil años.', 'El español de hace mil años hoy casi no lo entenderías.', 'Tú serías el extranjero en tu propia ciudad.',
+  'Tu cuerpo tampoco estaría listo.', 'Tus defensas nunca han visto los gérmenes del futuro.', 'Un simple resfriado podría tumbarte.', 'Tu dinero no vale nada,', 'tu nombre no aparece en ningún sistema', 'y tu casa…', 'ahora es un rascacielos.',
+  'Pero esa noche miras arriba…', 'y reconoces algo.', 'Las estrellas se mueven tan lento que en mil años casi no cambian.', 'En un mundo totalmente nuevo, lo único familiar sería el cielo.', '¿Te atreverías a despertar?']
+SCRIPTS['cucharada'] = ['Esta cucharadita pesa más que TODAS las personas de la Tierra juntas.', 'Es materia de una estrella de neutrones:', 'una estrella muerta tan aplastada que una cucharadita pesa miles de millones de toneladas.', 'Imagina que cae en tu ciudad.',
+  'Atravesaría el asfalto, la roca y el planeta entero,', 'como un cuchillo caliente en mantequilla,', 'directo hacia el centro de la Tierra.', 'Pero la realidad es todavía más loca.', 'Lejos de su estrella, nada la mantiene comprimida.',
+  'Esa materia se expandiría de golpe, en una explosión gigantesca.', 'Nunca llegaría a tocar el suelo.', 'Una cucharadita.', 'Eso es todo lo que hace falta.', 'Sígueme para más locuras del universo.']
 def norm(x): return re.sub(r'[^\wáéíóúñü]', '', x.lower())
 async def main(name):
     sents = SCRIPTS[name]
