@@ -691,6 +691,12 @@ WORD_SFX['lampara'] = dict(bpm=76, mood='calm', chords=[(50, 'm'), (46, 'M'), (4
    (9, 'APAGADA', 0, 'click', .9), (9, 'APAGADA', .05, 'thud', .7), (10, 'MOTORES', 0, 'rumble', .9), (11, 'camiones', 0, 'skid', .7), (12, 'bajaron', 0, 'thud', .6),
    (13, 'luz', 0, 'ding', .7), (14, 'ÚNICA', 0, 'chime', .8), (15, 'PELIGROSA', 0, 'screech', .7), (16, 'nadie', 0, 'whoosh_dn', .6), (17, 'CUIDANDO', 0, 'riser', .6),
    (17, 'todos', 0, 'chime', .9), (18, 'enciende', 0, 'click', .8), (18, 'noche', 0, 'chime', .7)], off=[(8, 10, .5), (16, 17, .55)])
+WORD_SFX['notas'] = dict(bpm=74, mood='calm', chords=[(48, 'M'), (43, 'M'), (45, 'm'), (41, 'M')], intro=[(0.0, 'chime', .5), (0.02, 'whoosh', .5)], ev=[
+   (0, 'nota', 0, 'pop', .7), (0, 'almuerzo', 0, 'click', .7), (1, 'días', 0, 'whoosh', .5), (2, 'fallar', 0, 'thud', .7), (3, 'Chistes', 0, 'pop', .7), (3, 'dibujitos', 0, 'pop', .7),
+   (3, 'frases', 0, 'pop', .7), (4, 'burlaba', 0, 'boing', .5), (5, 'TODAS', 0, 'chime', .8), (6, 'quince', 0, 'ding', .6), (6, 'murió', 0, 'boom', .6), (7, 'siguiente', 0, 'riser', .4),
+   (8, 'nota', 0, 'click', .8), (8, 'nota', .05, 'ding', .7), (9, 'también', 0, 'whoosh', .5), (10, 'letra', 0, 'thud', .7), (11, 'mamá', 0, 'tick', .6), (12, 'pregunté', 0, 'whoosh_dn', .5),
+   (13, 'graduación', 0, 'chime', .8), (13, 'última', 0, 'click', .7), (14, 'Decía', 0, 'riser', .5), (16, 'enfermo', 0, 'whoosh_dn', .5), (16, 'MIL', 0, 'boom', .7), (17, 'última', 0, 'chime', .7),
+   (18, 'orgulloso', 0, 'chime', .9), (19, 'día', 0, 'chime', .8)], off=[(6, 7, .35), (16, 17, .55)])
 WORD_SFX['mentiras'] = dict(bpm=80, mood='calm', chords=[(45, 'm'), (41, 'M'), (48, 'M'), (43, 'M')], intro=[(0.0, 'chime', .5), (0.02, 'whoosh', .5)], ev=[
    (0, 'NÚMERO', 0, 'ding', .8), (1, 'MENTIRAS', 0, 'glitch', .6), (1, 'toda', 0, 'thud', .6), (2, 'novecientas', 0, 'pop', .8), (3, 'CERO', 0, 'chime', .9),
    (4, 'admiré', 0, 'chime', .6), (5, 'honesta', 0, 'pop', .8), (6, 'sola', 0, 'thud', .7), (7, 'certificado', 0, 'whoosh', .6), (8, 'cero', 0, 'tick', .7),
@@ -743,7 +749,7 @@ for name, cfg in VIDEOS.items():
         s = SFX[kind](); i = int(t0 * SR); pan = 0.0 if kind in ('boom', 'thud', 'rumble', 'riser', 'hum') else (-.45 if k % 2 else .45)
         sfxL[i:i + len(s)] += s * lv * np.sqrt((1 - pan) / 2) * 1.414; sfxR[i:i + len(s)] += s * lv * np.sqrt((1 + pan) / 2) * 1.414
     sfxL, sfxR = sfxL[:N], sfxR[:N]
-    DRY = name in ('porche', 'mapache', 'celular', 'saturno', 'agua', 'cubo', 'dolor', 'ladron', 'genio', 'sofia', 'propina', 'examen', 'piloto', 'planetas', 'encendedor', 'carro', 'ventana', 'altura', 'abuelo', 'mente', 'bostezo', 'grito', 'billeteras', 'cocinero', 'platos', 'arepas', 'azteca', 'gravedad5', 'congelar', 'acelerar', 'crecer', 'sol8', 'otro', 'borde', 'cable', 'alejandro', 'pajaro', 'gomitas', 'carrito', 'paloma', 'martin', 'herencia', 'colegio', 'crush', 'sinhumanos', 'lampara', 'mentiras', 'cajera')  # the user asked for no echo: no delay-based widening, SFX centred
+    DRY = name in ('porche', 'mapache', 'celular', 'saturno', 'agua', 'cubo', 'dolor', 'ladron', 'genio', 'sofia', 'propina', 'examen', 'piloto', 'planetas', 'encendedor', 'carro', 'ventana', 'altura', 'abuelo', 'mente', 'bostezo', 'grito', 'billeteras', 'cocinero', 'platos', 'arepas', 'azteca', 'gravedad5', 'congelar', 'acelerar', 'crecer', 'sol8', 'otro', 'borde', 'cable', 'alejandro', 'pajaro', 'gomitas', 'carrito', 'paloma', 'martin', 'herencia', 'colegio', 'crush', 'sinhumanos', 'lampara', 'mentiras', 'cajera', 'notas')  # the user asked for no echo: no delay-based widening, SFX centred
     if DRY:
         musL2 = musR2 = mus; sfxL = sfxR = (sfxL + sfxR) * .5
     else:

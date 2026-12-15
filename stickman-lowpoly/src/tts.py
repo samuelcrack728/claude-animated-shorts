@@ -780,6 +780,12 @@ SCRIPTS['cajera'] = ['Una señora de setenta años llegó al banco y pidió reti
 GAPS['lampara'] = {0: .08, 1: .3, 2: .3, 3: .15, 4: .3, 5: .06, 6: .1, 7: .4, 8: .2, 9: .45, 10: .25, 11: .25, 12: .08, 13: .35, 14: .06, 15: .4, 16: .25, 17: .45}
 GAPS['mentiras'] = {0: .25, 1: .3, 2: .2, 3: .35, 4: .15, 5: .15, 6: .3, 7: .3, 8: .15, 9: .3, 10: .35, 11: .3, 12: .1, 13: .3, 14: .1, 15: .3, 16: .1, 17: .4, 18: .2}
 GAPS['cajera'] = {0: .15, 1: .3, 2: .1, 3: .25, 4: .2, 5: .12, 6: .2, 7: .3, 8: .12, 9: .2, 10: .35, 11: .06, 12: .4, 13: .2, 14: .2, 15: .2, 16: .25, 17: .35, 18: .1, 19: .4}
+# 2026-12-15: historia del usuario (notas: las notas del almuerzo de papá, mil notas antes de irse), cartoon 3D Ricks, cuerpo v2, 60 fps, NARRADOR voice
+SCRIPTS['notas'] = ['Durante años, mi papá me dejó una nota en el almuerzo.', 'Todos los días.', 'Sin fallar uno.', 'Chistes malos, dibujitos, frases de ánimo.', 'Yo me burlaba…', 'pero las guardaba TODAS.',
+  'Cuando cumplí quince, mi papá murió.', 'Pero a la mañana siguiente…', 'había una nota.', 'Y al otro día también.', 'Misma letra.', 'Pensé que era mi mamá imitándolo.', 'Nunca le pregunté.',
+  'El día de mi graduación encontré la última.', 'Decía:', '«Si lees esto, ya terminaste el colegio.', 'Supe que estaba enfermo y escribí MIL notas antes de irme.', 'Esta es la última.', 'Estoy orgulloso de ti».',
+  'Él nunca se perdió un solo día.']
+GAPS['notas'] = {0: .2, 1: .06, 2: .3, 3: .15, 4: .06, 5: .4, 6: .45, 7: .1, 8: .3, 9: .1, 10: .25, 11: .1, 12: .4, 13: .2, 14: .15, 15: .2, 16: .3, 17: .3, 18: .5}
 def norm(x): return re.sub(r'[^\wáéíóúñü]', '', x.lower())
 async def main(name):
     sents = SCRIPTS[name]

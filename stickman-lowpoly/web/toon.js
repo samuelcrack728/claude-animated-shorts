@@ -415,6 +415,12 @@ export class Toon {
     } else if (o.hat === 'band') { // headband with a knot at the back
       g.beginPath(); g.moveTo(x - a * 1.0, y - b * 0.55); g.quadraticCurveTo(x, y - b * 0.78, x + a * 1.0, y - b * 0.55); g.lineTo(x + a * 0.98, y - b * 0.4); g.quadraticCurveTo(x, y - b * 0.62, x - a * 0.98, y - b * 0.4); g.closePath(); fillStroke(c);
       g.beginPath(); g.moveTo(x - a * 0.95, y - b * 0.5); g.lineTo(x - a * 1.35, y - b * 0.25); g.lineTo(x - a * 1.25, y - b * 0.6); g.closePath(); fillStroke(c);
+    } else if (o.hat === 'grad') { // graduation mortarboard: skull cap, flat diamond board, button + tassel hanging to one side
+      g.beginPath(); g.moveTo(x - a * 0.78, y - b * 0.62); g.quadraticCurveTo(x, y - b * 0.48, x + a * 0.78, y - b * 0.62); g.lineTo(x + a * 0.7, y - b * 1.08); g.quadraticCurveTo(x, y - b * 1.0, x - a * 0.7, y - b * 1.08); g.closePath(); fillStroke(c);
+      g.beginPath(); g.moveTo(x - a * 1.38, y - b * 1.1); g.lineTo(x, y - b * 1.32); g.lineTo(x + a * 1.38, y - b * 1.1); g.lineTo(x, y - b * 0.92); g.closePath(); fillStroke(mix(c, '#ffffff', .12));
+      const tc = o.hatTrim ?? '#ffd23f'; g.beginPath(); g.arc(x, y - b * 1.12, 3.4 * U, 0, 7); fillStroke(tc);
+      g.strokeStyle = tc; g.lineWidth = 3.4 * U; g.beginPath(); g.moveTo(x, y - b * 1.12); g.quadraticCurveTo(x + a * 0.9, y - b * 1.14, x + a * 1.05, y - b * 0.7); g.stroke();
+      g.beginPath(); g.moveTo(x + a * 0.98, y - b * 0.72); g.lineTo(x + a * 1.12, y - b * 0.72); g.lineTo(x + a * 1.08, y - b * 0.42); g.lineTo(x + a * 1.0, y - b * 0.42); g.closePath(); g.fillStyle = tc; g.fill(); g.lineWidth = lw; g.strokeStyle = INK; g.stroke();
     } else if (o.hat === 'tophat') {
       g.beginPath(); g.rect(x - a * 0.62, y - b * 1.9, a * 1.24, b * 1.25); fillStroke(c);
       g.beginPath(); g.ellipse(x, y - b * 0.68, a * 1.12, 6 * U, 0, 0, 7); fillStroke(mix(c, INK, .2));
