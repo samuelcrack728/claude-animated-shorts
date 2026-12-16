@@ -807,6 +807,21 @@ SCRIPTS['gravedad5b'] = ['Si la gravedad se apagara cinco segundos,', 'no saldr�
   'Cinco segundos.', 'Eso bastaría.', '¿Qué harías tú en esos cinco segundos?']
 GAPS['gravedad5b'] = {0: .06, 1: .15, 2: .4, 3: .15, 4: .3, 5: .06, 6: .4, 7: .06, 8: .2, 9: .4, 10: .06, 11: .4, 12: .25, 13: .3, 14: .1, 15: .45, 16: .2, 17: .25, 18: .06, 19: .45, 20: .2, 21: .35}
 
+# 2026-12-15: 3 historias con giro del usuario (notas: las mil notas del papá; perro: el perro de la parada del bus y el anciano ciego; ascensor: el piso siete de un hotel de seis pisos), cartoon 3D Ricks, cuerpo v2, 60 fps, NARRADOR voice
+SCRIPTS['notas'] = ['Durante años, mi papá me dejó una nota en el almuerzo.', 'Todos los días.', 'Sin fallar uno.', 'Chistes malos, dibujitos, frases de ánimo.', 'Yo me burlaba…', 'pero las guardaba todas.',
+  'Cuando cumplí quince, mi papá murió.', 'Pero a la mañana siguiente…', 'había una nota.', 'Y al otro día también.', 'Misma letra.', 'Pensé que era mi mamá imitándolo.', 'Nunca le pregunté.',
+  'El día de mi graduación encontré la última.', 'Decía:', '«Si lees esto, ya terminaste el colegio.', 'Supe que estaba enfermo y escribí mil notas antes de irme.', 'Esta es la última.', 'Estoy orgulloso de ti».',
+  'Él nunca se perdió un solo día.']
+SCRIPTS['perro'] = ['Todos los días, a las seis en punto, este perro se sentaba en la parada del bus.', 'El pueblo entero tenía una teoría:', 'su dueño había muerto,', 'y él lo seguía esperando.',
+  'Le llevaban comida,', 'le tomaban fotos,', 'lloraban.', 'Un día, una niña decidió seguirlo.', 'Quería ver qué hacía cuando el bus se iba.', 'El bus llegó.', 'Se bajó un anciano ciego.',
+  'El perro se levantó,', 'se pegó a su pierna…', 'y lo guio, paso a paso, hasta su casa.', 'Nadie lo había notado.', 'El perro no estaba esperando a nadie.', 'Alguien lo estaba esperando a ÉL.']
+SCRIPTS['ascensor'] = ['Yo marqué el piso tres.', 'El ascensor se detuvo en el siete.', 'Las puertas se abrieron a un pasillo oscuro.', 'Nadie.', 'Silencio total.', 'Pensé que era una falla…',
+  'hasta que pasó la noche siguiente.', 'Y la otra.', 'La tercera noche, una señora entró conmigo.', 'Sin mirarme, susurró:', '«No te bajes en el siete».', 'Y salió en el piso dos.',
+  'A la mañana fui a quejarme.', 'El recepcionista me miró confundido y dijo:', '«Señor… este hotel solo tiene seis pisos».', 'Bajé la vista hacia mi tarjeta.', 'Habitación setecientos cuatro.', 'Y esa noche…', 'el ascensor vino a buscarme.']
+GAPS['notas'] = {0: .25, 1: .1, 2: .3, 3: .25, 4: .1, 5: .45, 6: .45, 7: .1, 8: .3, 9: .2, 10: .3, 11: .2, 12: .45, 13: .2, 14: .2, 15: .2, 16: .25, 17: .25, 18: .5}
+GAPS['perro'] = {0: .3, 1: .1, 2: .1, 3: .4, 4: .08, 5: .08, 6: .4, 7: .2, 8: .35, 9: .2, 10: .3, 11: .1, 12: .1, 13: .4, 14: .3, 15: .25}
+GAPS['ascensor'] = {0: .2, 1: .3, 2: .3, 3: .25, 4: .3, 5: .1, 6: .2, 7: .35, 8: .2, 9: .15, 10: .3, 11: .45, 12: .2, 13: .15, 14: .4, 15: .25, 16: .45, 17: .15}
+
 async def main(name):
     sents = SCRIPTS[name]
     vo, rate, pitch = VOICES.get(name, NARRADOR)

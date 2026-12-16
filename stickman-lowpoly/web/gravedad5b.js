@@ -331,5 +331,5 @@ E.run({
   render: (t, shot) => { const p = E.camera.position; E.aimSun(v3(p.x, 0, p.z - 6), shot.set === 'SP' ? 30 : 34); L.cine(shot.env.day ? L.RICKS_DAY : L.RICKS); L.tint(shot.env.tint); L.render(lens); },
   overlay: (t) => { fx(t); E.vignette(.35); },
   caption: (t) => L.drawCaption(WD, t, 1200),
-  drift: { roll: .3, ricks: { keep: true } }, xfade: 3 / 30,
+  drift: { roll: .3, ricks: { keep: true, amp: 2.6, period: 1.15 } }, xfade: 3 / 30, // amp/period up: the first render measured 6 %w/s median (target ~20)
 });
