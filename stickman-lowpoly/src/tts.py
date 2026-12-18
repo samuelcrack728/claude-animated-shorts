@@ -822,6 +822,24 @@ GAPS['notas'] = {0: .25, 1: .1, 2: .3, 3: .25, 4: .1, 5: .45, 6: .45, 7: .1, 8: 
 GAPS['perro'] = {0: .3, 1: .1, 2: .1, 3: .4, 4: .08, 5: .08, 6: .4, 7: .2, 8: .35, 9: .2, 10: .3, 11: .1, 12: .1, 13: .4, 14: .3, 15: .25}
 GAPS['ascensor'] = {0: .2, 1: .3, 2: .3, 3: .25, 4: .3, 5: .1, 6: .2, 7: .35, 8: .2, 9: .15, 10: .3, 11: .45, 12: .2, 13: .15, 14: .4, 15: .25, 16: .45, 17: .15}
 
+# 2026-12-18: 3 "¿Qué pasaría si…?" del usuario (cocacola: vender Coca-Cola en el antiguo Egipto; hoyo: caer por un hoyo que atraviesa la Tierra; internet: internet se apaga una semana), cartoon 3D Ricks, cuerpo v2, 60 fps, NARRADOR voice
+SCRIPTS['cocacola'] = ['¡Llegas al antiguo Egipto con mil latas de Coca-Cola…', 'y casi te ejecutan!', 'Abres la primera lata y…', '¡PSSST!', 'Todos gritan.', 'Creen que es una serpiente atrapada adentro.',
+  'Un guardia la prueba…', 'y abre los ojos como platos.', 'En Egipto no existía el azúcar.', 'Lo más dulce que habían probado era la miel.', 'En minutos tienes una fila de cien personas.',
+  'Pero hay un problema: no existen las monedas.', 'Te pagan con pan…', 'y con cerveza.', 'Sí, a los constructores de las pirámides les pagaban con cerveza.', 'Pero entonces llega el faraón.',
+  'Prueba tu bebida…', 'y declara que es una poción de los dioses.', 'Ahora eres rico…', 'pero te quedan solo diez latas.', '¿Y cuando se acaben?', 'Te van a acusar de brujo.', '¿Tú qué harías con la última lata?']
+SCRIPTS['hoyo'] = ['¡Saltas a un hoyo que atraviesa todo el planeta…', 'y vas a caer durante cuarenta y dos minutos!', 'Los primeros segundos sientes el vacío en el estómago.', 'Vas cada vez más rápido.',
+  'A los pocos kilómetros, el calor es insoportable.', 'Más abajo las rocas brillan rojas.', 'Al llegar al centro de la Tierra vas a casi veintiocho mil kilómetros por hora…',
+  'y allí abajo hace tanto calor como en la superficie del Sol.', 'Pero aquí viene lo loco:', 'después del centro, empiezas a frenar.', 'La gravedad ahora te jala hacia atrás.',
+  'Llegas al otro lado del mundo…', 'asomas la cabeza…', '¡y vuelves a caer!', 'Y si hay aire en el túnel, el roce te va frenando poco a poco…', 'hasta quedar flotando para siempre en el centro de la Tierra.', '¿Te atreverías a saltar?']
+SCRIPTS['internet'] = ['¡Mañana a las ocho de la mañana se apaga internet en todo el planeta…', 'y nadie sabe por qué!', 'Día uno: no hay WhatsApp, no hay TikTok, no hay YouTube.',
+  'Millones de personas miran el celular…', 'cada cinco segundos.', 'Día dos: las tarjetas dejan de funcionar.', 'Nadie puede pagar.', 'Las filas en los cajeros dan la vuelta a la cuadra…',
+  'y los cajeros tampoco sirven.', 'Día tres: los vuelos se retrasan, las tiendas cierran y la gente empieza a guardar comida.', 'Pero hay algo que sí sigue funcionando: el GPS.',
+  'Porque no depende de internet, sino de satélites.', 'Día siete: algo extraño pasa.', 'La gente sale a la calle…', 'y empieza a hablar con sus vecinos.', 'Y cuando internet regresa…',
+  'muchos ni siquiera se dan cuenta.', '¿Tú sobrevivirías una semana sin internet?']
+GAPS['cocacola'] = {0: .06, 1: .35, 2: .1, 3: .2, 4: .15, 5: .35, 6: .1, 7: .3, 8: .2, 9: .35, 10: .3, 11: .2, 12: .1, 13: .25, 14: .4, 15: .25, 16: .1, 17: .35, 18: .1, 19: .3, 20: .15, 21: .45}
+GAPS['hoyo'] = {0: .06, 1: .4, 2: .2, 3: .3, 4: .2, 5: .35, 6: .1, 7: .4, 8: .15, 9: .2, 10: .35, 11: .1, 12: .1, 13: .4, 14: .1, 15: .45}
+GAPS['internet'] = {0: .06, 1: .4, 2: .25, 3: .06, 4: .35, 5: .2, 6: .3, 7: .1, 8: .35, 9: .3, 10: .2, 11: .4, 12: .25, 13: .1, 14: .4, 15: .1, 16: .45}
+
 async def main(name):
     sents = SCRIPTS[name]
     vo, rate, pitch = VOICES.get(name, NARRADOR)

@@ -454,6 +454,14 @@ export class Toon {
       g.beginPath(); g.moveTo(x + a * .7, y - b * .95); g.quadraticCurveTo(x + a * 1.75, y - b * 1.05, x + a * 1.55, y - b * .45); g.quadraticCurveTo(x + a * 1.35, y - b * .62, x + a * 1.0, y - b * .55); g.closePath(); fillStroke('#f2c230');
       g.beginPath(); g.arc(x + a * .62, y - b * .98, 7 * U, 0, 7); fillStroke('#ffffff'); g.beginPath(); g.arc(x + a * .66, y - b * .98, 3 * U, 0, 7); g.fillStyle = INK; g.fill();
       for (let i = 0; i < 4; i++) { g.save(); g.translate(x - a * 1.05, y - b * (.6 + i * .28)); g.rotate(-1.9 + i * .25); g.beginPath(); g.ellipse(0, -18 * U, 6 * U, 20 * U, 0, 0, 7); g.fillStyle = i % 2 ? '#ffffff' : mix(fc, '#ffffff', .3); g.fill(); g.stroke(); g.restore(); }
+    } else if (o.hat === 'nemes') { // Egyptian pharaoh head-cloth: gold with blue stripes, lappets beside the face, cobra on the brow
+      const c1 = c ?? '#f2c230', c2 = o.hatStripes ?? '#1f4fa8';
+      g.beginPath(); g.moveTo(x - a * 1.02, y - b * .4); g.bezierCurveTo(x - a * 1.08, y - b * 1.42, x + a * 1.08, y - b * 1.42, x + a * 1.02, y - b * .4);
+      g.lineTo(x + a * 1.28, y + b * .95); g.lineTo(x + a * .86, y + b * .95); g.lineTo(x + a * .74, y - b * .22); g.quadraticCurveTo(x, y - b * .66, x - a * .74, y - b * .22);
+      g.lineTo(x - a * .86, y + b * .95); g.lineTo(x - a * 1.28, y + b * .95); g.closePath(); g.fillStyle = c1; g.fill();
+      g.save(); g.clip(); g.fillStyle = c2; for (let i = 0; i < 10; i++) g.fillRect(x - a * 1.5, y - b * 1.32 + i * b * .25, a * 3, b * .11); g.restore(); g.stroke();
+      g.beginPath(); g.moveTo(x - a * .8, y - b * .3); g.quadraticCurveTo(x, y - b * .74, x + a * .8, y - b * .3); g.save(); g.lineWidth = 9 * U; g.strokeStyle = INK; g.stroke(); g.lineWidth = 5 * U; g.strokeStyle = c1; g.stroke(); g.restore();
+      g.beginPath(); g.moveTo(x + a * .12, y - b * .55); g.quadraticCurveTo(x + a * .02, y - b * .95, x + a * .2, y - b * 1.0); g.quadraticCurveTo(x + a * .34, y - b * .92, x + a * .24, y - b * .55); g.closePath(); fillStroke('#e8a020');
     } else if (o.hat === 'kidaris') { // tall Persian royal crown: flared gold cylinder with crenellations and a jewel band
       const cc = c ?? '#f2c230';
       g.beginPath(); g.moveTo(x - a * .78, y - b * .58); g.lineTo(x - a * .9, y - b * 1.95);
