@@ -87,6 +87,9 @@ with word-synced subtitles, a synthesized music bed and SFX. Rendered headless w
 | ¿Qué pasaría si vendieras Coca-Cola en el antiguo Egipto? (latas genéricas «COLA», sin logo; cartoon 3D, cámara Ricks `keep`, 60 fps) | `web/cocacola.js` (pueblo egipcio con pirámides, Nilo y puesto de «bebida mágica», fila de cien personas, salón del trono; sombrero `nemes` nuevo en `toon.js`) | narrador Jorge (`src/tts.py cocacola`) |
 | ¿Qué pasaría si cayeras en un hoyo que atraviesa la Tierra? (cartoon 3D, cámara Ricks `keep`, 60 fps) | `web/hoyo.js` (plaza europea con el hoyo, túnel de roca que pasa a roca al rojo, la Tierra en corte con el recorrido, caverna del núcleo, pueblo nevado al otro lado) | narrador Jorge (`src/tts.py hoyo`) |
 | ¿Qué pasaría si se apagara internet en todo el mundo por una semana? (apps genéricas, sin logos; cartoon 3D, cámara Ricks `keep`, 60 fps) | `web/internet.js` (ciudad colonial con cajero y tiendita con cortina, fila que da la vuelta a la cuadra, tu cuarto, aeropuerto, la Tierra con satélites GPS) | narrador Jorge (`src/tts.py internet`) |
+| El vaso de agua (historia con giro del usuario; cartoon 3D, cámara Ricks `keep`, 60 fps) | `web/vaso.js` (calle de playa, jardín de la mansión con puerta, hospital, recepción de urgencias, cuenta «PAGADA») | narrador Jorge (`src/tts.py vaso`) |
+| La nota en el libro (historia con giro del usuario; cartoon 3D, flashbacks sepia, 60 fps) | `web/libro.js` (librería de usados, cuarto de noche, parque nevado con banca y reloj, cuarto de la abuela, foto en el celular) | narrador Jorge (`src/tts.py libro`) |
+| El empleado invisible (historia con giro del usuario; cartoon 3D, cámara Ricks `keep`, 60 fps) | `web/invisible.js` (avenida de rascacielos, oficina con el escritorio junto al baño, café, almuerzo, la puerta y el traje, libreta escrita a mano) | narrador Jorge (`src/tts.py invisible`) |
 
 Audio files are not committed: put the voice MP3s in `audio/` before rebuilding.
 

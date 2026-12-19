@@ -840,6 +840,23 @@ GAPS['cocacola'] = {0: .06, 1: .35, 2: .1, 3: .2, 4: .15, 5: .35, 6: .1, 7: .3, 
 GAPS['hoyo'] = {0: .06, 1: .4, 2: .2, 3: .3, 4: .2, 5: .35, 6: .1, 7: .4, 8: .15, 9: .2, 10: .35, 11: .1, 12: .1, 13: .4, 14: .1, 15: .45}
 GAPS['internet'] = {0: .06, 1: .4, 2: .25, 3: .06, 4: .35, 5: .2, 6: .3, 7: .1, 8: .35, 9: .3, 10: .2, 11: .4, 12: .25, 13: .1, 14: .4, 15: .1, 16: .45}
 
+# 2026-12-19: 3 historias con giro del usuario (vaso: el vaso de agua y el médico jefe; libro: la nota en el libro usado y la abuela; invisible: el empleado invisible que era el dueño), cartoon 3D Ricks, cuerpo v2, 60 fps, NARRADOR voice
+SCRIPTS['vaso'] = ['Un mendigo le pidió a un millonario solo un vaso de agua…', 'y veinte años después, eso le salvó la vida.', 'Era un día de calor terrible.', 'El hombre, sucio y cansado, tocó la puerta de la mansión.',
+  'El millonario lo miró de arriba abajo…', 'y en vez de cerrarle la puerta,', 'le dio agua, comida y un billete.', 'El mendigo solo le dijo:', '«Nunca voy a olvidar su cara».',
+  'Pasaron veinte años.', 'El millonario lo perdió todo', 'y cayó gravemente enfermo.', 'Nadie quería atenderlo.', 'No tenía cómo pagar.', 'Hasta que entró el médico jefe del hospital.',
+  'Lo miró fijamente…', 'y le dijo:', '«Usted me dio agua cuando nadie me abría la puerta».', 'Y la cuenta del hospital apareció con una nota:', '«Pagada hace veinte años…', 'con un vaso de agua».']
+SCRIPTS['libro'] = ['Compró un libro usado por un dólar…', 'y adentro encontró una nota que le cambió la vida.', 'La nota decía:', '«Si encuentras esto, ve a la banca del parque central el domingo a las cinco».',
+  'Pensó que era una broma…', 'pero la curiosidad le ganó.', 'El domingo llegó al parque.', 'En la banca había un anciano esperando.', 'Ella le mostró la nota.', 'El hombre empezó a llorar.',
+  '«Escribí esa nota hace treinta años», le dijo.', '«Se la dejé a la mujer que amaba…', 'en su libro favorito.', 'Ella nunca vino».', 'La joven se quedó en silencio.', 'Sacó su celular…', 'y le mostró una foto.',
+  '«¿Es ella?».', 'El anciano asintió.', '«Es mi abuela», dijo la joven.', '«Ese libro era suyo.', 'Y murió esperando a un hombre que le dejó una nota…', 'que nunca encontró».']
+SCRIPTS['invisible'] = ['Todos en la oficina ignoraban al nuevo empleado…', 'sin saber quién era en realidad.', 'Llegó un lunes con ropa sencilla y una mochila vieja.', 'Le dieron el escritorio junto al baño.',
+  'Nadie lo saludaba.', 'Lo mandaban por café,', 'le hacían burla en el almuerzo', 'y el gerente le gritaba frente a todos.', 'Pero él nunca se quejaba.', 'Solo observaba…', 'y anotaba todo en una libreta.',
+  'Un mes después, el gerente reunió a todos:', '«Hoy viene el dueño de la empresa a conocernos».', 'La puerta se abrió…', 'y entró el chico nuevo.', 'Con traje.', 'Abrió su libreta y dijo:',
+  '«Vine a ver cómo tratan a las personas cuando creen que no son nadie».', 'Esa tarde,', 'el chico del café se convirtió en el nuevo gerente.']
+GAPS['vaso'] = {0: .06, 1: .4, 2: .25, 3: .3, 4: .1, 5: .06, 6: .3, 7: .1, 8: .45, 9: .3, 10: .06, 11: .25, 12: .15, 13: .3, 14: .3, 15: .1, 16: .1, 17: .4, 18: .15, 19: .1}
+GAPS['libro'] = {0: .06, 1: .35, 2: .1, 3: .35, 4: .1, 5: .3, 6: .2, 7: .3, 8: .2, 9: .4, 10: .15, 11: .06, 12: .15, 13: .4, 14: .25, 15: .06, 16: .3, 17: .3, 18: .3, 19: .15, 20: .1, 21: .1}
+GAPS['invisible'] = {0: .06, 1: .35, 2: .2, 3: .3, 4: .15, 5: .06, 6: .06, 7: .3, 8: .2, 9: .06, 10: .35, 11: .15, 12: .3, 13: .1, 14: .15, 15: .35, 16: .1, 17: .4, 18: .06}
+
 async def main(name):
     sents = SCRIPTS[name]
     vo, rate, pitch = VOICES.get(name, NARRADOR)
