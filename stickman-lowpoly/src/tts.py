@@ -857,6 +857,21 @@ GAPS['vaso'] = {0: .06, 1: .4, 2: .25, 3: .3, 4: .1, 5: .06, 6: .3, 7: .1, 8: .4
 GAPS['libro'] = {0: .06, 1: .35, 2: .1, 3: .35, 4: .1, 5: .3, 6: .2, 7: .3, 8: .2, 9: .4, 10: .15, 11: .06, 12: .15, 13: .4, 14: .25, 15: .06, 16: .3, 17: .3, 18: .3, 19: .15, 20: .1, 21: .1}
 GAPS['invisible'] = {0: .06, 1: .35, 2: .2, 3: .3, 4: .15, 5: .06, 6: .06, 7: .3, 8: .2, 9: .06, 10: .35, 11: .15, 12: .3, 13: .1, 14: .15, 15: .35, 16: .1, 17: .4, 18: .06}
 
+# 2026-12-20: 3 historias con giro del usuario (restaurante: el señor humillado por su ropa era el comprador, Mateo nuevo gerente; cafes: dos cafés cada mañana para el guardia que lo salvó en 2006; pato: las joyas falsas y el cuadro escondido detrás del pato), cartoon 3D Ricks, cuerpo v2, 60 fps, NARRADOR voice, ~50 s
+SCRIPTS['restaurante'] = ['Lo querían echar por su ropa…', '¡sin saber lo que iba a pasar en diez minutos!', 'El gerente le dijo que ahí no se servía a gente como él.', 'Los clientes se reían.',
+  'Pero un mesero joven, Mateo, le llevó agua.', 'Le sirvió una sopa…', 'y la pagó de su propio bolsillo.', 'El gerente lo vio.', 'Y le dijo: «Mañana no vuelvas».',
+  'Entonces entraron tres abogados.', 'Le entregaron una carpeta al señor…', 'y dijeron:', '«Señor, la compra del restaurante está lista».', 'Él era el nuevo dueño.', '¿Y el nuevo gerente?', 'Mateo.', 'Comenta JUSTICIA si te gustó el final.']
+SCRIPTS['cafes'] = ['Durante quince años compró dos cafés cada mañana…', '¡y nadie sabía para quién era el segundo!', 'La cajera pensaba que era para su esposa fallecida.', 'Los vecinos decían que estaba perdiendo la memoria.',
+  'Pero un día lo siguió.', 'El abuelo le dio el café a un guardia de seguridad…', 'que ni siquiera sabía su nombre.', 'Veinte años atrás, en esa misma esquina,', 'alguien sacó a un hombre de un carro en llamas…', 'y se fue sin decir nada.',
+  'Ese día, el guardia por fin giró el vaso.', 'Y leyó:', '«Gracias por 2006».', '¿Tú habrías hecho lo mismo?']
+SCRIPTS['pato'] = ['Su hermana se quedó con todas las joyas…', '¡y a ella le dejó un cuadro horrible de un pato!', 'Cuando murió la abuela, la hermana mayor se lo llevó todo.', '«Quédate con el pato», le dijo riéndose.',
+  'Fue a vender las joyas…', 'y el joyero le dijo:', '«Son falsas. Todas».', 'Mientras tanto, la menor colgó el pato en su cuarto,', 'porque a la abuela le encantaba.', 'Pero el marco estaba flojo…', 'y se cayó.',
+  'Detrás del pato había otro cuadro escondido.', 'Una pintura original de un pintor famoso.', 'Valía más que todas las joyas juntas.', 'Y pegada atrás, una nota de la abuela:', '«Lo que brilla no siempre vale.', 'Y lo que vale casi nunca brilla».', '¿Tú qué habrías elegido?']
+VOICES.update({n: ('es-MX-JorgeNeural', '+0%', '+2Hz') for n in ('restaurante', 'cafes', 'pato')})  # the user's scripts are timed for ~50 s
+GAPS['restaurante'] = {0: .1, 1: .45, 2: .3, 3: .45, 4: .25, 5: .1, 6: .45, 7: .3, 8: .5, 9: .3, 10: .1, 11: .15, 12: .5, 13: .45, 14: .35, 15: .5}
+GAPS['cafes'] = {0: .1, 1: .5, 2: .35, 3: .45, 4: .35, 5: .1, 6: .5, 7: .1, 8: .1, 9: .55, 10: .35, 11: .25, 12: .6}
+GAPS['pato'] = {0: .1, 1: .5, 2: .35, 3: .5, 4: .1, 5: .15, 6: .5, 7: .1, 8: .4, 9: .15, 10: .5, 11: .35, 12: .3, 13: .45, 14: .3, 15: .15, 16: .6}
+
 async def main(name):
     sents = SCRIPTS[name]
     vo, rate, pitch = VOICES.get(name, NARRADOR)
