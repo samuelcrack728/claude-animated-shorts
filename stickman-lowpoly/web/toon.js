@@ -83,13 +83,14 @@ export class Toon {
     const B0 = BUILDS[this.o.build], B = this.v2 ? { ...B0, a: B0.a * 1.2, b: B0.b * 1.13, tw: B0.tw * .74 } : B0; this.B = B;
     const HH = 2 * B.b; this.top = SOLE - (B.legs + B.torso) * HH - HH; // crown y on the card
     const h = this.o.h ?? (this.o.build === 'kid' ? 1.15 : 1.8);
-    this.c = document.createElement('canvas'); this.c.width = CW; this.c.height = CH;
+    const cw = this.cw = this.o.cw ?? CW; // cw: wider card for props held at arm's length (default 600)
+    this.c = document.createElement('canvas'); this.c.width = cw; this.c.height = CH;
     this.g = this.c.getContext('2d');
     this.tex = new THREE.CanvasTexture(this.c); this.tex.colorSpace = THREE.SRGBColorSpace; this.tex.anisotropy = 8;
     this.sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.tex, transparent: true, depthWrite: false, fog: false, toneMapped: false }));
     this.sprite.layers.set(CARD_LAYER);
     this.sprite.center.set(0.5, (CH - SOLE) / CH);
-    const k = h / (SOLE - this.top); this.k = k; this.sprite.scale.set(CW * k, CH * k, 1);
+    const k = h / (SOLE - this.top); this.k = k; this.sprite.scale.set(cw * k, CH * k, 1);
     this.shadow = new THREE.Mesh(new THREE.CircleGeometry(0.34 * h / 1.8, 24), new THREE.MeshBasicMaterial({ color: 0x0a0610, transparent: true, opacity: 0.38, depthWrite: false }));
     this.shadow.rotation.x = -Math.PI / 2; this.shadow.scale.y = 0.42; this.shadow.layers.set(2);
     this.group = new THREE.Group(); this.group.add(this.sprite, this.shadow);
@@ -101,6 +102,7 @@ export class Toon {
     return this;
   }
   draw(p = {}) {
+    const CW = this.cw;
     const g = this.g, o = this.o, B = this.B, f = p.facing ?? 1;
     const W = 2 * B.a, HH = 2 * B.b;
     g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, CW, CH);
@@ -156,6 +158,10 @@ export class Toon {
       g.restore(); g.filter = 'none';
     }
     if (!p.back) this.face(g, p.face || 'neutral', p, hc, B);
+    else if (this.v2 && this.o.hair?.style && !['none', 'bald'].includes(this.o.hair.style)) { // seen from behind: the hair covers the whole head
+      const [x, y] = hc, a = B.a, b = B.b, c = this.o.hair.color; g.save(); g.lineJoin = 'round'; g.lineCap = 'round'; g.beginPath(); g.moveTo(x - a * .99, y - b * .35); g.bezierCurveTo(x - a * .95, y - b * 1.12, x + a * .95, y - b * 1.12, x + a * .99, y - b * .35); g.quadraticCurveTo(x + a * 1.06, y + b * .3, x + a * .8, y + b * .56);
+      g.quadraticCurveTo(x + a * .5, y + b * .98, x, y + b * .95); g.quadraticCurveTo(x - a * .5, y + b * .98, x - a * .8, y + b * .56); g.quadraticCurveTo(x - a * 1.06, y + b * .3, x - a * .99, y - b * .35); g.closePath(); g.fillStyle = c; g.fill(); g.lineWidth = 3.4 * U; g.strokeStyle = INK; g.stroke(); g.clip();
+      g.fillStyle = c; g.fillRect(x - a * .86, y - b * .95, a * 1.72, b * .9); g.lineWidth = 2 * U; g.strokeStyle = mix(c, INK, .55); for (const k of [-.55, -.2, .15, .5]) { g.beginPath(); g.moveTo(x + a * k * .35, y - b * .8); g.quadraticCurveTo(x + a * k * 1.3, y - b * .1, x + a * k * 1.05, y + b * .72); g.stroke(); } g.restore(); }
     this.hat(g, hc, B);
     if (p.sticker) sticker(g, p.sticker, hc, B, p.stickerK ?? 1);
     g.restore();
@@ -462,6 +468,14 @@ export class Toon {
       g.save(); g.clip(); g.fillStyle = c2; for (let i = 0; i < 10; i++) g.fillRect(x - a * 1.5, y - b * 1.32 + i * b * .25, a * 3, b * .11); g.restore(); g.stroke();
       g.beginPath(); g.moveTo(x - a * .8, y - b * .3); g.quadraticCurveTo(x, y - b * .74, x + a * .8, y - b * .3); g.save(); g.lineWidth = 9 * U; g.strokeStyle = INK; g.stroke(); g.lineWidth = 5 * U; g.strokeStyle = c1; g.stroke(); g.restore();
       g.beginPath(); g.moveTo(x + a * .12, y - b * .55); g.quadraticCurveTo(x + a * .02, y - b * .95, x + a * .2, y - b * 1.0); g.quadraticCurveTo(x + a * .34, y - b * .92, x + a * .24, y - b * .55); g.closePath(); fillStroke('#e8a020');
+    } else if (o.hat === 'crown') { // European king's crown: gold band with five points, ball tips, red velvet and jewels
+      const cc = c ?? '#f2c230';
+      g.beginPath(); g.moveTo(x - a * .82, y - b * .95); g.quadraticCurveTo(x, y - b * 1.9, x + a * .82, y - b * .95); g.closePath(); fillStroke(o.crest ?? '#c8262c');
+      g.beginPath(); g.moveTo(x - a * .86, y - b * .6); g.lineTo(x - a * .9, y - b * 1.55);
+      for (let i = 1; i <= 8; i++) { const px = x - a * .9 + i * a * .225; g.lineTo(px - a * .112, y - b * (i % 2 ? 1.05 : 1.0)); g.lineTo(px, y - b * (i % 2 ? 1.0 : 1.55 + (i === 4 ? .15 : 0))); }
+      g.lineTo(x + a * .86, y - b * .6); g.quadraticCurveTo(x, y - b * .8, x - a * .86, y - b * .6); g.closePath(); fillStroke(cc);
+      for (let i = 0; i <= 4; i++) { g.beginPath(); g.arc(x - a * .9 + i * a * .45, y - b * (1.6 + (i === 2 ? .15 : 0)), 5 * U, 0, 7); fillStroke(cc); }
+      for (let i = -2; i <= 2; i++) { g.beginPath(); g.arc(x + i * a * .34, y - b * (.82 + .04 * (1 - Math.abs(i) / 2)), 4 * U, 0, 7); fillStroke(i % 2 ? '#1fa8c8' : '#e8263a'); }
     } else if (o.hat === 'kidaris') { // tall Persian royal crown: flared gold cylinder with crenellations and a jewel band
       const cc = c ?? '#f2c230';
       g.beginPath(); g.moveTo(x - a * .78, y - b * .58); g.lineTo(x - a * .9, y - b * 1.95);
@@ -508,7 +522,7 @@ export class Toon {
     const arc = (x, y, r, a0, a1, w) => { g.lineWidth = w * u; g.beginPath(); g.arc(x, y, r, a0, a1); g.stroke(); };
     const dot = (x, y, rx, ry) => { g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, 7); g.fill(); };
     const lidded = (x, k = 1) => { g.beginPath(); g.ellipse(x, ly, 7.5 * u, 6.5 * u * k, 0, 0, Math.PI); g.fill(); ln(3.8, [x - 10 * u, ly], [x + 10 * u, ly - 0.5 * u]); };
-    const brow = (x, inner, outer, side) => ln(4.5, [x - side * 9 * u, ly - 19 * u + outer * u], [x + side * 8 * u, ly - 19 * u + inner * u]);
+    const brow = (x, inner, outer, side) => ln(4.5, [x - side * 9 * u, ly - 19 * u + inner * u], [x + side * 8 * u, ly - 19 * u + outer * u]);
     const brows = (i, o) => { brow(eL, i, o, -1); brow(eR, i, o, 1); };
     const happyEye = (x) => arc(x, ly + 4 * u, 8 * u, Math.PI * 1.1, Math.PI * 1.9, 4);
     const closed = (x) => ln(4, [x - 8 * u, ly], [x + 8 * u, ly]);
@@ -560,7 +574,7 @@ export class Toon {
         g.fillStyle = INK; brows(-5, -5); dmouth(30 * u, 11 * u + mo * 4 * u); break;
       case 'furious': eyes(x => { g.beginPath(); g.ellipse(x, ly + 1 * u, 8 * u, 5 * u, 0, 0, 7); g.fillStyle = '#fff'; g.fill(); g.lineWidth = 3 * u; g.stroke(); g.fillStyle = INK; dot(x, ly + 1 * u, 3 * u, 3 * u); });
         brows(9, -6); g.fillStyle = '#fff'; g.beginPath(); g.rect(mx - 14 * u, my, 28 * u, 10 * u); g.fill(); g.lineWidth = 3 * u; g.stroke(); ln(2, [mx - 14 * u, my + 5 * u], [mx + 14 * u, my + 5 * u]); g.fillStyle = INK; break;
-      case 'crying': eyes(x => { closed(x); }); ln(4, [eL - 9 * u, ly - 4 * u], [eL + 6 * u, ly + 1 * u]); ln(4, [eR + 9 * u, ly - 4 * u], [eR - 6 * u, ly + 1 * u]); brows(-6, 4);
+      case 'crying': eyes(x => { closed(x); }); ln(4, [eL - 9 * u, ly + 2 * u], [eL + 6 * u, ly - 2 * u]); ln(4, [eR + 9 * u, ly + 2 * u], [eR - 6 * u, ly - 2 * u]); brows(-6, 4);
         g.fillStyle = '#4a1822'; g.beginPath(); g.moveTo(mx - 13 * u, my + 10 * u); g.quadraticCurveTo(mx, my - 8 * u, mx + 13 * u, my + 10 * u); g.closePath(); g.fill(); g.lineWidth = 3 * u; g.stroke();
         g.fillStyle = 'rgba(127,208,255,.9)'; for (const x of [eL, eR]) { const fl = ((p.t ?? E.now()) * 3) % 1; g.fillRect(x - 3 * u, ly + 3 * u, 6 * u, 30 * u); g.beginPath(); g.arc(x, ly + (10 + fl * 24) * u, 4 * u, 0, 7); g.fill(); } g.fillStyle = INK; break;
       case 'evil': eyes(x => lidded(x, .7)); brows(8, -5); g.fillStyle = '#fff'; g.beginPath(); g.moveTo(mx - 17 * u, my - 6 * u); g.quadraticCurveTo(mx, my + 14 * u, mx + 17 * u, my - 8 * u); g.quadraticCurveTo(mx, my + 2 * u, mx - 17 * u, my - 6 * u); g.fill(); g.lineWidth = 3 * u; g.stroke(); g.fillStyle = INK; break;

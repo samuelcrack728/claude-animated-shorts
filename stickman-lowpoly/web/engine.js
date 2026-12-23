@@ -562,7 +562,7 @@ export function run(video) {
   for (const k in video.sets) { scene.add(video.sets[k]); video.sets[k].visible = false; }
   const chunks = buildChunks(video.words);
   let lastSet = null;
-  window.__video = { duration: video.duration, frames: Math.ceil(video.duration * FPS) };
+  window.__video = { duration: video.duration, frames: Math.ceil(video.duration * FPS), cuts: video.shots.map(s => [s.a, s.b]) };
   DRIFT = video.drift || null;
   if (DRIFT && DRIFT.ricks && DRIFT.ricks.neutral) renderer.toneMapping = THREE.NeutralToneMapping; // opt-in; ACES measured closer to RicksClips
   const xf = video.xfade || 0; let tmp = null;
