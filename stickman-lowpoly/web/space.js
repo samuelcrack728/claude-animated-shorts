@@ -30,6 +30,7 @@ export function paintEarth(g, w, h, o = {}) {
   g.fillStyle = '#f4f8ff'; g.fillRect(0, h * .93, w, h * .07); g.fillRect(0, 0, w, h * .045);
   if (ice > 0) { g.save(); g.globalAlpha = clamp(ice); g.fillStyle = '#dceaf6'; g.fillRect(0, 0, w, h); g.fillStyle = '#ffffff'; blobs(g, w, h, .06);
     g.fillStyle = '#b9d2ea'; E.srand(5); for (let i = 0; i < 300; i++) { g.beginPath(); g.ellipse(E.rr(0, w), E.rr(0, h), E.rr(10, 60) * w / 2048, E.rr(3, 10) * w / 2048, E.rr(0, 3), 0, 7); g.fill(); } g.restore(); }
+  if (o.wash) { g.save(); g.globalAlpha = o.wash; g.fillStyle = o.washCol ?? '#ff7a1e'; g.fillRect(0, 0, w, h); g.restore(); }
   if (o.dark) { g.fillStyle = `rgba(6,10,24,${o.dark})`; g.fillRect(0, 0, w, h); }
 }
 export function paintLights(g, w, h, k = 1) {

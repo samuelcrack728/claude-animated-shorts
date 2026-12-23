@@ -93,6 +93,9 @@ with word-synced subtitles, a synthesized music bed and SFX. Rendered headless w
 | Lo humillaron por su ropa en el restaurante (historia con giro del usuario; cartoon 3D, cámara Ricks `keep`, 60 fps) | `web/restaurante.js` (salón elegante con candelabro y ventanal, mesa del rincón con la sopa, calle europea con el carro de los abogados, contrato «VENDIDO», llaves para Mateo) | narrador Jorge sin aceleración (`src/tts.py restaurante`) |
 | ¿Por qué compraba dos cafés cada mañana? (historia con giro del usuario; cartoon 3D, flashback sepia, 60 fps) | `web/cafes.js` (cafetería de barrio, esquina colonial con el guardia y su caseta, carro en llamas de 2006, vaso que gira con «Gracias por 2006») | narrador Jorge sin aceleración (`src/tts.py cafes`) |
 | Se quedó con el cuadro feo de su abuela (historia con giro del usuario, final completado; cartoon 3D, 60 fps) | `web/pato.js` (sala de la abuela, calle de neón con la joyería, vitrina del joyero, cuarto de la menor, recuerdo sepia, cuadro escondido, balanza, nota de la abuela) | narrador Jorge sin aceleración (`src/tts.py pato`) |
+| ¿Qué pasaría si vieras cuánto tiempo le queda de vida a cada persona? (guion del usuario, cartoon 3D, cámara Ricks `keep`, 60 fps) | `web/numeros.js` (número brillante sobre cada cabeza, ciudad colonial, hospital, quirófano, espejo, "DECIDE") | `python3 src/audio.py numeros` |
+| ¿Qué pasaría si tu fondo de pantalla controlara el cielo? (guion del usuario, cartoon 3D, 60 fps) | `web/cielo.js` (malecón, París, globo; cielo que cambia con el celular: playa, galaxia, gato gigante, grieta con un ojo) | `python3 src/audio.py cielo` |
+| ¿Qué pasaría si mañana despertaras invisible? (guion del usuario, cartoon 3D, 60 fps) | `web/invisible2.js` (cuarto con espejo, cine, avenida de rascacielos a lo largo, esquema del ojo que no atrapa la luz) | `python3 src/audio.py invisible2` |
 
 Audio files are not committed: put the voice MP3s in `audio/` before rebuilding.
 
@@ -107,6 +110,8 @@ Todo video nuevo se hace así:
 - `L.cine(L.RICKS)` (o `L.RICKS_DAY` en exteriores a pleno sol, que con RICKS salen muy claros) — grado: negros ~14, medios ~49, sombra ~26 %, sombras cálidas (a +14, b −3), saturación ~45 %.
 - Planos de ~1,4 s (~30 cortes/min): un plano por frase corta o por palabra clave.
 - Verificar el render: `python3 -I ../references/tools/camstats.py <mp4> ours stats/ours.json` y luego report/ease/bumps.
+
+`web/sikit.js` (2026-12-23) trae lo compartido de los tres «¿Qué pasaría si…?»: `rig()` (planos, luz y foco por plano), `makeSky()` (cielo pintado que cambia y se agrieta), `glowNum/life` (números brillantes), `ghost()` (personaje invisible), `eyeDiagram()`. `node render.mjs <v> --stills k/n@0.6` saca un fotograma por plano.
 
 ## Ciudades distintas en cada video (regla desde 2026-12-10)
 

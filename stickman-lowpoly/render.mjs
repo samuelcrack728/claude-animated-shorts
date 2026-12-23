@@ -25,7 +25,9 @@ const { frames } = await page.evaluate(() => window.__video);
 const b64 = (s) => Buffer.from(s.slice(s.indexOf(',') + 1), 'base64');
 fs.mkdirSync(`${ROOT}/out/${vid}`, { recursive: true });
 if (mode === '--stills') {
-  for (const f of arg.split(',').map(Number)) {
+  // "k/n@frac" = one still per shot (every n-th from k), taken at that fraction of the shot (needs window.__shots)
+  const m = /^(\d+)\/(\d+)@([\d.]+)$/.exec(arg), list = m ? (await page.evaluate(() => window.__shots)).map(([a, b]) => Math.round((a + (b - a) * +m[3]) * FPS)).filter((_, i) => i % +m[2] === +m[1]) : arg.split(',').map(Number);
+  for (const f of list) {
     const t0 = Date.now();
     const d = await page.evaluate((f) => window.renderFrame(f, 0.85), f);
     fs.writeFileSync(`${ROOT}/out/${vid}/s_${String(f).padStart(4, '0')}.jpg`, b64(d));

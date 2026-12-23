@@ -887,6 +887,20 @@ GAPS['restaurante'] = {0: .1, 1: .45, 2: .3, 3: .45, 4: .25, 5: .1, 6: .45, 7: .
 GAPS['cafes'] = {0: .1, 1: .5, 2: .35, 3: .45, 4: .35, 5: .1, 6: .5, 7: .1, 8: .1, 9: .55, 10: .35, 11: .25, 12: .6}
 GAPS['pato'] = {0: .1, 1: .5, 2: .35, 3: .5, 4: .1, 5: .15, 6: .5, 7: .1, 8: .4, 9: .15, 10: .5, 11: .35, 12: .3, 13: .45, 14: .3, 15: .15, 16: .6}
 
+# 2026-12-23: 3 "¿Qué pasaría si…?" del usuario (numeros: ver cuánto le queda de vida a cada persona; cielo: tu fondo de pantalla controla el cielo; invisible2: despertar invisible… y ciego), cartoon 3D Ricks, cuerpo v2, 60 fps, NARRADOR voice
+SCRIPTS['numeros'] = ['¿Qué pasaría si vieras cuánto tiempo le queda de vida a cada persona?', 'Despiertas y tu mamá tiene un número brillante sobre la cabeza:', 'treinta y un años.', 'Sales a la calle y todos tienen uno.', 'Un bebé: noventa y cuatro.', 'Un anciano: doce.',
+  '¡Hasta parece divertido!', 'Hasta que llega tu mejor amigo.', 'Tres días.', 'Se te congela la sangre.', 'Lo llevas al hospital casi a la fuerza.', 'Los médicos encuentran un problema en su corazón', 'y lo operan justo a tiempo.',
+  'Miras otra vez el número y cambia:', '¡cincuenta y dos años!', 'Entonces lo entiendes:', 'no era un destino, era una advertencia.', 'Corres al espejo para ver el tuyo.', 'Y sobre tu cabeza no hay ningún número.', 'Solo una palabra:', '«Decide».', '¿Tú querrías ver el tuyo?']
+SCRIPTS['cielo'] = ['¿Qué pasaría si tu fondo de pantalla controlara el cielo de todo el planeta?', 'Pones una playa y ¡bum!,', 'atardecer naranja en el mundo entero.', 'Pones una galaxia y a las tres de la tarde se hace de noche.', 'La gente grita,', 'los pájaros se duermen', 'y tú te mueres de risa.',
+  'Pones un meme de tu gato', 'y ahora hay un gato gigante mirando a ocho mil millones de personas.', 'Sales en todas las noticias.', 'Los gobiernos te buscan.', 'Asustado, intentas arreglarlo,', 'pero el celular se te cae', 'y la pantalla se quiebra.',
+  'Miras hacia arriba, muy despacio.', 'El cielo también tiene una grieta.', 'Y algo, del otro lado,', 'acaba de asomarse.', '¿Qué fondo de pantalla pondrías tú?']
+SCRIPTS['invisible2'] = ['¿Qué pasaría si mañana despertaras invisible?', 'Primer minuto: ¡el mejor día de tu vida!', 'Entras gratis al cine,', 'asustas a tu hermano', 'y nadie sabe que fuiste tú.', 'Pero hay un problema del que nadie te habla.', 'Para ver, tus ojos necesitan atrapar la luz.',
+  'Y si eres totalmente invisible, la luz te atraviesa por completo.', 'También atraviesa tus ojos.', '¿Resultado?', 'Oscuridad total.', '¡Estás ciego!', 'Intentas cruzar la calle,', 'pero ningún carro frena, porque nadie te ve.', 'Gritas pidiendo ayuda', 'y la gente sale corriendo de una voz sin cuerpo.',
+  'Querías que nadie pudiera verte.', 'Y ahora tú tampoco puedes ver a nadie.', '¿Todavía elegirías este poder?']
+GAPS['numeros'] = {0: .3, 1: .12, 2: .4, 3: .2, 4: .18, 5: .22, 6: .3, 7: .35, 8: .55, 9: .3, 10: .25, 11: .08, 12: .35, 13: .15, 14: .4, 15: .12, 16: .4, 17: .25, 18: .25, 19: .35, 20: .55}
+GAPS['cielo'] = {0: .3, 1: .06, 2: .35, 3: .25, 4: .06, 5: .06, 6: .3, 7: .1, 8: .4, 9: .18, 10: .3, 11: .08, 12: .08, 13: .5, 14: .45, 15: .45, 16: .12, 17: .55}
+GAPS['invisible2'] = {0: .3, 1: .25, 2: .08, 3: .08, 4: .4, 5: .3, 6: .25, 7: .25, 8: .3, 9: .2, 10: .25, 11: .35, 12: .08, 13: .3, 14: .08, 15: .4, 16: .25, 17: .45}
+
 async def main(name):
     sents = SCRIPTS[name]
     vo, rate, pitch = VOICES.get(name, NARRADOR)
