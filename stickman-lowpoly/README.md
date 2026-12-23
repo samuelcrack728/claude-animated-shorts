@@ -90,6 +90,9 @@ with word-synced subtitles, a synthesized music bed and SFX. Rendered headless w
 | El vaso de agua (historia con giro del usuario; cartoon 3D, cámara Ricks `keep`, 60 fps) | `web/vaso.js` (calle de playa, jardín de la mansión con puerta, hospital, recepción de urgencias, cuenta «PAGADA») | narrador Jorge (`src/tts.py vaso`) |
 | La nota en el libro (historia con giro del usuario; cartoon 3D, flashbacks sepia, 60 fps) | `web/libro.js` (librería de usados, cuarto de noche, parque nevado con banca y reloj, cuarto de la abuela, foto en el celular) | narrador Jorge (`src/tts.py libro`) |
 | El empleado invisible (historia con giro del usuario; cartoon 3D, cámara Ricks `keep`, 60 fps) | `web/invisible.js` (avenida de rascacielos, oficina con el escritorio junto al baño, café, almuerzo, la puerta y el traje, libreta escrita a mano) | narrador Jorge (`src/tts.py invisible`) |
+| Lo humillaron por su ropa en el restaurante (historia con giro del usuario; cartoon 3D, cámara Ricks `keep`, 60 fps) | `web/restaurante.js` (salón elegante con candelabro y ventanal, mesa del rincón con la sopa, calle europea con el carro de los abogados, contrato «VENDIDO», llaves para Mateo) | narrador Jorge sin aceleración (`src/tts.py restaurante`) |
+| ¿Por qué compraba dos cafés cada mañana? (historia con giro del usuario; cartoon 3D, flashback sepia, 60 fps) | `web/cafes.js` (cafetería de barrio, esquina colonial con el guardia y su caseta, carro en llamas de 2006, vaso que gira con «Gracias por 2006») | narrador Jorge sin aceleración (`src/tts.py cafes`) |
+| Se quedó con el cuadro feo de su abuela (historia con giro del usuario, final completado; cartoon 3D, 60 fps) | `web/pato.js` (sala de la abuela, calle de neón con la joyería, vitrina del joyero, cuarto de la menor, recuerdo sepia, cuadro escondido, balanza, nota de la abuela) | narrador Jorge sin aceleración (`src/tts.py pato`) |
 
 Audio files are not committed: put the voice MP3s in `audio/` before rebuilding.
 
