@@ -41,7 +41,7 @@ const light = new THREE.Group(); { const p = L.pmesh(new THREE.CylinderGeometry(
 const cars = ['#e8453c', '#ffd23f', '#3a7fd8', '#ffffff', '#3ad1a0'].map((c, i) => { const m = X.makeCar(c, i === 1 ? { roof: '#1a1a1a' } : {}); AV.add(m); return m; });
 const drive = (i, z, x, dir) => { const c = cars[i]; c.visible = true; c.position.set(-z, .03, x); c.rotation.y = dir > 0 ? -Math.PI / 2 : Math.PI / 2; }; // z, x in world axes; dir>0 comes towards the camera
 // ---------- black void ----------
-const VO = new THREE.Group(); { const f = L.pmesh(new THREE.CircleGeometry(30, 48), L.paint('#1a2460', 'grain'), false); f.rotation.x = -Math.PI / 2; VO.add(f); }
+const VO = new THREE.Group(); { const f = L.pmesh(new THREE.CircleGeometry(30, 48), L.paint('#1a2460', 'grain'), false); f.rotation.x = -Math.PI / 2; f.visible = false; VO.add(f); }
 
 // ---------- cast ----------
 const LK = castLooks('invisible2', [{ g: 'm', hat: 0, outfit: false, style: 'spiky' }, { g: 'm', hat: 1, outfit: 'jersey', age: 'kid' }, { g: 'f', hat: 0, outfit: 'apron', style: 'ponytail' }, { g: 'f', hat: 0, outfit: 'suit' }, { g: 'm', hat: 1, outfit: 'hoodie' }, { g: 'f', hat: 1, outfit: 'overalls' }, { g: 'm', age: 'old', hat: 1, outfit: 'suit' }, { g: 'm', hat: 0, outfit: 'tee' }]);
@@ -58,7 +58,7 @@ const ENV = {
   cine: { skyTop: '#0a0410', skyBot: '#0a0410', fog: null, hemiSky: '#c8b0ff', hemiGround: '#2a0a1a', hemiI: .65, sunI: 1.3, sunColor: '#e8f0ff', sunDir: [0, .5, 1], exposure: 1.05, tint: '#f4ecff' },
   calle: { ...CT.env, hemiI: 1.75, sunI: 2.2, sunDir: [-.7, .8, .9], exposure: 1.0, day: true },
   frio: { ...CT.env, skyTop: '#2a3a7a', skyBot: '#9aa8c8', fog: ['#8a98b8', 40, 200], hemiSky: '#a0b0e0', hemiGround: '#4a5488', hemiI: 1.3, sunI: 1.0, sunColor: '#c8d4ff', sunDir: [-.5, 1, .8], exposure: .98, tint: '#dce4ff' },
-  negro: { skyTop: '#0c1440', skyBot: '#182264', fog: null, hemiSky: '#6a7aff', hemiGround: '#101440', hemiI: .8, sunI: .5, sunColor: '#8a90ff', sunDir: [.3, 1, .6], exposure: 1.0, tint: '#ffffff' },
+  negro: { skyTop: '#070b28', skyBot: '#0e1644', fog: null, hemiSky: '#6a7aff', hemiGround: '#101440', hemiI: .8, sunI: .5, sunColor: '#8a90ff', sunDir: [.3, 1, .6], exposure: 1.0, tint: '#ffffff' },
   sol: { ...CT.env, hemiI: 1.6, skyTop: '#3a5ac8', skyBot: '#ffd8a8', fog: ['#ffd8b0', 50, 220], sunI: 2.2, sunColor: '#ffd090', sunDir: [-.8, .7, .6], exposure: 1.02, tint: '#fff0dc' },
 };
 const R = SI.rig({ cast, ENV, reset: () => { cars.forEach(c => { c.visible = false; }); light.visible = true; pop.visible = false; sheet.visible = false; } }), { S, only, cam } = R;
