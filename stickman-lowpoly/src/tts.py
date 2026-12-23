@@ -871,6 +871,21 @@ VOICES.update({n: ('es-MX-JorgeNeural', '+0%', '+2Hz') for n in ('restaurante', 
 GAPS['restaurante'] = {0: .1, 1: .45, 2: .3, 3: .45, 4: .25, 5: .1, 6: .45, 7: .3, 8: .5, 9: .3, 10: .1, 11: .15, 12: .5, 13: .45, 14: .35, 15: .5}
 GAPS['cafes'] = {0: .1, 1: .5, 2: .35, 3: .45, 4: .35, 5: .1, 6: .5, 7: .1, 8: .1, 9: .55, 10: .35, 11: .25, 12: .6}
 GAPS['pato'] = {0: .1, 1: .5, 2: .35, 3: .5, 4: .1, 5: .15, 6: .5, 7: .1, 8: .4, 9: .15, 10: .5, 11: .35, 12: .3, 13: .45, 14: .3, 15: .15, 16: .6}
+# 2026-12-20: 3 "¿Qué pasaría si…?" del usuario (bateria: celular al 100 % en la antigua Roma; pizzeria: pizzería en el antiguo Egipto; anillos2: la Tierra con anillos, versión 2), cartoon 3D Ricks, cuerpo v2, 60 fps, NARRADOR voice
+SCRIPTS['bateria'] = ['¡Llegaste a Roma con un celular al cien por ciento…', 'y en cinco minutos te quieren arrestar!', 'Pones música…', 'y todos piensan que tienes a los dioses atrapados en una piedra.',
+  'Prendes la linterna…', 'y los soldados creen que robaste el fuego de Júpiter.', 'Te llevan con el César.', 'Le haces una selfie…', '¡y se ve la cara por primera vez en alta definición!',
+  'Pero hay un problema:', 'no hay enchufes.', 'Y cuando la pantalla se apague…', 'ya no eres un dios.', '¿Tú qué harías con el último uno por ciento?', 'Te leo en comentarios.']
+SCRIPTS['pizzeria'] = ['¡Abriste una pizzería en Egipto…', 'y el faraón quiere comprarte el negocio!', 'Primer problema: no hay mozzarella.', 'Tienes que inventarla con leche de cabra…', 'y casi te sale.',
+  'Segundo problema: el tomate es de América.', 'Todavía no existe aquí.', 'Así que pruebas con dátiles…', 'y queda raro, pero dulce.', 'Pero los obreros de las pirámides prueban una porción…',
+  'y ahora tienes una fila de dos kilómetros.', 'El faraón llega en persona y te ofrece oro.', 'Mucho oro…', 'a cambio de que la pizza sea solo para él.', '¿Aceptas el oro…', 'o te quedas con el pueblo?',
+  'Comenta ocho si te quedas con los obreros.']
+SCRIPTS['anillos2'] = ['Mira arriba…', '¡y hay un anillo gigante atravesando el cielo!', 'Si la Tierra tuviera anillos, estarían sobre el ecuador.', 'Y según dónde vivas, los verías distinto.',
+  'En el ecuador verías solo una línea delgada.', 'Pero un poco más al norte o al sur…', 'tendrías un arco gigante encima de tu ciudad.', 'De noche el anillo reflejaría la luz del Sol.',
+  'Las noches serían mucho más claras.', 'Pero cuidado:', 'el anillo proyectaría sombra sobre una parte del planeta.', 'Algunas ciudades tendrían inviernos mucho más fríos.',
+  '¿Te gustaría ver esto desde tu casa?', 'Sí o no, en comentarios.']
+GAPS['bateria'] = {0: .06, 1: .4, 2: .1, 3: .4, 4: .1, 5: .4, 6: .3, 7: .1, 8: .45, 9: .1, 10: .4, 11: .1, 12: .5, 13: .25}
+GAPS['pizzeria'] = {0: .06, 1: .45, 2: .25, 3: .1, 4: .45, 5: .25, 6: .3, 7: .1, 8: .45, 9: .1, 10: .45, 11: .25, 12: .1, 13: .45, 14: .1, 15: .3}
+GAPS['anillos2'] = {0: .1, 1: .45, 2: .3, 3: .45, 4: .3, 5: .1, 6: .45, 7: .25, 8: .45, 9: .1, 10: .3, 11: .5, 12: .2}
 
 async def main(name):
     sents = SCRIPTS[name]
