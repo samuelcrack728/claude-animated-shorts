@@ -29,7 +29,9 @@ if (mode === '--shots') { // --shots <fraction> [part/parts]: one still per shot
   for (let i = k; i < cuts.length; i += n) for (const q of arg.split(',').map(Number)) { const [a, b] = cuts[i], f = Math.min(frames - 1, Math.round((a + (b - a) * q) * FPS));
     fs.writeFileSync(`${ROOT}/out/${vid}/sh_${String(i).padStart(2, '0')}_${q}.jpg`, b64(await page.evaluate((f) => window.renderFrame(f, 0.85), f))); }
 } else if (mode === '--stills') {
-  for (const f of arg.split(',').map(Number)) {
+  // "k/n@frac" = one still per shot (every n-th from k), taken at that fraction of the shot (needs window.__shots)
+  const m = /^(\d+)\/(\d+)@([\d.]+)$/.exec(arg), list = m ? (await page.evaluate(() => window.__shots)).map(([a, b]) => Math.round((a + (b - a) * +m[3]) * FPS)).filter((_, i) => i % +m[2] === +m[1]) : arg.split(',').map(Number);
+  for (const f of list) {
     const t0 = Date.now();
     const d = await page.evaluate((f) => window.renderFrame(f, 0.85), f);
     fs.writeFileSync(`${ROOT}/out/${vid}/s_${String(f).padStart(4, '0')}.jpg`, b64(d));

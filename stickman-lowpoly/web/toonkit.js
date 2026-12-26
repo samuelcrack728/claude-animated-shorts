@@ -27,12 +27,12 @@ const leafM = ['#3f8f3c', '#4fa046', '#2f7a3a', '#5cae4a'].map(c => L.paint(c, '
 export function tree(s = 1, seed = 1) {
   const g = new THREE.Group(); E.srand(seed * 7 + 3);
   const tr = L.pmesh(new THREE.CylinderGeometry(.12 * s, .2 * s, 2.2 * s, 10), L.paint('#6b4a30', 'wood', { scale: 3 })); tr.position.y = 1.1 * s; g.add(tr);
-  for (let i = 0; i < 5; i++) { const b = L.pmesh(new THREE.IcosahedronGeometry(E.rr(.7, 1.05) * s, 3), leafM[i % 4]); b.position.set(E.rr(-.7, .7) * s, E.rr(2.1, 3.0) * s, E.rr(-.6, .6) * s); g.add(b); }
+  for (let i = 0; i < 5; i++) { const b = L.pmesh(new THREE.IcosahedronGeometry(E.rr(.7, 1.05) * s, 5), leafM[i % 4]); b.position.set(E.rr(-.7, .7) * s, E.rr(2.1, 3.0) * s, E.rr(-.6, .6) * s); g.add(b); }
   return g;
 }
 export function bush(s = 1, seed = 1) {
   const g = new THREE.Group(); E.srand(seed * 13 + 1);
-  for (let i = 0; i < 4; i++) { const b = L.pmesh(new THREE.IcosahedronGeometry(E.rr(.35, .55) * s, 2), leafM[(i + seed) % 4]); b.scale.y = .7; b.position.set(E.rr(-.5, .5) * s, .25 * s, E.rr(-.4, .4) * s); g.add(b); }
+  for (let i = 0; i < 4; i++) { const b = L.pmesh(new THREE.IcosahedronGeometry(E.rr(.35, .55) * s, 5), leafM[(i + seed) % 4]); b.scale.y = .7; b.position.set(E.rr(-.5, .5) * s, .25 * s, E.rr(-.4, .4) * s); g.add(b); }
   return g;
 }
 export function palm(s = 1, seed = 1) {
@@ -46,7 +46,7 @@ export function palm(s = 1, seed = 1) {
 const cloudM = L.paint('#f2f4f7', 'plaster', { rough: 1, scale: .3 }), cloudDark = L.paint('#8f99a6', 'plaster', { rough: 1, scale: .3 });
 export function cloud(s = 1, seed = 1, dark = false) {
   const g = new THREE.Group(); E.srand(seed * 31 + 5);
-  for (let i = 0; i < 7; i++) { const r = E.rr(.7, 1.25) * s; const b = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 3), dark && i < 4 ? cloudDark : cloudM); b.position.set(E.rr(-1.8, 1.8) * s, E.rr(-.2, .6) * s + (i < 4 ? -.3 * s : 0), E.rr(-.8, .8) * s); g.add(b); }
+  for (let i = 0; i < 7; i++) { const r = E.rr(.7, 1.25) * s; const b = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 5), dark && i < 4 ? cloudDark : cloudM); b.position.set(E.rr(-1.8, 1.8) * s, E.rr(-.2, .6) * s + (i < 4 ? -.3 * s : 0), E.rr(-.8, .8) * s); g.add(b); }
   return g;
 }
 // animated sea (call wave(t) every frame)
@@ -206,7 +206,7 @@ const CITY_BUILDERS = {
         const bal = L.pbox(1.6, .15, .8, '#6a4228', 'wood'); bal.position.set(cx, h - 3.05, d / 2 + .4); g.add(bal);
         for (let k = 0; k < 6; k++) { const rail = L.pbox(.06, .8, .06, '#4a2e1c', 'wood'); rail.position.set(cx - .7 + k * .28, h - 2.62, d / 2 + .76); g.add(rail); }
         const top = L.pbox(1.6, .08, .08, '#4a2e1c', 'wood'); top.position.set(cx, h - 2.22, d / 2 + .78); g.add(top);
-        if (E.rnd() < .45) { for (let k = 0; k < 5; k++) { const fl = L.pmesh(new THREE.IcosahedronGeometry(E.rr(.25, .4), 1), L.paint(E.rnd() < .5 ? '#e83a9a' : '#ff5ab8', 'grain')); fl.position.set(cx + E.rr(-.8, .8), h - 3.2 - E.rr(0, .9), d / 2 + .7); g.add(fl); } }
+        if (E.rnd() < .45) { for (let k = 0; k < 5; k++) { const fr = E.rr(.25, .4), fm = L.paint(E.rnd() < .5 ? '#e83a9a' : '#ff5ab8', 'grain'), fl = new THREE.Group(), lf = L.paint('#3f9a3a', 'grain'); for (let j = 0; j < 9; j++) { const a = j * 2.4, q = j ? .75 : 0, b = L.pmesh(new THREE.SphereGeometry(fr * (j ? .42 : .8), 16, 12), j % 4 === 3 ? lf : fm); b.position.set(Math.cos(a) * fr * q, Math.sin(a) * fr * q, fr * (j ? .35 + .2 * (j % 2) : 0)); fl.add(b); } fl.position.set(cx + E.rr(-.8, .8), h - 3.2 - E.rr(0, .9), d / 2 + .7); g.add(fl); } }
       }
       return { g, w, d };
     }, [0, .05]);
