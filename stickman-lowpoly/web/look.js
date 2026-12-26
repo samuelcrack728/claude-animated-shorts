@@ -225,7 +225,7 @@ let capChunks = null, capSrc = null;
 export function drawCaption(words, t, y = 1200, o = {}) {
   if (capSrc !== words) { capSrc = words; capChunks = E.buildChunks(words); }
   const c = capChunks.find(c => t >= c.s && t < c.e); if (!c) return;
-  const s = c.words.map(w => w.w.replace(/[«»"“”]/g, '')).join(' ');
+  const s = c.words.map(w => w.w.replace(/[«»"“”]/g, '').replace(/([!?…])\.$/, '$1')).join(' ');
   let fs = o.size || 80; ctx.save(); ctx.font = `800 ${fs}px SubFont, Inter`;
   while (ctx.measureText(s).width > 900 && fs > 54) { fs -= 4; ctx.font = `800 ${fs}px SubFont, Inter`; }
   const pop = backOut(c.s, c.s + 0.12, t);
