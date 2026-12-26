@@ -96,6 +96,9 @@ with word-synced subtitles, a synthesized music bed and SFX. Rendered headless w
 | ¿Qué pasaría si vieras cuánto tiempo le queda de vida a cada persona? (guion del usuario, cartoon 3D, cámara Ricks `keep`, 60 fps) | `web/numeros.js` (número brillante sobre cada cabeza, ciudad colonial, hospital, quirófano, espejo, "DECIDE") | `python3 src/audio.py numeros` |
 | ¿Qué pasaría si tu fondo de pantalla controlara el cielo? (guion del usuario, cartoon 3D, 60 fps) | `web/cielo.js` (malecón, París, globo; cielo que cambia con el celular: playa, galaxia, gato gigante, grieta con un ojo) | `python3 src/audio.py cielo` |
 | ¿Qué pasaría si mañana despertaras invisible? (guion del usuario, cartoon 3D, 60 fps) | `web/invisible2.js` (cuarto con espejo, cine, avenida de rascacielos a lo largo, esquema del ojo que no atrapa la luz) | `python3 src/audio.py invisible2` |
+| ¿Y si borrar una foto borrara lo que sale en ella? (guion del usuario, cartoon 3D, 60 fps) | `web/borrar.js` (París, cuarto, calle, salón, playa, parque de noche; lo borrado deja el cuadriculado transparente) | `python3 src/audio.py borrar` |
+| ¿Qué pasaría si una hormiga midiera 3 metros? (guion del usuario, cartoon 3D, 60 fps) | `web/hormiga.js` (avenida moderna, jardín a escala de hormiga, laboratorio cuadriculado, salón) | `python3 src/audio.py hormiga` |
+| ¿Hasta dónde aguantarías bajando al fondo del mar? (guion del usuario, cartoon 3D, 60 fps) | `web/fondo.js` (lancha, arrecife, azul abierto, zona sin luz, Titanic, fosa; medidor de profundidad) | `python3 src/audio.py fondo` |
 
 Audio files are not committed: put the voice MP3s in `audio/` before rebuilding.
 
@@ -110,6 +113,8 @@ Todo video nuevo se hace así:
 - `L.cine(L.RICKS)` (o `L.RICKS_DAY` en exteriores a pleno sol, que con RICKS salen muy claros) — grado: negros ~14, medios ~49, sombra ~26 %, sombras cálidas (a +14, b −3), saturación ~45 %.
 - Planos de ~1,4 s (~30 cortes/min): un plano por frase corta o por palabra clave.
 - Verificar el render: `python3 -I ../references/tools/camstats.py <mp4> ours stats/ours.json` y luego report/ease/bumps.
+
+`web/fotokit.js` (2026-12-26) trae `avenue()` (ciudad girada hacia la cámara), `steady()` (cámara Ricks estable con puntos de mira lejanos), `poof()`, celular con fotos, hormiga 3D articulada y el kit de océano (arrecife, medusas, pez abisal, Titanic, fosa, sumergible, equipo de buceo, `depthHud`). Un `ENV` puede llevar `grade` para cambiar el grado de color (el agua necesita sombras azules).
 
 `web/sikit.js` (2026-12-23) trae lo compartido de los tres «¿Qué pasaría si…?»: `rig()` (planos, luz y foco por plano), `makeSky()` (cielo pintado que cambia y se agrieta), `glowNum/life` (números brillantes), `ghost()` (personaje invisible), `eyeDiagram()`. `node render.mjs <v> --stills k/n@0.6` saca un fotograma por plano.
 

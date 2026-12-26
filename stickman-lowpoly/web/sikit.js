@@ -10,7 +10,7 @@ import { INK } from './toon.js';
 const { THREE, v3, ctx, W, H, clamp, lerp, ss, backOut, easeOut } = E;
 
 // ---------- rig: shot list + cast visibility + standard render/overlay/caption options ----------
-export function rig({ cast, ENV, reset = () => {} }) {
+export function rig({ cast, ENV, reset = () => {}, amp = 2.4 }) {
   const R = { shots: [], lens: {}, fx: () => {} };
   R.S = (a, b, set, env, update) => R.shots.push({ a, b, set, env: ENV[env], update: (t, lt, k) => { R.fx = () => {}; L.tint(ENV[env].tint); reset(t); update(t, lt, k); }, hard: true });
   R.only = (set, ...vis) => cast.forEach(c => { const v = vis.includes(c); if (v && c.group.parent !== set) set.add(c.group); c.group.visible = v; c.sprite.material.opacity = 1; });
@@ -18,10 +18,10 @@ export function rig({ cast, ENV, reset = () => {} }) {
   R.cam = (p, l, fov = 40, roll = 0, up = 170) => E.cam(p, v3(l.x, l.y - p.distanceTo(l) * 2 * Math.tan(fov * Math.PI / 360) * up / H, l.z), fov, roll);
   R.run = (sets, END, WD) => (window.__shots = R.shots.map(s => [s.a, s.b])) && E.run({
     duration: END, sets, shots: R.shots, words: WD,
-    render: (t, shot) => { const p = E.camera.position, e = R.envNow ?? shot.env; E.aimSun(v3(p.x, 0, p.z - 6), 34); L.cine(e.day ? L.RICKS_DAY : L.RICKS); L.tint(e.tint); L.render(R.lens); R.envNow = null; },
+    render: (t, shot) => { const p = E.camera.position, e = R.envNow ?? shot.env; E.aimSun(v3(p.x, 0, p.z - 6), 34); L.cine({ ...(e.day ? L.RICKS_DAY : L.RICKS), ...(e.grade ?? {}) }); L.tint(e.tint); L.render(R.lens); R.envNow = null; },
     overlay: (t) => { R.fx(t); E.vignette(.35); },
     caption: (t) => L.drawCaption(WD, t, 1200),
-    drift: { roll: .3, ricks: { keep: true, amp: 2.4, period: 1.2 } }, xfade: 3 / 30,
+    drift: { roll: .3, ricks: { keep: true, amp, period: 1.2 } }, xfade: 3 / 30,
   });
   // blend two light presets inside a shot (day → night when the wallpaper changes)
   const ca = new THREE.Color(), cb = new THREE.Color(), mx = (a, b, k) => '#' + ca.set(a).lerp(cb.set(b), k).getHexString();

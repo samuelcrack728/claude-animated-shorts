@@ -11,7 +11,7 @@ const FPS = +(process.env.FPS || 30);
 const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--ignore-gpu-blocklist'] });
 const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
 page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') console.log('PAGE', m.text()); });
-page.on('pageerror', e => console.log('PAGEERR', e.message));
+let READY = false; page.on('pageerror', e => { console.log('PAGEERR', e.message, (e.stack || '').split('\n')[1] ?? ''); if (!READY) process.exit(1); });
 const types = { '.js': 'text/javascript', '.html': 'text/html', '.json': 'application/json', '.jpg': 'image/jpeg', '.png': 'image/png' };
 await page.route('http://shorts.local/**', async (route) => {
   const p = path.join(ROOT, decodeURIComponent(new URL(route.request().url()).pathname));
@@ -21,7 +21,7 @@ await page.route('http://shorts.local/**', async (route) => {
 if (process.env.INKDBG) await page.addInitScript((v) => { window.__inkDbg = +v; }, process.env.INKDBG);
 await page.goto(`http://shorts.local/web/index.html?v=${vid}&fps=${FPS}${process.env.GRADE ? `&grade=${encodeURIComponent(process.env.GRADE)}` : ""}`);
 await page.waitForFunction(() => window.__ready, null, { timeout: 120000 });
-const { frames, cuts } = await page.evaluate(() => window.__video);
+READY = true; const { frames, cuts } = await page.evaluate(() => window.__video);
 const b64 = (s) => Buffer.from(s.slice(s.indexOf(',') + 1), 'base64');
 fs.mkdirSync(`${ROOT}/out/${vid}`, { recursive: true });
 if (mode === '--shots') { // --shots <fraction> [part/parts]: one still per shot at that fraction of its length

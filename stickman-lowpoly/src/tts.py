@@ -917,6 +917,21 @@ GAPS['boveda'] = {0: .1, 1: .15, 2: .15, 3: .45, 4: .35, 5: .08, 6: .08, 7: .4, 
 GAPS['dostazas'] = {0: .1, 1: .4, 2: .4, 3: .3, 4: .4, 5: .5, 6: .3, 7: .2, 8: .35, 9: .1, 10: .4, 11: .5, 12: .35, 13: .45, 14: .7, 15: .2, 16: .55, 17: .25, 18: .7}
 GAPS['reflejo'] = {0: .15, 1: .45, 2: .45, 3: .35, 4: .5, 5: .15, 6: .45, 7: .15, 8: .5, 9: .4, 10: .45, 11: .45, 12: .1, 13: .2, 14: .5, 15: .5, 16: .5, 17: .2, 18: .6, 19: .55, 20: .6, 21: .8}
 
+# 2026-12-26: 3 "¿Qué pasaría si…?" del usuario (borrar: borrar una foto borra lo que sale en ella; hormiga: una hormiga de 3 metros y la ley cuadrado-cubo; fondo: bajar al fondo del mar sin submarino), cartoon 3D Ricks, cuerpo v2, 60 fps, voz NARRADOR
+SCRIPTS['borrar'] = ['Borras una foto de tu celular…', 'y lo que salía en ella desaparece del mundo.', 'Primero borras la foto de tu tarea.', '¡Puf!', 'Ya no hay tarea.', 'Te ríes.', 'Borras la foto del carro mal parqueado de tu vecino.', '¡Puf!',
+  'Tu vecino sale gritando.', 'Ahora te sientes invencible.', 'Borras una multa.', 'Una cucaracha.', '¡El examen de matemáticas!', 'Pero entonces tu celular te avisa:', 'almacenamiento lleno.', 'Y tú, sin pensar, presionas:', 'liberar espacio.',
+  'Desaparece la playa de tus vacaciones.', 'Desaparece tu colegio.', 'Desaparece la luna,', 'porque una noche le tomaste una foto borrosa.', 'Corres a la papelera para recuperarlo todo.', 'Quedan diez segundos.', 'Presionas restaurar…', 'y el celular te pregunta:',
+  '¿seguro que quieres eliminar también esta selfie?']
+SCRIPTS['hormiga'] = ['Una hormiga de tres metros aparece en tu calle.', 'Tienes diez segundos para correr…', '¿o no?', 'Una hormiga normal carga muchas veces su propio peso.', 'Así que, gigante, levantaría edificios, ¿verdad?', '¡Falso!', 'Al hacerla seiscientas veces más grande,',
+  'su fuerza se multiplica por trescientos sesenta mil.', 'Pero su peso…', '¡por doscientos dieciséis millones!', 'Da un paso, y sus patas crujen.', 'Da otro, y se desploma.', 'Y hay algo peor:', 'las hormigas no tienen pulmones.', 'Respiran por agujeritos en el cuerpo,',
+  'y a ese tamaño el oxígeno no le alcanza.', 'El monstruo más aterrador del mundo…', 'acaba de ser derrotado por las matemáticas.', 'Pero ojo:', 'si tú midieras lo mismo que una hormiga…', 'la historia sería muy distinta.']
+SCRIPTS['fondo'] = ['Estás bajando al punto más profundo del océano…', 'sin submarino.', '¿Hasta dónde llegarías?', 'Diez metros:', 'la presión ya es el doble,', 'y tus oídos te suplican que pares.', 'Cuarenta metros:', 'hasta aquí llegan los buzos recreativos.', 'Cien metros:',
+  'solo los mejores del mundo bajan aquí con una sola bocanada de aire.', '¡Tú ya perdiste!', 'Pero sigamos.', 'Mil metros:', 'se acabó la luz del sol.', 'Todo lo que brilla aquí…', 'está vivo.', 'Tres mil ochocientos:', 'pasas junto al Titanic.', 'Y a casi once mil metros,', 'tocas el fondo.',
+  'Cada centímetro de tu cuerpo soportaría más de una tonelada.', 'Es uno de los lugares más extremos del planeta.', 'Y cuando por fin un explorador llegó hasta allá abajo…', 'vio algo que parecía basura humana.', 'Llegamos a donde casi nadie ha llegado…', 'y nuestra basura llegó primero.']
+GAPS['borrar'] = {0: .1, 1: .4, 2: .12, 3: .3, 4: .25, 5: .3, 6: .12, 7: .3, 8: .3, 9: .3, 10: .15, 11: .15, 12: .4, 13: .1, 14: .45, 15: .1, 16: .5, 17: .3, 18: .3, 19: .08, 20: .35, 21: .25, 22: .3, 23: .4, 24: .12, 25: .9}
+GAPS['hormiga'] = {0: .3, 1: .3, 2: .4, 3: .25, 4: .3, 5: .35, 6: .08, 7: .35, 8: .25, 9: .45, 10: .3, 11: .55, 12: .2, 13: .3, 14: .08, 15: .4, 16: .2, 17: .45, 18: .2, 19: .3, 20: .9}
+GAPS['fondo'] = {0: .1, 1: .3, 2: .4, 3: .12, 4: .08, 5: .35, 6: .12, 7: .35, 8: .12, 9: .3, 10: .35, 11: .35, 12: .12, 13: .4, 14: .25, 15: .5, 16: .12, 17: .4, 18: .08, 19: .45, 20: .3, 21: .4, 22: .25, 23: .5, 24: .2, 25: .9}
+
 async def main(name):
     sents = SCRIPTS[name]
     vo, rate, pitch = VOICES.get(name, NARRADOR)
