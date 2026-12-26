@@ -96,6 +96,9 @@ with word-synced subtitles, a synthesized music bed and SFX. Rendered headless w
 | ¿Qué pasaría si vieras cuánto tiempo le queda de vida a cada persona? (guion del usuario, cartoon 3D, cámara Ricks `keep`, 60 fps) | `web/numeros.js` (número brillante sobre cada cabeza, ciudad colonial, hospital, quirófano, espejo, "DECIDE") | `python3 src/audio.py numeros` |
 | ¿Qué pasaría si tu fondo de pantalla controlara el cielo? (guion del usuario, cartoon 3D, 60 fps) | `web/cielo.js` (malecón, París, globo; cielo que cambia con el celular: playa, galaxia, gato gigante, grieta con un ojo) | `python3 src/audio.py cielo` |
 | ¿Qué pasaría si mañana despertaras invisible? (guion del usuario, cartoon 3D, 60 fps) | `web/invisible2.js` (cuarto con espejo, cine, avenida de rascacielos a lo largo, esquema del ojo que no atrapa la luz) | `python3 src/audio.py invisible2` |
+| El peor guardia del mundo (historia con giro del usuario; cartoon 3D, cámara Ricks `keep`, 60 fps) | `web/guardia.js` (museo con cuadros pintados en canvas, oficina del director, bodega de los ladrones, rastreadores, colchón con las pinturas verdaderas) | narrador Jorge (`src/tts.py guardia`) |
+| La habitación 12 (historia con giro del usuario; cartoon 3D, flashback sepia, 60 fps) | `web/habitacion.js` (hotel de neón, recepción con llaves, pasillo, cuarto con oso y nota, escalera) | narrador Jorge (`src/tts.py habitacion`) |
+| Nunca saludes al vecino del séptimo (historia con giro del usuario; cartoon 3D, 60 fps) | `web/septimo.js` (ascensor con espejo hecho de una cabina gemela, torre con fantasmas en las ventanas, mudanza) | narrador Jorge (`src/tts.py septimo`) |
 
 Audio files are not committed: put the voice MP3s in `audio/` before rebuilding.
 
