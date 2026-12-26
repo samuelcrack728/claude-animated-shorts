@@ -1,4 +1,4 @@
-// node render.mjs <video> [--stills 10,50,90 | --range a:b] [--out file]
+// node render.mjs <video> [--stills 10,50,90 | --shots .3,.8 | --range a:b] [--out file]
 // Pages are served from this folder through Playwright request routing (no local server needed).
 import { createRequire } from 'module';
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -21,10 +21,14 @@ await page.route('http://shorts.local/**', async (route) => {
 if (process.env.INKDBG) await page.addInitScript((v) => { window.__inkDbg = +v; }, process.env.INKDBG);
 await page.goto(`http://shorts.local/web/index.html?v=${vid}&fps=${FPS}${process.env.GRADE ? `&grade=${encodeURIComponent(process.env.GRADE)}` : ""}`);
 await page.waitForFunction(() => window.__ready, null, { timeout: 120000 });
-const { frames } = await page.evaluate(() => window.__video);
+const { frames, cuts } = await page.evaluate(() => window.__video);
 const b64 = (s) => Buffer.from(s.slice(s.indexOf(',') + 1), 'base64');
 fs.mkdirSync(`${ROOT}/out/${vid}`, { recursive: true });
-if (mode === '--stills') {
+if (mode === '--shots') { // --shots <fraction> [part/parts]: one still per shot at that fraction of its length
+  const [k, n] = (process.env.PART || '0/1').split('/').map(Number);
+  for (let i = k; i < cuts.length; i += n) for (const q of arg.split(',').map(Number)) { const [a, b] = cuts[i], f = Math.min(frames - 1, Math.round((a + (b - a) * q) * FPS));
+    fs.writeFileSync(`${ROOT}/out/${vid}/sh_${String(i).padStart(2, '0')}_${q}.jpg`, b64(await page.evaluate((f) => window.renderFrame(f, 0.85), f))); }
+} else if (mode === '--stills') {
   // "k/n@frac" = one still per shot (every n-th from k), taken at that fraction of the shot (needs window.__shots)
   const m = /^(\d+)\/(\d+)@([\d.]+)$/.exec(arg), list = m ? (await page.evaluate(() => window.__shots)).map(([a, b]) => Math.round((a + (b - a) * +m[3]) * FPS)).filter((_, i) => i % +m[2] === +m[1]) : arg.split(',').map(Number);
   for (const f of list) {

@@ -901,6 +901,22 @@ GAPS['numeros'] = {0: .3, 1: .12, 2: .4, 3: .2, 4: .18, 5: .22, 6: .3, 7: .35, 8
 GAPS['cielo'] = {0: .3, 1: .06, 2: .35, 3: .25, 4: .06, 5: .06, 6: .3, 7: .1, 8: .4, 9: .18, 10: .3, 11: .08, 12: .08, 13: .5, 14: .45, 15: .45, 16: .12, 17: .55}
 GAPS['invisible2'] = {0: .3, 1: .25, 2: .08, 3: .08, 4: .4, 5: .3, 6: .25, 7: .25, 8: .3, 9: .2, 10: .25, 11: .35, 12: .08, 13: .3, 14: .08, 15: .4, 16: .25, 17: .45}
 
+# 2026-12-23: 3 historias con giro del usuario (boveda: el rey, el cerrajero y el túnel; dostazas: el anciano de los dos cafés y la mamá de Laura; reflejo: Mateo, los mensajes de su propio número y el espejo), cartoon 3D Ricks, cuerpo v2, 60 fps, NARRADOR voice
+SCRIPTS['boveda'] = ['Un rey le robó el oro a todo su pueblo…', 'y le ordenó a un cerrajero:', '«Hazme una bóveda con una puerta que nadie más que yo pueda abrir.', 'Si fallas, mueres».', 'El cerrajero trabajó cien días.',
+  'La puerta resistió martillos,', 'fuego,', 'y hasta cañones.', 'El rey guardó allí todo el oro y se burló:', '«Trabajaste para mí contra tu propia gente».', 'El pueblo lo llamó traidor.', 'Él solo sonrió.', 'Pasó un año.',
+  'El rey quiso presumir su fortuna, giró la llave…', 'y abrió.', 'No había ni una moneda.', 'Solo una nota:', '«Majestad, usted pidió una puerta imposible.', 'Nunca preguntó por el piso».', 'Debajo había un túnel.',
+  'Y cada noche, durante un año,', 'el traidor había devuelto el oro casa por casa.']
+SCRIPTS['dostazas'] = ['Este anciano pedía dos cafés todos los días…', 'pero solo se tomaba uno.', 'El otro se enfriaba frente a una silla vacía.', 'Laura, la mesera, pensaba que esperaba a su esposa.', 'Nunca se atrevió a preguntar.',
+  'Hasta que un lunes, el anciano no llegó.', 'En su mesa había un sobre con el nombre de ella.', 'Adentro, una carta:', '«Hace treinta años lo perdí todo.', 'En esta mesa, una mesera me regaló un café…', 'y me dijo: mañana será mejor.',
+  'Volví para agradecerle, pero ya no estaba».', 'Laura siguió leyendo, temblando.', '«El segundo café siempre fue para ella.', 'Para tu mamá».', 'Junto a la carta había un recibo:', 'su universidad, pagada completa.', 'Y una última línea:', '«Mañana será mejor».']
+SCRIPTS['reflejo'] = ['A las tres de la mañana, Mateo recibió un mensaje de su propio número:', '«No abras la puerta».', 'Pensó que era una broma.', 'Entonces tocaron.', 'Toc, toc, toc.', 'Otro mensaje:', '«No hagas ruido».',
+  'Mateo caminó descalzo hasta la puerta…', 'y miró por el agujero.', 'Afuera había un chico temblando, con un celular en la mano.', 'Era él.', 'Misma cara. Misma pijama.', 'El chico de afuera escribió algo…', 'y el celular de Mateo vibró:',
+  '«Ya logré salir. Ahora sal tú».', 'Mateo respondió: «¿Salir de dónde?».', 'Tres puntitos.', 'Y llegó la respuesta:', '«Mira el espejo».', 'Mateo giró la cabeza, muy despacio.', 'Su reflejo no giró.', 'Su reflejo ya lo estaba mirando.']
+VOICES.update({n: ('es-MX-JorgeNeural', '+8%', '+2Hz') for n in ('dostazas', 'reflejo')})  # a touch slower: emotion / suspense
+GAPS['boveda'] = {0: .1, 1: .15, 2: .15, 3: .45, 4: .35, 5: .08, 6: .08, 7: .4, 8: .15, 9: .4, 10: .3, 11: .5, 12: .3, 13: .3, 14: .5, 15: .35, 16: .2, 17: .3, 18: .55, 19: .4, 20: .1, 21: .5}
+GAPS['dostazas'] = {0: .1, 1: .4, 2: .4, 3: .3, 4: .4, 5: .5, 6: .3, 7: .2, 8: .35, 9: .1, 10: .4, 11: .5, 12: .35, 13: .45, 14: .7, 15: .2, 16: .55, 17: .25, 18: .7}
+GAPS['reflejo'] = {0: .15, 1: .45, 2: .45, 3: .35, 4: .5, 5: .15, 6: .45, 7: .15, 8: .5, 9: .4, 10: .45, 11: .45, 12: .1, 13: .2, 14: .5, 15: .5, 16: .5, 17: .2, 18: .6, 19: .55, 20: .6, 21: .8}
+
 async def main(name):
     sents = SCRIPTS[name]
     vo, rate, pitch = VOICES.get(name, NARRADOR)
